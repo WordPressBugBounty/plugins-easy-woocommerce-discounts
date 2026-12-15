@@ -241,6 +241,12 @@ module.exports = cloneDeep;
 
 /***/ }),
 /* 5 */
+/***/ (function(module, exports) {
+
+(function() { module.exports = this["jQuery"]; }());
+
+/***/ }),
+/* 6 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -264,12 +270,6 @@ var _default = (0, _common.withParams)({
 });
 
 exports.default = _default;
-
-/***/ }),
-/* 6 */
-/***/ (function(module, exports) {
-
-(function() { module.exports = this["jQuery"]; }());
 
 /***/ }),
 /* 7 */
@@ -5386,13 +5386,43 @@ var external_Vuex_default = /*#__PURE__*/__webpack_require__.n(external_Vuex_);
   },
   SET_SHIPPING_LIST: function SET_SHIPPING_LIST(state, shippingList) {
     Object.assign(state.shippingList, shippingList);
+  },
+  DELETE_CONDITIONS: function DELETE_CONDITIONS(state, _ref) {
+    var listKey = _ref.listKey,
+      ids = _ref.ids;
+    if (!listKey || !Array.isArray(state[listKey]) || !Array.isArray(ids) || !ids.length) {
+      return;
+    }
+    var idSet = new Set(ids.map(function (id) {
+      return Number(id);
+    }));
+    state[listKey] = state[listKey].filter(function (item) {
+      return !idSet.has(Number(item.id));
+    });
+  },
+  UPDATE_CONDITIONS_STATUS: function UPDATE_CONDITIONS_STATUS(state, _ref2) {
+    var listKey = _ref2.listKey,
+      ids = _ref2.ids,
+      status = _ref2.status;
+    if (!listKey || !Array.isArray(state[listKey]) || !Array.isArray(ids) || !ids.length) {
+      return;
+    }
+    var idSet = new Set(ids.map(function (id) {
+      return Number(id);
+    }));
+    var normalizedStatus = status ? 1 : 0;
+    state[listKey] = state[listKey].map(function (item) {
+      return idSet.has(Number(item.id)) ? Object.assign({}, item, {
+        status: normalizedStatus
+      }) : item;
+    });
   }
 });
 // EXTERNAL MODULE: external {"this":["wp","hooks"]}
 var external_this_wp_hooks_ = __webpack_require__(13);
 
 // EXTERNAL MODULE: external "jQuery"
-var external_jQuery_ = __webpack_require__(6);
+var external_jQuery_ = __webpack_require__(5);
 var external_jQuery_default = /*#__PURE__*/__webpack_require__.n(external_jQuery_);
 
 // EXTERNAL MODULE: external {"this":["wp","i18n"]}
@@ -5564,8 +5594,11 @@ var external_VueRouter_default = /*#__PURE__*/__webpack_require__.n(external_Vue
 // EXTERNAL MODULE: external {"this":["ewd","pages"]}
 var external_this_ewd_pages_ = __webpack_require__(10);
 
-// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/ProductsList.vue?vue&type=template&id=37c2fa32&
-var ProductsListvue_type_template_id_37c2fa32_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-products-list"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Products', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":"/products/new"}},[_vm._v(_vm._s(_vm.__( 'Add New', 'easy-woocommerce-discounts' )))])],1),_vm._v(" "),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.productsList.length),expression:"productsList.length"}],staticClass:"asnp-flex asnp-flex-col"},[_c('div',{staticClass:"asnp-my-2 asnp-overflow-x-auto sm:asnp-mx-6 lg:asnp-mx-8"},[_c('div',{staticClass:"asnp-py-2 asnp-align-middle asnp-inline-block asnp-min-w-full sm:asnp-px-6 lg:asnp-px-8"},[_c('div',{staticClass:"asnp-shadow asnp-overflow-hidden asnp-border-b asnp-border-gray-200 sm:asnp-rounded-lg"},[_c('table',{staticClass:"asnp-min-w-full asnp-divide-y asnp-divide-gray-200",attrs:{"id":"wccs-products-list"}},[_c('thead',{staticClass:"asnp-bg-gray-50"},[_c('tr',[_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}}),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/ProductsList.vue?vue&type=template&id=200460aa&
+var ProductsListvue_type_template_id_200460aa_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-products-list"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Products', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":"/products/new"}},[_vm._v(_vm._s(_vm.__( 'Add New', 'easy-woocommerce-discounts' )))])],1),_vm._v(" "),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.productsList.length),expression:"productsList.length"}],staticClass:"asnp-flex asnp-flex-col"},[_c('div',{staticClass:"asnp-my-2 asnp-overflow-x-auto sm:asnp-mx-6 lg:asnp-mx-8"},[_c('div',{staticClass:"asnp-py-2 asnp-align-middle asnp-inline-block asnp-min-w-full sm:asnp-px-6 lg:asnp-px-8"},[_c('bulk-actions',{attrs:{"selected-count":_vm.selectedIds.length,"disabled":_vm.showLoading,"actions":_vm.bulkActions},on:{"apply":_vm.onBulkActionApply},model:{value:(_vm.bulkAction),callback:function ($$v) {_vm.bulkAction=$$v},expression:"bulkAction"}}),_vm._v(" "),_c('div',{staticClass:"asnp-shadow asnp-overflow-hidden asnp-border-b asnp-border-gray-200 sm:asnp-rounded-lg"},[_c('table',{staticClass:"asnp-min-w-full asnp-divide-y asnp-divide-gray-200",attrs:{"id":"wccs-products-list"}},[_c('thead',{staticClass:"asnp-bg-gray-50"},[_c('tr',[_c('th',{staticClass:"asnp-w-10 asnp-px-4 asnp-py-3 asnp-text-left",attrs:{"scope":"col"}},[_c('input',{staticClass:"asnp-wccs-checkbox asnp-cursor-pointer",attrs:{"type":"checkbox","aria-label":_vm.__(
+												'Select all',
+												'easy-woocommerce-discounts'
+											)},domProps:{"checked":_vm.isAllSelected,"indeterminate":_vm.isIndeterminate},on:{"change":_vm.toggleSelectAll}})]),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
 											'ID',
 											'easy-woocommerce-discounts'
 										))+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
@@ -5577,7 +5610,10 @@ var ProductsListvue_type_template_id_37c2fa32_render = function () {var _vm=this
 										))+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
 											'Actions',
 											'easy-woocommerce-discounts'
-										))+"\n\t\t\t\t\t\t\t\t")])])]),_vm._v(" "),_c('tbody',{staticClass:"asnp-bg-white asnp-divide-y asnp-divide-gray-200"},_vm._l((_vm.productsList),function(products){return _c('tr',{key:products.id},[_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"}),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(products.id)+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"hover:asnp-text-indigo-500 focus:asnp-outline-none focus:asnp-shadow-none",attrs:{"to":'/products/' + products.id}},[_vm._v(_vm._s(products.name))])],1),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t[wccs_products_list id=\""+_vm._s(products.id)+"\"]\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-flex asnp-space-x-1 asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":'/products/' + products.id,"title":_vm.__(
+										))+"\n\t\t\t\t\t\t\t\t")])])]),_vm._v(" "),_c('tbody',{staticClass:"asnp-bg-white asnp-divide-y asnp-divide-gray-200"},_vm._l((_vm.productsList),function(products){return _c('tr',{key:products.id},[_c('td',{staticClass:"asnp-w-10 asnp-px-4 asnp-py-4 asnp-whitespace-nowrap"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.selectedIds),expression:"selectedIds"}],staticClass:"asnp-wccs-checkbox asnp-cursor-pointer",attrs:{"type":"checkbox","aria-label":_vm.__(
+												'Select item',
+												'easy-woocommerce-discounts'
+											)},domProps:{"value":products.id,"checked":Array.isArray(_vm.selectedIds)?_vm._i(_vm.selectedIds,products.id)>-1:(_vm.selectedIds)},on:{"change":function($event){var $$a=_vm.selectedIds,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=products.id,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.selectedIds=$$a.concat([$$v]))}else{$$i>-1&&(_vm.selectedIds=$$a.slice(0,$$i).concat($$a.slice($$i+1)))}}else{_vm.selectedIds=$$c}}}})]),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(products.id)+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"hover:asnp-text-indigo-500 focus:asnp-outline-none focus:asnp-shadow-none",attrs:{"to":'/products/' + products.id}},[_vm._v(_vm._s(products.name))])],1),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t[wccs_products_list id=\""+_vm._s(products.id)+"\"]\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-flex asnp-space-x-1 asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":'/products/' + products.id,"title":_vm.__(
 												'Edit',
 												'easy-woocommerce-discounts'
 											)}},[_c('i',{staticClass:"fa fa-edit",attrs:{"aria-hidden":"true"}})]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"title":_vm.__(
@@ -5586,11 +5622,11 @@ var ProductsListvue_type_template_id_37c2fa32_render = function () {var _vm=this
 											)},on:{"click":function($event){return _vm.duplicate( products.id )}}},[_c('i',{staticClass:"fa fa-copy",attrs:{"aria-hidden":"true"}})]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-delete",attrs:{"title":_vm.__(
 												'Delete',
 												'easy-woocommerce-discounts'
-											)},on:{"click":function($event){return _vm.showDeleteWarning( products.id )}}},[_c('i',{staticClass:"fa fa-remove",attrs:{"aria-hidden":"true"}})])],1)])}),0)])])])])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.productsList.length),expression:"! productsList.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' ),"style-object":{ width: '600px', 'margin-top': '20px' }}})],1),_vm._v(" "),(_vm.showDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.deleteProducts()},"cancel":function($event){_vm.showDeleteModal = false}}}):_vm._e()],1)}
+											)},on:{"click":function($event){return _vm.showDeleteWarning( products.id )}}},[_c('i',{staticClass:"fa fa-remove",attrs:{"aria-hidden":"true"}})])],1)])}),0)])])],1)])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.productsList.length),expression:"! productsList.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' ),"style-object":{ width: '600px', 'margin-top': '20px' }}})],1),_vm._v(" "),(_vm.showDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.deleteProducts()},"cancel":function($event){_vm.showDeleteModal = false}}}):_vm._e(),_vm._v(" "),(_vm.showBulkDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.bulkDeleteItems()},"cancel":function($event){_vm.showBulkDeleteModal = false}}},[_c('p',{attrs:{"slot":"body"},slot:"body"},[_vm._v(_vm._s(_vm.bulkDeleteMessage))])]):_vm._e()],1)}
 var staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/ProductsList.vue?vue&type=template&id=37c2fa32&
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/ProductsList.vue?vue&type=template&id=200460aa&
 
 // EXTERNAL MODULE: ./node_modules/lodash/cloneDeep.js
 var cloneDeep = __webpack_require__(2);
@@ -5770,27 +5806,136 @@ var condition_deleteItem = /*#__PURE__*/function () {
     return _ref3.apply(this, arguments);
   };
 }();
-var condition_duplicate = /*#__PURE__*/function () {
+var deleteItems = /*#__PURE__*/function () {
   var _ref4 = condition_asyncToGenerator(/*#__PURE__*/condition_regenerator().m(function _callee4(data) {
-    var response, _t4;
+    var ids, response, _t4;
     return condition_regenerator().w(function (_context4) {
       while (1) switch (_context4.p = _context4.n) {
         case 0:
+          ids = data && Array.isArray(data.ids) ? data.ids.map(function (id) {
+            return Number(id);
+          }).filter(function (id) {
+            return !isNaN(id) && 0 < id;
+          }) : [];
+          if (ids.length) {
+            _context4.n = 1;
+            break;
+          }
+          throw new Error(Object(external_this_wp_i18n_["__"])('IDs are required to delete items.', 'easy-woocommerce-discounts'));
+        case 1:
+          _context4.p = 1;
+          _context4.n = 2;
+          return external_jQuery_default.a.ajax({
+            url: ajaxurl,
+            type: 'POST',
+            dataType: 'json',
+            data: {
+              nonce: NONCE,
+              action: 'wccs_delete_conditions',
+              ids: ids
+            }
+          });
+        case 2:
+          response = _context4.v;
+          if (!response) {
+            _context4.n = 3;
+            break;
+          }
+          return _context4.a(2, response);
+        case 3:
+          throw new Error(Object(external_this_wp_i18n_["__"])('There was an error on deleting the items.', 'easy-woocommerce-discounts'));
+        case 4:
+          _context4.p = 4;
+          _t4 = _context4.v;
+          throw _t4;
+        case 5:
+          return _context4.a(2);
+      }
+    }, _callee4, null, [[1, 4]]);
+  }));
+  return function deleteItems(_x4) {
+    return _ref4.apply(this, arguments);
+  };
+}();
+var updateItemsStatus = /*#__PURE__*/function () {
+  var _ref5 = condition_asyncToGenerator(/*#__PURE__*/condition_regenerator().m(function _callee5(data) {
+    var ids, response, _t5;
+    return condition_regenerator().w(function (_context5) {
+      while (1) switch (_context5.p = _context5.n) {
+        case 0:
+          ids = data && Array.isArray(data.ids) ? data.ids.map(function (id) {
+            return Number(id);
+          }).filter(function (id) {
+            return !isNaN(id) && 0 < id;
+          }) : [];
+          if (ids.length) {
+            _context5.n = 1;
+            break;
+          }
+          throw new Error(Object(external_this_wp_i18n_["__"])('IDs are required to update items.', 'easy-woocommerce-discounts'));
+        case 1:
+          if (!(undefined === data.status || null === data.status)) {
+            _context5.n = 2;
+            break;
+          }
+          throw new Error(Object(external_this_wp_i18n_["__"])('Status is required.', 'easy-woocommerce-discounts'));
+        case 2:
+          _context5.p = 2;
+          _context5.n = 3;
+          return external_jQuery_default.a.ajax({
+            url: ajaxurl,
+            type: 'POST',
+            dataType: 'json',
+            data: {
+              nonce: NONCE,
+              action: 'wccs_update_conditions_status',
+              ids: ids,
+              status: data.status ? 1 : 0
+            }
+          });
+        case 3:
+          response = _context5.v;
+          if (!response) {
+            _context5.n = 4;
+            break;
+          }
+          return _context5.a(2, response);
+        case 4:
+          throw new Error(Object(external_this_wp_i18n_["__"])('There was an error on updating the items.', 'easy-woocommerce-discounts'));
+        case 5:
+          _context5.p = 5;
+          _t5 = _context5.v;
+          throw _t5;
+        case 6:
+          return _context5.a(2);
+      }
+    }, _callee5, null, [[2, 5]]);
+  }));
+  return function updateItemsStatus(_x5) {
+    return _ref5.apply(this, arguments);
+  };
+}();
+var condition_duplicate = /*#__PURE__*/function () {
+  var _ref6 = condition_asyncToGenerator(/*#__PURE__*/condition_regenerator().m(function _callee6(data) {
+    var response, _t6;
+    return condition_regenerator().w(function (_context6) {
+      while (1) switch (_context6.p = _context6.n) {
+        case 0:
           data.id = null != data.id ? data.id * 1 : 0;
           if (!(isNaN(data.id) || 0 >= data.id)) {
-            _context4.n = 1;
+            _context6.n = 1;
             break;
           }
           throw new Error(Object(external_this_wp_i18n_["__"])('ID is required to duplicate an item.', 'easy-woocommerce-discounts'));
         case 1:
           if (data.type) {
-            _context4.n = 2;
+            _context6.n = 2;
             break;
           }
           throw new Error(Object(external_this_wp_i18n_["__"])('Type is required.', 'easy-woocommerce-discounts'));
         case 2:
-          _context4.p = 2;
-          _context4.n = 3;
+          _context6.p = 2;
+          _context6.n = 3;
           return external_jQuery_default.a.ajax({
             url: ajaxurl,
             type: 'POST',
@@ -5801,47 +5946,47 @@ var condition_duplicate = /*#__PURE__*/function () {
             }, data)
           });
         case 3:
-          response = _context4.v;
+          response = _context6.v;
           if (!response) {
-            _context4.n = 4;
+            _context6.n = 4;
             break;
           }
-          return _context4.a(2, response);
+          return _context6.a(2, response);
         case 4:
           throw new Error(Object(external_this_wp_i18n_["__"])('There was an error on duplicating the item.', 'easy-woocommerce-discounts'));
         case 5:
-          _context4.p = 5;
-          _t4 = _context4.v;
-          throw _t4;
+          _context6.p = 5;
+          _t6 = _context6.v;
+          throw _t6;
         case 6:
-          return _context4.a(2);
+          return _context6.a(2);
       }
-    }, _callee4, null, [[2, 5]]);
+    }, _callee6, null, [[2, 5]]);
   }));
-  return function duplicate(_x4) {
-    return _ref4.apply(this, arguments);
+  return function duplicate(_x6) {
+    return _ref6.apply(this, arguments);
   };
 }();
 var reorder = /*#__PURE__*/function () {
-  var _ref5 = condition_asyncToGenerator(/*#__PURE__*/condition_regenerator().m(function _callee5(data) {
-    var response, _t5;
-    return condition_regenerator().w(function (_context5) {
-      while (1) switch (_context5.p = _context5.n) {
+  var _ref7 = condition_asyncToGenerator(/*#__PURE__*/condition_regenerator().m(function _callee7(data) {
+    var response, _t7;
+    return condition_regenerator().w(function (_context7) {
+      while (1) switch (_context7.p = _context7.n) {
         case 0:
           if (!(!data || !data.conditions || !data.conditions.length)) {
-            _context5.n = 1;
+            _context7.n = 1;
             break;
           }
           throw new Error(Object(external_this_wp_i18n_["__"])('Items is required for reordering.', 'easy-woocommerce-discounts'));
         case 1:
           if (data.type) {
-            _context5.n = 2;
+            _context7.n = 2;
             break;
           }
           throw new Error(Object(external_this_wp_i18n_["__"])('Type is required.', 'easy-woocommerce-discounts'));
         case 2:
-          _context5.p = 2;
-          _context5.n = 3;
+          _context7.p = 2;
+          _context7.n = 3;
           return external_jQuery_default.a.ajax({
             url: ajaxurl,
             type: 'POST',
@@ -5852,27 +5997,162 @@ var reorder = /*#__PURE__*/function () {
             }, data)
           });
         case 3:
-          response = _context5.v;
+          response = _context7.v;
           if (!response) {
-            _context5.n = 4;
+            _context7.n = 4;
             break;
           }
-          return _context5.a(2, response);
+          return _context7.a(2, response);
         case 4:
           throw new Error(Object(external_this_wp_i18n_["__"])('There was an error on duplicating the item.', 'easy-woocommerce-discounts'));
         case 5:
-          _context5.p = 5;
-          _t5 = _context5.v;
-          throw _t5;
+          _context7.p = 5;
+          _t7 = _context7.v;
+          throw _t7;
         case 6:
-          return _context5.a(2);
+          return _context7.a(2);
       }
-    }, _callee5, null, [[2, 5]]);
+    }, _callee7, null, [[2, 5]]);
   }));
-  return function reorder(_x5) {
-    return _ref5.apply(this, arguments);
+  return function reorder(_x7) {
+    return _ref7.apply(this, arguments);
   };
 }();
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/mixins/BulkActionMixin.js
+
+
+/* harmony default export */ var BulkActionMixin = ({
+  data: function data() {
+    return {
+      selectedIds: [],
+      bulkAction: '',
+      showBulkDeleteModal: false
+    };
+  },
+  computed: {
+    isAllSelected: function isAllSelected() {
+      return this.bulkListItems.length > 0 && this.selectedIds.length === this.bulkListItems.length;
+    },
+    isIndeterminate: function isIndeterminate() {
+      return this.selectedIds.length > 0 && this.selectedIds.length < this.bulkListItems.length;
+    },
+    bulkDeleteMessage: function bulkDeleteMessage() {
+      return this.sprintf(this.__('Are you sure you want to delete %d selected item(s)?', 'easy-woocommerce-discounts'), this.selectedIds.length);
+    }
+  },
+  methods: {
+    toggleSelectAll: function toggleSelectAll(event) {
+      if (event.target.checked) {
+        this.selectedIds = this.bulkListItems.map(function (item) {
+          return item.id;
+        });
+      } else {
+        this.selectedIds = [];
+      }
+    },
+    pruneSelectedId: function pruneSelectedId(id) {
+      var target = Number(id);
+      this.selectedIds = this.selectedIds.filter(function (selectedId) {
+        return Number(selectedId) !== target;
+      });
+    },
+    onBulkActionApply: function onBulkActionApply(action) {
+      if (!this.selectedIds.length) {
+        return;
+      }
+      if ('delete' === action) {
+        this.showBulkDeleteModal = true;
+      } else if ('activate' === action) {
+        this.bulkUpdateStatus(1);
+      } else if ('deactivate' === action) {
+        this.bulkUpdateStatus(0);
+      }
+    },
+    bulkUpdateStatus: function bulkUpdateStatus(status) {
+      var _this = this;
+      if (!this.selectedIds.length) {
+        return;
+      }
+      var normalizedStatus = status ? 1 : 0;
+      this.showLoading = true;
+      updateItemsStatus({
+        ids: this.selectedIds,
+        status: normalizedStatus
+      }).then(function (response) {
+        if (response && 1 == response.success) {
+          var updatedIds = Array.isArray(response.updated_ids) && response.updated_ids.length ? response.updated_ids : _this.selectedIds;
+          _this.$store.commit('UPDATE_CONDITIONS_STATUS', {
+            listKey: _this.bulkStoreKey,
+            ids: updatedIds,
+            status: normalizedStatus
+          });
+          _this[_this.bulkStoreKey] = cloneDeep_default()(_this.$store.state[_this.bulkStoreKey]);
+          _this.selectedIds = [];
+          _this.bulkAction = '';
+          _this.$store.commit('message/setMessage', {
+            message: response.message || (normalizedStatus ? _this.__('Selected items activated successfully.', 'easy-woocommerce-discounts') : _this.__('Selected items deactivated successfully.', 'easy-woocommerce-discounts')),
+            type: 'success'
+          });
+        } else {
+          _this.$store.commit('message/setMessage', {
+            message: response && response.message || _this.__('Errors occurred in updating conditions status.', 'easy-woocommerce-discounts'),
+            type: 'error'
+          });
+        }
+      })["catch"](function (error) {
+        _this.$store.commit('message/setMessage', {
+          message: error && error.message || _this.__('Errors occurred in updating conditions status.', 'easy-woocommerce-discounts'),
+          type: 'error'
+        });
+      })["finally"](function () {
+        _this.showLoading = false;
+      });
+    },
+    bulkDeleteItems: function bulkDeleteItems() {
+      var _this2 = this;
+      this.showBulkDeleteModal = false;
+      if (!this.selectedIds.length) {
+        return;
+      }
+      this.showLoading = true;
+      deleteItems({
+        ids: this.selectedIds
+      }).then(function (response) {
+        if (response && 1 == response.success) {
+          var deletedIds = Array.isArray(response.deleted_ids) && response.deleted_ids.length ? response.deleted_ids : _this2.selectedIds;
+          _this2.$store.commit('DELETE_CONDITIONS', {
+            listKey: _this2.bulkStoreKey,
+            ids: deletedIds
+          });
+          _this2[_this2.bulkStoreKey] = cloneDeep_default()(_this2.$store.state[_this2.bulkStoreKey]);
+          var deletedSet = new Set(deletedIds.map(function (id) {
+            return Number(id);
+          }));
+          _this2.selectedIds = _this2.selectedIds.filter(function (id) {
+            return !deletedSet.has(Number(id));
+          });
+          _this2.bulkAction = '';
+          _this2.$store.commit('message/setMessage', {
+            message: response.message || _this2.__('Selected items deleted successfully.', 'easy-woocommerce-discounts'),
+            type: 'success'
+          });
+        } else {
+          _this2.$store.commit('message/setMessage', {
+            message: response && response.message || _this2.__('Errors occurred in deleting conditions.', 'easy-woocommerce-discounts'),
+            type: 'error'
+          });
+        }
+      })["catch"](function (error) {
+        _this2.$store.commit('message/setMessage', {
+          message: error && error.message || _this2.__('Errors occurred in deleting conditions.', 'easy-woocommerce-discounts'),
+          type: 'error'
+        });
+      })["finally"](function () {
+        _this2.showLoading = false;
+      });
+    }
+  }
+});
 // CONCATENATED MODULE: ./node_modules/babel-loader/lib!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/ProductsList.vue?vue&type=script&lang=js&
 //
 //
@@ -6059,12 +6339,69 @@ var reorder = /*#__PURE__*/function () {
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
 
 /* harmony default export */ var ProductsListvue_type_script_lang_js_ = ({
   name: 'products-list',
+  mixins: [BulkActionMixin],
+  computed: {
+    bulkListItems: function bulkListItems() {
+      return this.productsList;
+    },
+    bulkStoreKey: function bulkStoreKey() {
+      return 'productsList';
+    },
+    bulkActions: function bulkActions() {
+      return [{
+        value: 'delete',
+        label: this.__('Delete', 'easy-woocommerce-discounts')
+      }];
+    }
+  },
   data: function data() {
     return {
       productsList: cloneDeep_default()(this.$store.state.productsList),
@@ -6091,6 +6428,7 @@ var reorder = /*#__PURE__*/function () {
       }).then(function (response) {
         if (1 == response.success) {
           _this.$store.commit('DELETE_PRODUCTS_LIST', _this.deleteId);
+          _this.pruneSelectedId(_this.deleteId);
           _this.productsList = cloneDeep_default()(_this.$store.state.productsList);
         }
         _this.showLoading = false;
@@ -6131,7 +6469,7 @@ var componentNormalizer = __webpack_require__(1);
 
 var ProductsList_component = Object(componentNormalizer["a" /* default */])(
   views_ProductsListvue_type_script_lang_js_,
-  ProductsListvue_type_template_id_37c2fa32_render,
+  ProductsListvue_type_template_id_200460aa_render,
   staticRenderFns,
   false,
   null,
@@ -6141,16 +6479,13 @@ var ProductsList_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var ProductsList = (ProductsList_component.exports);
-// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/ProductsView.vue?vue&type=template&id=39aff61a&
-var ProductsViewvue_type_template_id_39aff61a_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-products-view"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Products', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-secondary wccs-page-title-action",attrs:{"to":"/products-list","tag":"button"}},[_vm._v(_vm._s(_vm.__( 'Cancel', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary wccs-page-title-action",attrs:{"type":"button"},on:{"click":_vm.saveConditions}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Save', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.showSave),expression:"showSave"}],attrs:{"type":"danger","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'Please save changes.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.saveErrors),expression:"saveErrors"}],attrs:{"type":"danger","title":_vm.__( 'Warning!', 'easy-woocommerce-discounts' ),"message":_vm.__(
-					'There are some errors in the form please fix them and save it again.',
-					'easy-woocommerce-discounts'
-				),"dismissable":true},on:{"dismiss":function($event){_vm.saveErrors = false}}})],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.savedSuccessfully),expression:"savedSuccessfully"}],attrs:{"type":"success","title":_vm.__( 'Success!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'Saved successfully.', 'easy-woocommerce-discounts' ),"dismissable":true},on:{"dismiss":function($event){_vm.savedSuccessfully = false}}})],1),_vm._v(" "),_c('div',{staticClass:"asnp-mt-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Name', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.products.name),expression:"products.name"}],staticClass:"asnp-block asnp-text-field",class:{
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/ProductsView.vue?vue&type=template&id=211af6fb&
+var ProductsViewvue_type_template_id_211af6fb_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-products-view"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Products', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-secondary wccs-page-title-action",attrs:{"to":"/products-list","tag":"button"}},[_vm._v(_vm._s(_vm.__( 'Cancel', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('save-button',{staticClass:"wccs-page-title-action",attrs:{"saving":_vm.showLoading},on:{"click":_vm.saveConditions}})],1),_vm._v(" "),_c('error-summary',{ref:"errorSummary",attrs:{"show":_vm.saveErrors,"errors":_vm.formErrors},on:{"dismiss":_vm.dismissSaveErrors}}),_vm._v(" "),_c('div',{staticClass:"asnp-mt-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Name', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.products.name),expression:"products.name"}],staticClass:"asnp-block asnp-text-field",class:{
 					'wccs-field-error': _vm.$v.products.name.$error,
-				},attrs:{"type":"text"},domProps:{"value":(_vm.products.name)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.products, "name", $event.target.value)},function($event){return _vm.$v.products.name.$touch()}]}}),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(! _vm.$v.products.name.required),expression:"! $v.products.name.required"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__( 'Field is required.', 'easy-woocommerce-discounts' )))])]),_vm._v(" "),_c('div',{staticClass:"asnp-space-y-1"},[_c('label',{staticClass:"asnp-inline-flex asnp-space-x-2 asnp-items-center"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Paginate', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('toggle',{attrs:{"value":_vm.toBool( _vm.products.paginate )},on:{"input":function($event){return _vm.setToggle( $event, 'paginate', 'true', 'false' )}}})],1),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__(
+				},attrs:{"id":"wccs-products-name","type":"text"},domProps:{"value":(_vm.products.name)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.products, "name", $event.target.value)},function($event){return _vm.$v.products.name.$touch()}]}}),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(! _vm.$v.products.name.required),expression:"! $v.products.name.required"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__( 'Field is required.', 'easy-woocommerce-discounts' )))])]),_vm._v(" "),_c('div',{staticClass:"asnp-space-y-1"},[_c('label',{staticClass:"asnp-inline-flex asnp-space-x-2 asnp-items-center"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Paginate', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('toggle',{attrs:{"value":_vm.toBool( _vm.products.paginate )},on:{"input":function($event){return _vm.setToggle( $event, 'paginate', 'true', 'false' )}}})],1),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__(
 					'If enabled it will paginate products otherwise it will show all of the products without pagination.',
 					'easy-woocommerce-discounts'
-				)))])])]),_vm._v(" "),_c('h3',{staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Include products', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('p',{staticClass:"asnp-mb-4"},[_vm._v("\n\t\t"+_vm._s(_vm.__(
+				)))])])]),_vm._v(" "),_c('h3',{staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold",attrs:{"id":"wccs-products-include"}},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Include products', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('p',{staticClass:"asnp-mb-4"},[_vm._v("\n\t\t"+_vm._s(_vm.__(
 				'Products that will be included in products list result.',
 				'easy-woocommerce-discounts'
 			))+"\n\t")]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.products.include.length),expression:"! products.include.length"}],attrs:{"type":_vm.productsAlertType,"title":_vm.productsAlertTitle,"message":_vm.__(
@@ -6175,14 +6510,14 @@ var ProductsViewvue_type_template_id_39aff61a_render = function () {var _vm=this
 				)}})],1),_vm._v(" "),_c('date-time-container',{attrs:{"items":_vm.products.date_time},on:{"dateTimeUpdated":_vm.onDateTimeItemUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewDateTime,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}),_vm._v(" "),_c('div',{staticClass:"asnp-my-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('h3',{staticClass:"asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Conditions', 'easy-woocommerce-discounts' ))+"\n\t\t")])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.products.conditions.length),expression:"! products.conditions.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__(
 					'There is not any condition.',
 					'easy-woocommerce-discounts'
-				)}})],1),_vm._v(" "),_c('conditions-container',{attrs:{"items":_vm.products.conditions,"ignoreGroups":_vm.ignoreGroups},on:{"conditionUpdated":_vm.onConditionUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewCondition,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}})],1)}
-var ProductsViewvue_type_template_id_39aff61a_staticRenderFns = []
+				)}})],1),_vm._v(" "),_c('conditions-container',{attrs:{"items":_vm.products.conditions,"ignoreGroups":_vm.ignoreGroups},on:{"conditionUpdated":_vm.onConditionUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewCondition,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}),_vm._v(" "),_c('save-bar',{attrs:{"show":_vm.showSave,"saving":_vm.showLoading,"cancel-to":"/products-list","show-leave-modal":_vm.showLeaveModal},on:{"save":_vm.saveConditions,"confirm-leave":_vm.confirmLeave,"cancel-leave":_vm.cancelLeave}})],1)}
+var ProductsViewvue_type_template_id_211af6fb_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/ProductsView.vue?vue&type=template&id=39aff61a&
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/ProductsView.vue?vue&type=template&id=211af6fb&
 
 // EXTERNAL MODULE: ./node_modules/vuelidate/lib/validators/required.js
-var required = __webpack_require__(5);
+var required = __webpack_require__(6);
 var required_default = /*#__PURE__*/__webpack_require__.n(required);
 
 // CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/ProductsSelectItem.vue?vue&type=template&id=46efaa95&
@@ -8906,6 +9241,146 @@ var ConditionsContainer_component = Object(componentNormalizer["a" /* default */
 )
 
 /* harmony default export */ var ConditionsContainer = (ConditionsContainer_component.exports);
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/mixins/UnsavedChangesMixin.js
+/* harmony default export */ var UnsavedChangesMixin = ({
+  data: function data() {
+    return {
+      showSave: false,
+      savedSnapshot: null,
+      showLeaveModal: false,
+      pendingLeaveNext: null,
+      allowLeave: false
+    };
+  },
+  mounted: function mounted() {
+    var _this = this;
+    if (!this.deferInitialSnapshot) {
+      this.$nextTick(function () {
+        _this.markAsSaved();
+      });
+    }
+    window.addEventListener('beforeunload', this.handleBeforeUnload);
+  },
+  beforeDestroy: function beforeDestroy() {
+    window.removeEventListener('beforeunload', this.handleBeforeUnload);
+  },
+  beforeRouteLeave: function beforeRouteLeave(to, from, next) {
+    if (this.showSave && !this.allowLeave) {
+      this.pendingLeaveNext = next;
+      this.showLeaveModal = true;
+      return;
+    }
+    next();
+  },
+  watch: {
+    dirtyModel: {
+      handler: function handler() {
+        if (null === this.savedSnapshot) {
+          return;
+        }
+        var current = this.getSerializedModel();
+        this.showSave = null !== current && current !== this.savedSnapshot;
+      },
+      deep: true
+    }
+  },
+  methods: {
+    getSerializedModel: function getSerializedModel() {
+      try {
+        return JSON.stringify(this.dirtyModel);
+      } catch (e) {
+        return null;
+      }
+    },
+    markAsSaved: function markAsSaved() {
+      this.savedSnapshot = this.getSerializedModel();
+      this.showSave = false;
+    },
+    handleBeforeUnload: function handleBeforeUnload(event) {
+      if (this.showSave && !this.allowLeave) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    },
+    confirmLeave: function confirmLeave() {
+      this.allowLeave = true;
+      this.showLeaveModal = false;
+      if ('function' === typeof this.pendingLeaveNext) {
+        var next = this.pendingLeaveNext;
+        this.pendingLeaveNext = null;
+        next();
+      }
+    },
+    cancelLeave: function cancelLeave() {
+      this.showLeaveModal = false;
+      if ('function' === typeof this.pendingLeaveNext) {
+        var next = this.pendingLeaveNext;
+        this.pendingLeaveNext = null;
+        next(false);
+      }
+    }
+  }
+});
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/mixins/FormValidationMixin.js
+/* harmony default export */ var FormValidationMixin = ({
+  data: function data() {
+    return {
+      saveErrors: false,
+      hasAttemptedSave: false,
+      formErrors: []
+    };
+  },
+  watch: {
+    dirtyModel: {
+      handler: function handler() {
+        if (!this.hasAttemptedSave) {
+          return;
+        }
+        var errors = 'function' === typeof this.getFormErrors ? this.getFormErrors() : [];
+        this.formErrors = errors;
+        if (!errors.length) {
+          this.saveErrors = false;
+          this.hasAttemptedSave = false;
+        }
+      },
+      deep: true
+    }
+  },
+  methods: {
+    checkErrors: function checkErrors() {
+      var _this = this;
+      if (this.$v && 'function' === typeof this.$v.$touch) {
+        this.$v.$touch();
+      }
+      var errors = 'function' === typeof this.getFormErrors ? this.getFormErrors() : [];
+      this.formErrors = errors;
+      if (errors.length) {
+        this.hasAttemptedSave = true;
+        this.saveErrors = true;
+        this.$nextTick(function () {
+          if (_this.$refs.errorSummary) {
+            _this.$refs.errorSummary.focusFirst();
+          }
+        });
+        return true;
+      }
+      this.hasAttemptedSave = false;
+      this.saveErrors = false;
+      return false;
+    },
+    dismissSaveErrors: function dismissSaveErrors() {
+      this.saveErrors = false;
+    },
+    resetValidationState: function resetValidationState() {
+      this.saveErrors = false;
+      this.hasAttemptedSave = false;
+      this.formErrors = [];
+      if (this.$v && 'function' === typeof this.$v.$reset) {
+        this.$v.$reset();
+      }
+    }
+  }
+});
 // CONCATENATED MODULE: ./node_modules/babel-loader/lib!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/ProductsView.vue?vue&type=script&lang=js&
 function ProductsViewvue_type_script_lang_js_typeof(o) { "@babel/helpers - typeof"; return ProductsViewvue_type_script_lang_js_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, ProductsViewvue_type_script_lang_js_typeof(o); }
 function ProductsViewvue_type_script_lang_js_toConsumableArray(r) { return ProductsViewvue_type_script_lang_js_arrayWithoutHoles(r) || ProductsViewvue_type_script_lang_js_iterableToArray(r) || ProductsViewvue_type_script_lang_js_unsupportedIterableToArray(r) || ProductsViewvue_type_script_lang_js_nonIterableSpread(); }
@@ -9175,28 +9650,8 @@ function ProductsViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
+
 
 
 
@@ -9215,6 +9670,7 @@ function ProductsViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
     DateTimeContainer: DateTimeContainer,
     ConditionsContainer: ConditionsContainer
   },
+  mixins: [UnsavedChangesMixin, FormValidationMixin],
   data: function data() {
     var products = {
         name: 'Products',
@@ -9239,9 +9695,6 @@ function ProductsViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
       id: id,
       products: products,
       ordering: products.ordering,
-      showSave: false,
-      savedSuccessfully: false,
-      saveErrors: false,
       showLoading: false,
       ignoreGroups: ['shipping_package', 'shipping_package_items']
     };
@@ -9348,20 +9801,31 @@ function ProductsViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
       var falseValue = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
       this.products = Object.assign({}, this.products, ProductsViewvue_type_script_lang_js_defineProperty({}, prop, value ? trueValue : falseValue));
     },
-    checkErrors: function checkErrors() {
-      if (!this.products.name.trim().length) {
-        return this.saveErrors = true;
-      } else if ('danger' === this.productsAlertType) {
-        return this.saveErrors = true;
+    getFormErrors: function getFormErrors() {
+      var errors = [];
+      if (!this.products.name || !this.products.name.trim().length) {
+        errors.push({
+          key: 'name',
+          label: this.__('Name', 'easy-woocommerce-discounts'),
+          message: this.__('Field is required.', 'easy-woocommerce-discounts'),
+          target: '#wccs-products-name'
+        });
       }
-      return this.saveErrors = false;
+      if ('danger' === this.productsAlertType) {
+        errors.push({
+          key: 'products',
+          label: this.__('Include products', 'easy-woocommerce-discounts'),
+          message: this.__('Please add at least one included or excluded product.', 'easy-woocommerce-discounts'),
+          target: '#wccs-products-include'
+        });
+      }
+      return errors;
     },
     saveConditions: function saveConditions() {
       var _this = this;
       if (this.checkErrors()) {
         return;
       }
-      this.savedSuccessfully = false;
       this.showLoading = true;
       condition_save({
         type: PRODUCTS_LIST_TYPE,
@@ -9380,32 +9844,37 @@ function ProductsViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
             _this.id = parseInt(response.condition.id);
           }
           _this.$store.commit('ADD_PRODUCTS_LIST', response.condition);
-          _this.showSave = false;
-          _this.savedSuccessfully = true;
+          _this.markAsSaved();
+          _this.$store.commit('message/setMessage', {
+            message: _this.__('Saved successfully.', 'easy-woocommerce-discounts'),
+            type: 'success'
+          });
+        } else {
+          _this.$store.commit('message/setMessage', {
+            message: response && response.message || _this.__('Errors occurred in saving condition.', 'easy-woocommerce-discounts'),
+            type: 'error'
+          });
         }
         _this.showLoading = false;
       })["catch"](function (error) {
         _this.showLoading = false;
+        _this.$store.commit('message/setMessage', {
+          message: error && error.message || _this.__('Errors occurred in saving condition.', 'easy-woocommerce-discounts'),
+          type: 'error'
+        });
         console.log(error);
       });
     }
   },
   computed: {
+    dirtyModel: function dirtyModel() {
+      return this.products;
+    },
     productsAlertType: function productsAlertType() {
       return !this.products.include.length && !this.products.exclude.length ? 'danger' : 'info';
     },
     productsAlertTitle: function productsAlertTitle() {
       return !this.products.include.length && !this.products.exclude.length ? Object(external_this_wp_i18n_["__"])('Warning!', 'easy-woocommerce-discounts') : Object(external_this_wp_i18n_["__"])('Info!', 'easy-woocommerce-discounts');
-    }
-  },
-  watch: {
-    products: {
-      handler: function handler(newProducts) {
-        if (this.id > 0) {
-          this.showSave = true;
-        }
-      },
-      deep: true
     }
   },
   validations: {
@@ -9428,8 +9897,8 @@ function ProductsViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
 
 var ProductsView_component = Object(componentNormalizer["a" /* default */])(
   views_ProductsViewvue_type_script_lang_js_,
-  ProductsViewvue_type_template_id_39aff61a_render,
-  ProductsViewvue_type_template_id_39aff61a_staticRenderFns,
+  ProductsViewvue_type_template_id_211af6fb_render,
+  ProductsViewvue_type_template_id_211af6fb_staticRenderFns,
   false,
   null,
   null,
@@ -9438,8 +9907,11 @@ var ProductsView_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var ProductsView = (ProductsView_component.exports);
-// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/DiscountList.vue?vue&type=template&id=44d01bf1&
-var DiscountListvue_type_template_id_44d01bf1_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-discount-list"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Discounts', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":"/discount/new"}},[_vm._v(_vm._s(_vm.__( 'Add New', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary",on:{"click":function($event){_vm.showTemplatesModal = true}}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Add from Template', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.discountList.length),expression:"discountList.length"}],staticClass:"asnp-flex asnp-flex-col"},[_c('div',{staticClass:"asnp-my-2 asnp-overflow-x-auto sm:asnp-mx-6 lg:asnp-mx-8"},[_c('div',{staticClass:"asnp-py-2 asnp-align-middle asnp-inline-block asnp-min-w-full sm:asnp-px-6 lg:asnp-px-8"},[_c('div',{staticClass:"asnp-shadow asnp-overflow-hidden asnp-border-b asnp-border-gray-200 sm:asnp-rounded-lg"},[_c('table',{staticClass:"asnp-min-w-full asnp-divide-y asnp-divide-gray-200",attrs:{"id":"discounts-list"}},[_c('thead',{staticClass:"asnp-bg-gray-50"},[_c('tr',[_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}}),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/DiscountList.vue?vue&type=template&id=3656c6c8&
+var DiscountListvue_type_template_id_3656c6c8_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-discount-list"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Discounts', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":"/discount/new"}},[_vm._v(_vm._s(_vm.__( 'Add New', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary",on:{"click":function($event){_vm.showTemplatesModal = true}}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Add from Template', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.discountList.length),expression:"discountList.length"}],staticClass:"asnp-flex asnp-flex-col"},[_c('div',{staticClass:"asnp-my-2 asnp-overflow-x-auto sm:asnp-mx-6 lg:asnp-mx-8"},[_c('div',{staticClass:"asnp-py-2 asnp-align-middle asnp-inline-block asnp-min-w-full sm:asnp-px-6 lg:asnp-px-8"},[_c('bulk-actions',{attrs:{"selected-count":_vm.selectedIds.length,"disabled":_vm.showLoading},on:{"apply":_vm.onBulkActionApply},model:{value:(_vm.bulkAction),callback:function ($$v) {_vm.bulkAction=$$v},expression:"bulkAction"}}),_vm._v(" "),_c('div',{staticClass:"asnp-shadow asnp-overflow-hidden asnp-border-b asnp-border-gray-200 sm:asnp-rounded-lg"},[_c('table',{staticClass:"asnp-min-w-full asnp-divide-y asnp-divide-gray-200",attrs:{"id":"discounts-list"}},[_c('thead',{staticClass:"asnp-bg-gray-50"},[_c('tr',[_c('th',{staticClass:"asnp-w-10 asnp-px-4 asnp-py-3 asnp-text-left",attrs:{"scope":"col"}},[_c('input',{staticClass:"asnp-wccs-checkbox asnp-cursor-pointer",attrs:{"type":"checkbox","aria-label":_vm.__(
+												'Select all',
+												'easy-woocommerce-discounts'
+											)},domProps:{"checked":_vm.isAllSelected,"indeterminate":_vm.isIndeterminate},on:{"change":_vm.toggleSelectAll}})]),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}}),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
 											'ID',
 											'easy-woocommerce-discounts'
 										))+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
@@ -9457,7 +9929,10 @@ var DiscountListvue_type_template_id_44d01bf1_render = function () {var _vm=this
 										))+"\n\t\t\t\t\t\t\t\t")])])]),_vm._v(" "),_c('tbody',{directives:[{name:"sortable",rawName:"v-sortable",value:({
 								handle: '.reorder-discount-list',
 								onUpdate: _vm.updateOrders,
-							}),expression:"{\n\t\t\t\t\t\t\t\thandle: '.reorder-discount-list',\n\t\t\t\t\t\t\t\tonUpdate: updateOrders,\n\t\t\t\t\t\t\t}"}],staticClass:"asnp-bg-white asnp-divide-y asnp-divide-gray-200"},_vm._l((_vm.discountList),function(discount,index){return _c('tr',{key:discount.id},[_vm._m(0,true),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(discount.id)+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"hover:asnp-text-indigo-500 focus:asnp-outline-none focus:asnp-shadow-none",attrs:{"to":'/discount/' + discount.id}},[_vm._v(_vm._s(discount.name +
+							}),expression:"{\n\t\t\t\t\t\t\t\thandle: '.reorder-discount-list',\n\t\t\t\t\t\t\t\tonUpdate: updateOrders,\n\t\t\t\t\t\t\t}"}],staticClass:"asnp-bg-white asnp-divide-y asnp-divide-gray-200"},_vm._l((_vm.discountList),function(discount,index){return _c('tr',{key:discount.id},[_c('td',{staticClass:"asnp-w-10 asnp-px-4 asnp-py-4 asnp-whitespace-nowrap"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.selectedIds),expression:"selectedIds"}],staticClass:"asnp-wccs-checkbox asnp-cursor-pointer",attrs:{"type":"checkbox","aria-label":_vm.__(
+												'Select item',
+												'easy-woocommerce-discounts'
+											)},domProps:{"value":discount.id,"checked":Array.isArray(_vm.selectedIds)?_vm._i(_vm.selectedIds,discount.id)>-1:(_vm.selectedIds)},on:{"change":function($event){var $$a=_vm.selectedIds,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=discount.id,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.selectedIds=$$a.concat([$$v]))}else{$$i>-1&&(_vm.selectedIds=$$a.slice(0,$$i).concat($$a.slice($$i+1)))}}else{_vm.selectedIds=$$c}}}})]),_vm._v(" "),_vm._m(0,true),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(discount.id)+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"hover:asnp-text-indigo-500 focus:asnp-outline-none focus:asnp-shadow-none",attrs:{"to":'/discount/' + discount.id}},[_vm._v(_vm._s(discount.name +
 											( null !=
 												discount.private_note &&
 											discount.private_note.length
@@ -9495,11 +9970,11 @@ var DiscountListvue_type_template_id_44d01bf1_render = function () {var _vm=this
 											)}},[_c('i',{staticClass:"fa fa-bar-chart",attrs:{"aria-hidden":"true"}})]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-delete",attrs:{"title":_vm.__(
 												'Delete',
 												'easy-woocommerce-discounts'
-											)},on:{"click":function($event){return _vm.showDeleteWarning( discount.id )}}},[_c('i',{staticClass:"fa fa-remove",attrs:{"aria-hidden":"true"}})])],1)])}),0)])])])])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.discountList.length),expression:"! discountList.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),(_vm.showDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.deleteCartDiscount()},"cancel":function($event){_vm.showDeleteModal = false}}}):_vm._e(),_vm._v(" "),(_vm.showTemplatesModal)?_c('discount-templates-modal',{on:{"cancel":function($event){_vm.showTemplatesModal = false},"add-campaign":_vm.onAddCampaign}}):_vm._e()],1)}
-var DiscountListvue_type_template_id_44d01bf1_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('i',{staticClass:"fa fa-reorder reorder-discount-list",attrs:{"aria-hidden":"true"}})])}]
+											)},on:{"click":function($event){return _vm.showDeleteWarning( discount.id )}}},[_c('i',{staticClass:"fa fa-remove",attrs:{"aria-hidden":"true"}})])],1)])}),0)])])],1)])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.discountList.length),expression:"! discountList.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),(_vm.showDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.deleteCartDiscount()},"cancel":function($event){_vm.showDeleteModal = false}}}):_vm._e(),_vm._v(" "),(_vm.showBulkDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.bulkDeleteItems()},"cancel":function($event){_vm.showBulkDeleteModal = false}}},[_c('p',{attrs:{"slot":"body"},slot:"body"},[_vm._v(_vm._s(_vm.bulkDeleteMessage))])]):_vm._e(),_vm._v(" "),(_vm.showTemplatesModal)?_c('discount-templates-modal',{on:{"cancel":function($event){_vm.showTemplatesModal = false},"add-campaign":_vm.onAddCampaign}}):_vm._e()],1)}
+var DiscountListvue_type_template_id_3656c6c8_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('i',{staticClass:"fa fa-reorder reorder-discount-list",attrs:{"aria-hidden":"true"}})])}]
 
 
-// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/DiscountList.vue?vue&type=template&id=44d01bf1&
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/DiscountList.vue?vue&type=template&id=3656c6c8&
 
 // CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/DiscountTemplatesModal.vue?vue&type=template&id=84719396&
 var DiscountTemplatesModalvue_type_template_id_84719396_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('transition',{attrs:{"name":"asnp-modal"}},[_c('div',{staticClass:"asnp-fixed asnp-inset-0 asnp-bg-black asnp-bg-opacity-50 asnp-flex asnp-items-center asnp-justify-center asnp-transition-opacity asnp-duration-300",staticStyle:{"z-index":"9998"},on:{"click":function($event){if($event.target !== $event.currentTarget){ return null; }return _vm.$emit( 'cancel' )}}},[_c('div',{staticClass:"asnp-w-full",staticStyle:{"max-width":"900px","width":"90%"}},[_c('div',{staticClass:"asnp-bg-white asnp-rounded-lg asnp-shadow-lg asnp-transition-all asnp-duration-300 asnp-flex asnp-flex-col asnp-w-full discount-templates-modal",staticStyle:{"height":"650px","max-height":"90vh","scrollbar-gutter":"stable"}},[_c('div',{staticClass:"asnp-p-5 asnp-border-b asnp-border-gray-200"},[_c('div',{staticClass:"asnp-flex asnp-justify-between asnp-items-center"},[_c('h3',{staticClass:"asnp-m-0 asnp-text-xl asnp-font-semibold"},[_vm._v("\n\t\t\t\t\t\t\t"+_vm._s(_vm.__(
@@ -11203,6 +11678,54 @@ var DiscountTemplatesModal_component = Object(componentNormalizer["a" /* default
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
@@ -11212,6 +11735,15 @@ var DiscountTemplatesModal_component = Object(componentNormalizer["a" /* default
   name: 'discount-list',
   components: {
     DiscountTemplatesModal: DiscountTemplatesModal
+  },
+  mixins: [BulkActionMixin],
+  computed: {
+    bulkListItems: function bulkListItems() {
+      return this.discountList;
+    },
+    bulkStoreKey: function bulkStoreKey() {
+      return 'discountList';
+    }
   },
   data: function data() {
     return {
@@ -11240,6 +11772,7 @@ var DiscountTemplatesModal_component = Object(componentNormalizer["a" /* default
       }).then(function (response) {
         if (1 == response.success) {
           _this.$store.commit('DELETE_CART_DISCOUNT', _this.deleteId);
+          _this.pruneSelectedId(_this.deleteId);
           _this.discountList = cloneDeep_default()(_this.$store.state.discountList);
         }
         _this.showLoading = false;
@@ -11335,8 +11868,8 @@ var DiscountTemplatesModal_component = Object(componentNormalizer["a" /* default
 
 var DiscountList_component = Object(componentNormalizer["a" /* default */])(
   views_DiscountListvue_type_script_lang_js_,
-  DiscountListvue_type_template_id_44d01bf1_render,
-  DiscountListvue_type_template_id_44d01bf1_staticRenderFns,
+  DiscountListvue_type_template_id_3656c6c8_render,
+  DiscountListvue_type_template_id_3656c6c8_staticRenderFns,
   false,
   null,
   null,
@@ -11345,13 +11878,10 @@ var DiscountList_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var DiscountList = (DiscountList_component.exports);
-// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/DiscountView.vue?vue&type=template&id=328d3c8c&
-var DiscountViewvue_type_template_id_328d3c8c_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-discount-view"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Discount', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-secondary wccs-page-title-action",attrs:{"to":"/discount-list","tag":"button"}},[_vm._v(_vm._s(_vm.__( 'Cancel', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary wccs-page-title-action",attrs:{"type":"button"},on:{"click":_vm.saveDiscount}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Save', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.showSave),expression:"showSave"}],attrs:{"type":"danger","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'Please save changes.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.saveErrors),expression:"saveErrors"}],attrs:{"type":"danger","title":_vm.__( 'Warning!', 'easy-woocommerce-discounts' ),"message":_vm.__(
-					'There are some errors in the form please fix them and save it again.',
-					'easy-woocommerce-discounts'
-				),"dismissable":true},on:{"dismiss":function($event){_vm.saveErrors = false}}})],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.savedSuccessfully),expression:"savedSuccessfully"}],attrs:{"type":"success","title":_vm.__( 'Success!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'Saved successfully.', 'easy-woocommerce-discounts' ),"dismissable":true},on:{"dismiss":function($event){_vm.savedSuccessfully = false}}})],1),_vm._v(" "),_c('div',{staticClass:"asnp-mt-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Name', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.discount.name),expression:"discount.name"}],ref:"name",staticClass:"asnp-block asnp-text-field",class:{
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/DiscountView.vue?vue&type=template&id=3f43d040&
+var DiscountViewvue_type_template_id_3f43d040_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-discount-view"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Discount', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-secondary wccs-page-title-action",attrs:{"to":"/discount-list","tag":"button"}},[_vm._v(_vm._s(_vm.__( 'Cancel', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('save-button',{staticClass:"wccs-page-title-action",attrs:{"saving":_vm.showLoading},on:{"click":_vm.saveDiscount}})],1),_vm._v(" "),_c('error-summary',{ref:"errorSummary",attrs:{"show":_vm.saveErrors,"errors":_vm.formErrors},on:{"dismiss":_vm.dismissSaveErrors}}),_vm._v(" "),_c('div',{staticClass:"asnp-mt-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Name', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.discount.name),expression:"discount.name"}],ref:"name",staticClass:"asnp-block asnp-text-field",class:{
 					'wccs-field-error': _vm.$v.discount.name.$error,
-				},attrs:{"type":"text"},domProps:{"value":(_vm.discount.name)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.discount, "name", $event.target.value)},function($event){return _vm.$v.discount.name.$touch()}],"change":function($event){return _vm.getCouponUrl( true, 'name' )}}}),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-secondary",staticStyle:{"float":"right"},attrs:{"type":"button"},on:{"click":_vm.generateCouponCode}},[_vm._v("\n\t\t\t\t"+_vm._s(_vm.__(
+				},attrs:{"id":"wccs-discount-name","type":"text"},domProps:{"value":(_vm.discount.name)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.discount, "name", $event.target.value)},function($event){return _vm.$v.discount.name.$touch()}],"change":function($event){return _vm.getCouponUrl( true, 'name' )}}}),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-secondary",staticStyle:{"float":"right"},attrs:{"type":"button"},on:{"click":_vm.generateCouponCode}},[_vm._v("\n\t\t\t\t"+_vm._s(_vm.__(
 						'Generate coupon code',
 						'easy-woocommerce-discounts'
 					))+"\n\t\t\t")]),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__( 'Enter a unique name.', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(! _vm.$v.discount.name.required),expression:"! $v.discount.name.required"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__( 'Field is required.', 'easy-woocommerce-discounts' )))])]),_vm._v(" "),_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Private Note', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.discount.private_note),expression:"discount.private_note"}],staticClass:"asnp-block asnp-text-field",attrs:{"type":"text"},domProps:{"value":(_vm.discount.private_note)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.discount, "private_note", $event.target.value)}}})]),_vm._v(" "),_c('div',{staticClass:"asnp-space-y-1"},[_c('label',{staticClass:"asnp-inline-flex asnp-space-x-2 asnp-items-center"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Status', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('toggle',{attrs:{"value":_vm.toBool( _vm.discount.status )},on:{"input":function($event){return _vm.setToggle( $event, 'status', 1, 0 )}}})],1),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__(
@@ -11425,7 +11955,7 @@ var DiscountViewvue_type_template_id_328d3c8c_render = function () {var _vm=this
 					'asnp-block': true,
 					'asnp-text-field': true,
 					'wccs-field-error': _vm.$v.discount.discount_amount.$error,
-				},attrs:{"type":"number"},domProps:{"value":(_vm.discount.discount_amount)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.discount, "discount_amount", $event.target.value)},function($event){return _vm.$v.discount.discount_amount.$touch()}]}}),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.sprintf(
+				},attrs:{"id":"wccs-discount-amount","type":"number"},domProps:{"value":(_vm.discount.discount_amount)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.discount, "discount_amount", $event.target.value)},function($event){return _vm.$v.discount.discount_amount.$touch()}]}}),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.sprintf(
 					_vm.__(
 						'Discount amount can be greater or equal to %d.',
 						'easy-woocommerce-discounts'
@@ -11484,11 +12014,11 @@ var DiscountViewvue_type_template_id_328d3c8c_render = function () {var _vm=this
 				)}})],1),_vm._v(" "),_c('date-time-container',{attrs:{"items":_vm.discount.date_time},on:{"dateTimeUpdated":_vm.onDateTimeItemUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewDateTime,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}),_vm._v(" "),_c('div',{staticClass:"asnp-my-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('h3',{staticClass:"asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Conditions', 'easy-woocommerce-discounts' ))+"\n\t\t")])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.discount.conditions.length),expression:"! discount.conditions.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__(
 					'There is not any condition.',
 					'easy-woocommerce-discounts'
-				)}})],1),_vm._v(" "),_c('conditions-container',{attrs:{"items":_vm.discount.conditions,"ignoreGroups":_vm.ignoreGroups,"ignoreItems":_vm.ignoreItems},on:{"conditionUpdated":_vm.onDiscountConditionUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewCondition,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}})],1)}
-var DiscountViewvue_type_template_id_328d3c8c_staticRenderFns = []
+				)}})],1),_vm._v(" "),_c('conditions-container',{attrs:{"items":_vm.discount.conditions,"ignoreGroups":_vm.ignoreGroups,"ignoreItems":_vm.ignoreItems},on:{"conditionUpdated":_vm.onDiscountConditionUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewCondition,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}),_vm._v(" "),_c('save-bar',{attrs:{"show":_vm.showSave,"saving":_vm.showLoading,"cancel-to":"/discount-list","show-leave-modal":_vm.showLeaveModal},on:{"save":_vm.saveDiscount,"confirm-leave":_vm.confirmLeave,"cancel-leave":_vm.cancelLeave}})],1)}
+var DiscountViewvue_type_template_id_3f43d040_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/DiscountView.vue?vue&type=template&id=328d3c8c&
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/DiscountView.vue?vue&type=template&id=3f43d040&
 
 // EXTERNAL MODULE: ./node_modules/vuelidate/lib/validators/minValue.js
 var minValue = __webpack_require__(67);
@@ -12573,28 +13103,8 @@ function DiscountViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
+
 
 
 
@@ -12614,6 +13124,7 @@ function DiscountViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
     ConditionsContainer: ConditionsContainer,
     OrderTotalDiscount: OrderTotalDiscount
   },
+  mixins: [UnsavedChangesMixin, FormValidationMixin],
   data: function data() {
     var _this$$route, _this$$route$query;
     var discount = {
@@ -12652,10 +13163,6 @@ function DiscountViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
       id: id,
       discount: discount,
       ordering: discount.ordering,
-      showSave: false,
-      savedDiscount: null,
-      savedSuccessfully: false,
-      saveErrors: false,
       showLoading: false,
       hiddenOptions: ['discounted_products', 'recently_viewed_products', 'similar_products_to_customer_cart_products'],
       ignoreGroups: ['shipping_package', 'shipping_package_items'],
@@ -12665,6 +13172,9 @@ function DiscountViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
     };
   },
   computed: {
+    dirtyModel: function dirtyModel() {
+      return this.discount;
+    },
     showItems: function showItems() {
       return -1 < ['price_discount_per_item', 'percentage_discount_per_item', 'fixed_price', 'recurring_fee', 'recurring_percent', 'products_subtotal'].indexOf(this.discount.discount_type);
     },
@@ -12825,13 +13335,34 @@ function DiscountViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
       var falseValue = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
       this.discount = Object.assign({}, this.discount, DiscountViewvue_type_script_lang_js_defineProperty({}, prop, value ? trueValue : falseValue));
     },
-    checkErrors: function checkErrors() {
+    getFormErrors: function getFormErrors() {
+      var errors = [];
       if (!this.discount.name || !this.discount.name.trim().length) {
-        return this.saveErrors = true;
-      } else if (this.showDiscountAmount && (null == this.discount.discount_amount || !String(this.discount.discount_amount).trim().length || isNaN(this.discount.discount_amount) || 0 > parseFloat(this.discount.discount_amount))) {
-        return this.saveErrors = true;
+        errors.push({
+          key: 'name',
+          label: this.__('Name', 'easy-woocommerce-discounts'),
+          message: this.__('Field is required.', 'easy-woocommerce-discounts'),
+          target: '#wccs-discount-name'
+        });
       }
-      return this.saveErrors = false;
+      if (this.showDiscountAmount) {
+        if (null == this.discount.discount_amount || !String(this.discount.discount_amount).trim().length) {
+          errors.push({
+            key: 'discount_amount',
+            label: this.__('Discount Amount', 'easy-woocommerce-discounts'),
+            message: this.__('Field is required.', 'easy-woocommerce-discounts'),
+            target: '#wccs-discount-amount'
+          });
+        } else if (isNaN(this.discount.discount_amount) || 0 > parseFloat(this.discount.discount_amount)) {
+          errors.push({
+            key: 'discount_amount',
+            label: this.__('Discount Amount', 'easy-woocommerce-discounts'),
+            message: this.sprintf(this.__('Discount amount can be greater or equal to %d.', 'easy-woocommerce-discounts'), 0),
+            target: '#wccs-discount-amount'
+          });
+        }
+      }
+      return errors;
     },
     saveDiscount: function saveDiscount() {
       var _this = this;
@@ -12839,7 +13370,6 @@ function DiscountViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
         return;
       }
       this.showLoading = true;
-      this.savedSuccessfully = false;
       var discount = Object.assign({}, {
         type: DISCOUNT_TYPE,
         id: this.id,
@@ -12854,14 +13384,25 @@ function DiscountViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
           _this.discount = DiscountViewvue_type_script_lang_js_objectSpread(DiscountViewvue_type_script_lang_js_objectSpread({}, _this.discount), {}, {
             name: response.condition.name || 'discount'
           });
-          _this.savedDiscount = _this.discount;
+          _this.markAsSaved();
           _this.$store.commit('ADD_CART_DISCOUNT', response.condition);
-          _this.showSave = false;
-          _this.savedSuccessfully = true;
+          _this.$store.commit('message/setMessage', {
+            message: _this.__('Saved successfully.', 'easy-woocommerce-discounts'),
+            type: 'success'
+          });
+        } else {
+          _this.$store.commit('message/setMessage', {
+            message: response && response.message || _this.__('Errors occurred in saving condition.', 'easy-woocommerce-discounts'),
+            type: 'error'
+          });
         }
         _this.showLoading = false;
       })["catch"](function (error) {
         _this.showLoading = false;
+        _this.$store.commit('message/setMessage', {
+          message: error && error.message || _this.__('Errors occurred in saving condition.', 'easy-woocommerce-discounts'),
+          type: 'error'
+        });
         console.log(error);
       });
     },
@@ -13740,20 +14281,6 @@ function DiscountViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
       this.$refs.name.focus();
     }
   },
-  watch: {
-    discount: {
-      handler: function handler(newDiscount) {
-        if (this.id > 0) {
-          if (!this.savedDiscount) {
-            this.showSave = true;
-          } else if (JSON.stringify(newDiscount) !== JSON.stringify(this.savedDiscount)) {
-            this.showSave = true;
-          }
-        }
-      },
-      deep: true
-    }
-  },
   validations: {
     discount: {
       name: {
@@ -13781,8 +14308,8 @@ function DiscountViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" !=
 
 var DiscountView_component = Object(componentNormalizer["a" /* default */])(
   views_DiscountViewvue_type_script_lang_js_,
-  DiscountViewvue_type_template_id_328d3c8c_render,
-  DiscountViewvue_type_template_id_328d3c8c_staticRenderFns,
+  DiscountViewvue_type_template_id_3f43d040_render,
+  DiscountViewvue_type_template_id_3f43d040_staticRenderFns,
   false,
   null,
   null,
@@ -13791,8 +14318,11 @@ var DiscountView_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var DiscountView = (DiscountView_component.exports);
-// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/PricingList.vue?vue&type=template&id=407cad98&
-var PricingListvue_type_template_id_407cad98_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-pricing-list"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Pricing', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":"/pricing/new"}},[_vm._v(_vm._s(_vm.__( 'Add New', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary",on:{"click":function($event){_vm.showTemplatesModal = true}}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Add from Template', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.pricingList.length),expression:"pricingList.length"}],staticClass:"asnp-flex asnp-flex-col"},[_c('div',{staticClass:"asnp-my-2 asnp-overflow-x-auto sm:asnp-mx-6 lg:asnp-mx-8"},[_c('div',{staticClass:"asnp-py-2 asnp-align-middle asnp-inline-block asnp-min-w-full sm:asnp-px-6 lg:asnp-px-8"},[_c('div',{staticClass:"asnp-shadow asnp-overflow-hidden asnp-border-b asnp-border-gray-200 sm:asnp-rounded-lg"},[_c('table',{staticClass:"asnp-min-w-full asnp-divide-y asnp-divide-gray-200",attrs:{"id":"pricing-list"}},[_c('thead',{staticClass:"asnp-bg-gray-50"},[_c('tr',[_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}}),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/PricingList.vue?vue&type=template&id=f21fa758&
+var PricingListvue_type_template_id_f21fa758_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-pricing-list"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Pricing', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":"/pricing/new"}},[_vm._v(_vm._s(_vm.__( 'Add New', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary",on:{"click":function($event){_vm.showTemplatesModal = true}}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Add from Template', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.pricingList.length),expression:"pricingList.length"}],staticClass:"asnp-flex asnp-flex-col"},[_c('div',{staticClass:"asnp-my-2 asnp-overflow-x-auto sm:asnp-mx-6 lg:asnp-mx-8"},[_c('div',{staticClass:"asnp-py-2 asnp-align-middle asnp-inline-block asnp-min-w-full sm:asnp-px-6 lg:asnp-px-8"},[_c('bulk-actions',{attrs:{"selected-count":_vm.selectedIds.length,"disabled":_vm.showLoading},on:{"apply":_vm.onBulkActionApply},model:{value:(_vm.bulkAction),callback:function ($$v) {_vm.bulkAction=$$v},expression:"bulkAction"}}),_vm._v(" "),_c('div',{staticClass:"asnp-shadow asnp-overflow-hidden asnp-border-b asnp-border-gray-200 sm:asnp-rounded-lg"},[_c('table',{staticClass:"asnp-min-w-full asnp-divide-y asnp-divide-gray-200",attrs:{"id":"pricing-list"}},[_c('thead',{staticClass:"asnp-bg-gray-50"},[_c('tr',[_c('th',{staticClass:"asnp-w-10 asnp-px-4 asnp-py-3 asnp-text-left",attrs:{"scope":"col"}},[_c('input',{staticClass:"asnp-wccs-checkbox asnp-cursor-pointer",attrs:{"type":"checkbox","aria-label":_vm.__(
+												'Select all',
+												'easy-woocommerce-discounts'
+											)},domProps:{"checked":_vm.isAllSelected,"indeterminate":_vm.isIndeterminate},on:{"change":_vm.toggleSelectAll}})]),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}}),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
 											'ID',
 											'easy-woocommerce-discounts'
 										))+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
@@ -13810,7 +14340,10 @@ var PricingListvue_type_template_id_407cad98_render = function () {var _vm=this;
 										))+"\n\t\t\t\t\t\t\t\t")])])]),_vm._v(" "),_c('tbody',{directives:[{name:"sortable",rawName:"v-sortable",value:({
 								handle: '.reorder-pricing-list',
 								onUpdate: _vm.updateOrders,
-							}),expression:"{\n\t\t\t\t\t\t\t\thandle: '.reorder-pricing-list',\n\t\t\t\t\t\t\t\tonUpdate: updateOrders,\n\t\t\t\t\t\t\t}"}],staticClass:"asnp-bg-white asnp-divide-y asnp-divide-gray-200"},_vm._l((_vm.pricingList),function(pricing,index){return _c('tr',{key:pricing.id},[_vm._m(0,true),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(pricing.id)+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"hover:asnp-text-indigo-500 focus:asnp-outline-none focus:asnp-shadow-none",attrs:{"to":'/pricing/' + pricing.id}},[_vm._v(_vm._s(pricing.name))])],1),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('select',{directives:[{name:"show",rawName:"v-show",value:('exclude' != pricing.mode),expression:"'exclude' != pricing.mode"}],staticClass:"asnp-select-field",domProps:{"value":pricing.apply_mode},on:{"change":function($event){return _vm.updateData( index, pricing, {
+							}),expression:"{\n\t\t\t\t\t\t\t\thandle: '.reorder-pricing-list',\n\t\t\t\t\t\t\t\tonUpdate: updateOrders,\n\t\t\t\t\t\t\t}"}],staticClass:"asnp-bg-white asnp-divide-y asnp-divide-gray-200"},_vm._l((_vm.pricingList),function(pricing,index){return _c('tr',{key:pricing.id},[_c('td',{staticClass:"asnp-w-10 asnp-px-4 asnp-py-4 asnp-whitespace-nowrap"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.selectedIds),expression:"selectedIds"}],staticClass:"asnp-wccs-checkbox asnp-cursor-pointer",attrs:{"type":"checkbox","aria-label":_vm.__(
+												'Select item',
+												'easy-woocommerce-discounts'
+											)},domProps:{"value":pricing.id,"checked":Array.isArray(_vm.selectedIds)?_vm._i(_vm.selectedIds,pricing.id)>-1:(_vm.selectedIds)},on:{"change":function($event){var $$a=_vm.selectedIds,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=pricing.id,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.selectedIds=$$a.concat([$$v]))}else{$$i>-1&&(_vm.selectedIds=$$a.slice(0,$$i).concat($$a.slice($$i+1)))}}else{_vm.selectedIds=$$c}}}})]),_vm._v(" "),_vm._m(0,true),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(pricing.id)+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"hover:asnp-text-indigo-500 focus:asnp-outline-none focus:asnp-shadow-none",attrs:{"to":'/pricing/' + pricing.id}},[_vm._v(_vm._s(pricing.name))])],1),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('select',{directives:[{name:"show",rawName:"v-show",value:('exclude' != pricing.mode),expression:"'exclude' != pricing.mode"}],staticClass:"asnp-select-field",domProps:{"value":pricing.apply_mode},on:{"change":function($event){return _vm.updateData( index, pricing, {
 												apply_mode:
 													$event.target.value,
 											} )}}},[_c('optgroup',{attrs:{"label":_vm.__(
@@ -13842,11 +14375,11 @@ var PricingListvue_type_template_id_407cad98_render = function () {var _vm=this;
 											)}},[_c('i',{staticClass:"fa fa-bar-chart",attrs:{"aria-hidden":"true"}})]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-delete",attrs:{"title":_vm.__(
 												'Delete',
 												'easy-woocommerce-discounts'
-											)},on:{"click":function($event){return _vm.showDeleteWarning( pricing.id )}}},[_c('i',{staticClass:"fa fa-remove",attrs:{"aria-hidden":"true"}})])],1)])}),0)])])])])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.pricingList.length),expression:"! pricingList.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),(_vm.showDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.deletePricing()},"cancel":function($event){_vm.showDeleteModal = false}}}):_vm._e(),_vm._v(" "),(_vm.showTemplatesModal)?_c('pricing-templates-modal',{on:{"cancel":function($event){_vm.showTemplatesModal = false},"add-campaign":_vm.handleAddCampaign}}):_vm._e()],1)}
-var PricingListvue_type_template_id_407cad98_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('i',{staticClass:"fa fa-reorder reorder-pricing-list",attrs:{"aria-hidden":"true"}})])}]
+											)},on:{"click":function($event){return _vm.showDeleteWarning( pricing.id )}}},[_c('i',{staticClass:"fa fa-remove",attrs:{"aria-hidden":"true"}})])],1)])}),0)])])],1)])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.pricingList.length),expression:"! pricingList.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),(_vm.showDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.deletePricing()},"cancel":function($event){_vm.showDeleteModal = false}}}):_vm._e(),_vm._v(" "),(_vm.showBulkDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.bulkDeleteItems()},"cancel":function($event){_vm.showBulkDeleteModal = false}}},[_c('p',{attrs:{"slot":"body"},slot:"body"},[_vm._v(_vm._s(_vm.bulkDeleteMessage))])]):_vm._e(),_vm._v(" "),(_vm.showTemplatesModal)?_c('pricing-templates-modal',{on:{"cancel":function($event){_vm.showTemplatesModal = false},"add-campaign":_vm.handleAddCampaign}}):_vm._e()],1)}
+var PricingListvue_type_template_id_f21fa758_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('i',{staticClass:"fa fa-reorder reorder-pricing-list",attrs:{"aria-hidden":"true"}})])}]
 
 
-// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/PricingList.vue?vue&type=template&id=407cad98&
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/PricingList.vue?vue&type=template&id=f21fa758&
 
 // CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/PricingTemplatesModal.vue?vue&type=template&id=0ad9fcca&
 var PricingTemplatesModalvue_type_template_id_0ad9fcca_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('transition',{attrs:{"name":"asnp-modal"}},[_c('div',{staticClass:"asnp-fixed asnp-inset-0 asnp-bg-black asnp-bg-opacity-50 asnp-flex asnp-items-center asnp-justify-center asnp-transition-opacity asnp-duration-300",staticStyle:{"z-index":"9998"},on:{"click":function($event){if($event.target !== $event.currentTarget){ return null; }return _vm.$emit( 'cancel' )}}},[_c('div',{staticClass:"asnp-w-full",staticStyle:{"max-width":"900px","width":"90%"}},[_c('div',{staticClass:"asnp-bg-white asnp-rounded-lg asnp-shadow-lg asnp-transition-all asnp-duration-300 asnp-flex asnp-flex-col asnp-w-full pricing-templates-modal",staticStyle:{"height":"650px","max-height":"90vh","scrollbar-gutter":"stable"}},[_c('div',{staticClass:"asnp-p-5 asnp-border-b asnp-border-gray-200"},[_c('div',{staticClass:"asnp-flex asnp-justify-between asnp-items-center"},[_c('h3',{staticClass:"asnp-m-0 asnp-text-xl asnp-font-semibold"},[_vm._v("\n\t\t\t\t\t\t\t"+_vm._s(_vm.__(
@@ -15974,6 +16507,54 @@ var PricingTemplatesModal_component = Object(componentNormalizer["a" /* default 
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
@@ -15983,6 +16564,15 @@ var PricingTemplatesModal_component = Object(componentNormalizer["a" /* default 
   name: 'pricing-list',
   components: {
     PricingTemplatesModal: PricingTemplatesModal
+  },
+  mixins: [BulkActionMixin],
+  computed: {
+    bulkListItems: function bulkListItems() {
+      return this.pricingList;
+    },
+    bulkStoreKey: function bulkStoreKey() {
+      return 'pricingList';
+    }
   },
   data: function data() {
     return {
@@ -16011,6 +16601,7 @@ var PricingTemplatesModal_component = Object(componentNormalizer["a" /* default 
       }).then(function (response) {
         if (1 == response.success) {
           _this.$store.commit('DELETE_PRICING', _this.deleteId);
+          _this.pruneSelectedId(_this.deleteId);
           _this.pricingList = cloneDeep_default()(_this.$store.state.pricingList);
         }
         _this.showLoading = false;
@@ -16106,8 +16697,8 @@ var PricingTemplatesModal_component = Object(componentNormalizer["a" /* default 
 
 var PricingList_component = Object(componentNormalizer["a" /* default */])(
   views_PricingListvue_type_script_lang_js_,
-  PricingListvue_type_template_id_407cad98_render,
-  PricingListvue_type_template_id_407cad98_staticRenderFns,
+  PricingListvue_type_template_id_f21fa758_render,
+  PricingListvue_type_template_id_f21fa758_staticRenderFns,
   false,
   null,
   null,
@@ -16116,13 +16707,10 @@ var PricingList_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var PricingList = (PricingList_component.exports);
-// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/PricingView.vue?vue&type=template&id=7bcd18ab&
-var PricingViewvue_type_template_id_7bcd18ab_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-pricing-view"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Pricing', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-secondary wccs-page-title-action",attrs:{"to":"/pricing-list","tag":"button"}},[_vm._v(_vm._s(_vm.__( 'Cancel', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary wccs-page-title-action",attrs:{"type":"button"},on:{"click":_vm.savePricing}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Save', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.showSave),expression:"showSave"}],attrs:{"type":"danger","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'Please save changes.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.saveErrors),expression:"saveErrors"}],attrs:{"type":"danger","title":_vm.__( 'Warning!', 'easy-woocommerce-discounts' ),"message":_vm.__(
-					'There are some errors in the form please fix them and save it again.',
-					'easy-woocommerce-discounts'
-				),"dismissable":true},on:{"dismiss":function($event){_vm.saveErrors = false}}})],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.savedSuccessfully),expression:"savedSuccessfully"}],attrs:{"type":"success","title":_vm.__( 'Success!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'Saved successfully.', 'easy-woocommerce-discounts' ),"dismissable":true},on:{"dismiss":function($event){_vm.savedSuccessfully = false}}})],1),_vm._v(" "),_c('div',{staticClass:"asnp-mt-4 asnp-max-w-2xl asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Name', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.pricing.name),expression:"pricing.name"}],staticClass:"asnp-block asnp-text-field",class:{
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/PricingView.vue?vue&type=template&id=224625a6&
+var PricingViewvue_type_template_id_224625a6_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-pricing-view"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Pricing', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-secondary wccs-page-title-action",attrs:{"to":"/pricing-list","tag":"button"}},[_vm._v(_vm._s(_vm.__( 'Cancel', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('save-button',{staticClass:"wccs-page-title-action",attrs:{"saving":_vm.showLoading},on:{"click":_vm.savePricing}})],1),_vm._v(" "),_c('error-summary',{ref:"errorSummary",attrs:{"show":_vm.saveErrors,"errors":_vm.formErrors},on:{"dismiss":_vm.dismissSaveErrors}}),_vm._v(" "),_c('div',{staticClass:"asnp-mt-4 asnp-max-w-2xl asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Name', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.pricing.name),expression:"pricing.name"}],staticClass:"asnp-block asnp-text-field",class:{
 					'wccs-field-error': _vm.$v.pricing.name.$error,
-				},attrs:{"type":"text"},domProps:{"value":(_vm.pricing.name)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.pricing, "name", $event.target.value)},function($event){return _vm.$v.pricing.name.$touch()}]}}),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(! _vm.$v.pricing.name.required),expression:"! $v.pricing.name.required"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__( 'Field is required.', 'easy-woocommerce-discounts' )))])]),_vm._v(" "),_c('div',{staticClass:"asnp-space-y-1"},[_c('label',{staticClass:"asnp-inline-flex asnp-space-x-2 asnp-items-center"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Status', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('toggle',{attrs:{"value":_vm.toBool( _vm.pricing.status )},on:{"input":function($event){return _vm.setToggle( $event, 'status', 1, 0 )}}})],1),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__(
+				},attrs:{"id":"wccs-pricing-name","type":"text"},domProps:{"value":(_vm.pricing.name)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.pricing, "name", $event.target.value)},function($event){return _vm.$v.pricing.name.$touch()}]}}),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(! _vm.$v.pricing.name.required),expression:"! $v.pricing.name.required"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__( 'Field is required.', 'easy-woocommerce-discounts' )))])]),_vm._v(" "),_c('div',{staticClass:"asnp-space-y-1"},[_c('label',{staticClass:"asnp-inline-flex asnp-space-x-2 asnp-items-center"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Status', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('toggle',{attrs:{"value":_vm.toBool( _vm.pricing.status )},on:{"input":function($event){return _vm.setToggle( $event, 'status', 1, 0 )}}})],1),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__(
 					'Enable or disable the rule.',
 					'easy-woocommerce-discounts'
 				)))])]),_vm._v(" "),_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Mode', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('select',{staticClass:"asnp-block asnp-select-field",domProps:{"value":_vm.pricing.mode},on:{"change":function($event){return _vm.onModeChange( $event.target.value )}}},[_c('option',{attrs:{"value":"simple"}},[_vm._v(_vm._s(_vm.__( 'Simple', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('option',{attrs:{"value":"bulk"}},[_vm._v(_vm._s(_vm.__( 'Bulk', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('option',{attrs:{"value":"tiered","disabled":""}},[_vm._v(_vm._s(_vm.__( 'Tiered', 'easy-woocommerce-discounts' ) +
@@ -16359,7 +16947,7 @@ var PricingViewvue_type_template_id_7bcd18ab_render = function () {var _vm=this;
 					'asnp-block': true,
 					'asnp-text-field': true,
 					'wccs-field-error': _vm.$v.pricing.discount.$error,
-				},attrs:{"type":"number"},domProps:{"value":(_vm.pricing.discount)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.pricing, "discount", $event.target.value)},function($event){return _vm.$v.pricing.discount.$touch()}]}}),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.sprintf(
+				},attrs:{"id":"wccs-pricing-discount","type":"number"},domProps:{"value":(_vm.pricing.discount)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.pricing, "discount", $event.target.value)},function($event){return _vm.$v.pricing.discount.$touch()}]}}),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.sprintf(
 					_vm.__(
 						'Discount amount should be greater than %d.',
 						'easy-woocommerce-discounts'
@@ -16374,7 +16962,7 @@ var PricingViewvue_type_template_id_7bcd18ab_render = function () {var _vm=this;
 				},attrs:{"type":"number"},domProps:{"value":(_vm.pricing.usage_limit)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.pricing, "usage_limit", $event.target.value)}}}),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__(
 					'Leave blank for unlimited usage. To set a usage limit for individual users, please refer to the "User usage limit" condition in the conditions list.',
 					'easy-woocommerce-discounts'
-				)))])])]),_vm._v(" "),_c('h3',{directives:[{name:"show",rawName:"v-show",value:(_vm.isBulk || _vm.isTiered),expression:"isBulk || isTiered"}],staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Quantities', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('p',{directives:[{name:"show",rawName:"v-show",value:(_vm.isBulk || _vm.isTiered),expression:"isBulk || isTiered"}],staticClass:"asnp-mb-4",domProps:{"innerHTML":_vm._s(
+				)))])])]),_vm._v(" "),_c('h3',{directives:[{name:"show",rawName:"v-show",value:(_vm.isBulk || _vm.isTiered),expression:"isBulk || isTiered"}],staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold",attrs:{"id":"wccs-pricing-quantities"}},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Quantities', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('p',{directives:[{name:"show",rawName:"v-show",value:(_vm.isBulk || _vm.isTiered),expression:"isBulk || isTiered"}],staticClass:"asnp-mb-4",domProps:{"innerHTML":_vm._s(
 			_vm.sprintf(
 				_vm.__(
 					'Adjusts discounted products price based on quantities added to the cart.%1$s Set quantities ranges and each range discount amount.%1$s Leave Quantity maximum empty to setting no limit for range.',
@@ -16399,14 +16987,14 @@ var PricingViewvue_type_template_id_7bcd18ab_render = function () {var _vm=this;
 							_vm.__(
 								'PRO version',
 								'easy-woocommerce-discounts'
-							)))])])]),_vm._v(" "),_c('td',[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.pricing.purchase.discount),expression:"pricing.purchase.discount"}],staticClass:"asnp-text-field",attrs:{"type":"number"},domProps:{"value":(_vm.pricing.purchase.discount)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.pricing.purchase, "discount", $event.target.value)}}})])])])]):_vm._e(),_vm._v(" "),_c('h3',{directives:[{name:"show",rawName:"v-show",value:(_vm.isPurchase),expression:"isPurchase"}],staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Purchased Items', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('p',{directives:[{name:"show",rawName:"v-show",value:(_vm.isPurchase),expression:"isPurchase"}],staticClass:"asnp-mb-4"},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Buy products list.', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(
+							)))])])]),_vm._v(" "),_c('td',[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.pricing.purchase.discount),expression:"pricing.purchase.discount"}],staticClass:"asnp-text-field",attrs:{"type":"number"},domProps:{"value":(_vm.pricing.purchase.discount)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.pricing.purchase, "discount", $event.target.value)}}})])])])]):_vm._e(),_vm._v(" "),_c('h3',{directives:[{name:"show",rawName:"v-show",value:(_vm.isPurchase),expression:"isPurchase"}],staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold",attrs:{"id":"wccs-pricing-purchased-items"}},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Purchased Items', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('p',{directives:[{name:"show",rawName:"v-show",value:(_vm.isPurchase),expression:"isPurchase"}],staticClass:"asnp-mb-4"},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Buy products list.', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(
 				_vm.isPurchase &&
 				( ! _vm.pricing.purchased_items ||
 					! _vm.pricing.purchased_items.length )
 			),expression:"\n\t\t\t\tisPurchase &&\n\t\t\t\t( ! pricing.purchased_items ||\n\t\t\t\t\t! pricing.purchased_items.length )\n\t\t\t"}],attrs:{"type":"danger","title":_vm.__( 'Warning!', 'easy-woocommerce-discounts' ),"message":_vm.__(
 					'There is not any purchased item.',
 					'easy-woocommerce-discounts'
-				)}})],1),_vm._v(" "),(_vm.isPurchase)?_c('products-select-container',{attrs:{"items":_vm.pricing.purchased_items,"keyName":"purchaseProduct","hiddenRows":[ 'quantity' ],"hiddenOptions":[ 'discounted_products' ],"disabledOptions":_vm.itemsDisabledOptions,"type":"purchased"},on:{"productsUpdated":_vm.onPurchasedItemUpdated,"deleteItem":_vm.onDeleteItem,"itemAdded":_vm.addNewPurchasedProducts,"groupAdded":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}):_vm._e(),_vm._v(" "),_c('h3',{staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t"+_vm._s(_vm.discountedItems)+"\n\t")]),_vm._v(" "),_c('p',{staticClass:"asnp-mb-4"},[_vm._v(_vm._s(_vm.discountedItemsDesc))]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.pricing.items.length),expression:"! pricing.items.length"}],attrs:{"type":"danger","title":_vm.__( 'Warning!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),(! _vm.isProductsGroup)?_c('products-select-container',{attrs:{"items":_vm.pricing.items,"keyName":"product","hiddenRows":[ 'quantity' ],"hiddenOptions":[ 'discounted_products' ],"disabledOptions":_vm.itemsDisabledOptions,"type":"discounted"},on:{"productsUpdated":_vm.onDiscountedItemUpdated,"deleteItem":_vm.onDeleteItem,"itemAdded":_vm.addNewDiscountedProducts,"groupAdded":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}):_vm._e(),_vm._v(" "),_c('h3',{staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Excluded Products', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('p',{staticClass:"asnp-mb-4"},[_vm._v("\n\t\t"+_vm._s(_vm.__(
+				)}})],1),_vm._v(" "),(_vm.isPurchase)?_c('products-select-container',{attrs:{"items":_vm.pricing.purchased_items,"keyName":"purchaseProduct","hiddenRows":[ 'quantity' ],"hiddenOptions":[ 'discounted_products' ],"disabledOptions":_vm.itemsDisabledOptions,"type":"purchased"},on:{"productsUpdated":_vm.onPurchasedItemUpdated,"deleteItem":_vm.onDeleteItem,"itemAdded":_vm.addNewPurchasedProducts,"groupAdded":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}):_vm._e(),_vm._v(" "),_c('h3',{staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold",attrs:{"id":"wccs-pricing-items"}},[_vm._v("\n\t\t"+_vm._s(_vm.discountedItems)+"\n\t")]),_vm._v(" "),_c('p',{staticClass:"asnp-mb-4"},[_vm._v(_vm._s(_vm.discountedItemsDesc))]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.pricing.items.length),expression:"! pricing.items.length"}],attrs:{"type":"danger","title":_vm.__( 'Warning!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),(! _vm.isProductsGroup)?_c('products-select-container',{attrs:{"items":_vm.pricing.items,"keyName":"product","hiddenRows":[ 'quantity' ],"hiddenOptions":[ 'discounted_products' ],"disabledOptions":_vm.itemsDisabledOptions,"type":"discounted"},on:{"productsUpdated":_vm.onDiscountedItemUpdated,"deleteItem":_vm.onDeleteItem,"itemAdded":_vm.addNewDiscountedProducts,"groupAdded":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}):_vm._e(),_vm._v(" "),_c('h3',{staticClass:"asnp-my-4 asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Excluded Products', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),_c('p',{staticClass:"asnp-mb-4"},[_vm._v("\n\t\t"+_vm._s(_vm.__(
 				'Exclude products from this rule.',
 				'easy-woocommerce-discounts'
 			))+"\n\t")]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.pricing.exclude_items.length),expression:"! pricing.exclude_items.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),_c('products-select-container',{attrs:{"items":_vm.pricing.exclude_items,"keyName":"excludeProduct","hiddenRows":[ 'quantity' ],"hiddenOptions":_vm.excludeItemsHiddenOptions,"type":"excluded"},on:{"productsUpdated":_vm.onExcludedItemUpdated,"deleteItem":_vm.onDeleteItem,"itemAdded":_vm.addNewExcludedProducts,"groupAdded":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}),_vm._v(" "),_c('div',{staticClass:"asnp-my-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('h3',{staticClass:"asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Date Time', 'easy-woocommerce-discounts' ))+"\n\t\t\t"),_c('current-time')],1)]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.pricing.date_time.length),expression:"! pricing.date_time.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__(
@@ -16415,11 +17003,11 @@ var PricingViewvue_type_template_id_7bcd18ab_render = function () {var _vm=this;
 				)}})],1),_vm._v(" "),_c('date-time-container',{attrs:{"items":_vm.pricing.date_time},on:{"dateTimeUpdated":_vm.onDateTimeItemUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewDateTime,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}),_vm._v(" "),_c('div',{staticClass:"asnp-my-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('h3',{staticClass:"asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Conditions', 'easy-woocommerce-discounts' ))+"\n\t\t")])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.pricing.conditions.length),expression:"! pricing.conditions.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__(
 					'There is not any condition.',
 					'easy-woocommerce-discounts'
-				)}})],1),_vm._v(" "),_c('conditions-container',{attrs:{"items":_vm.pricing.conditions,"ignoreGroups":_vm.ignoreGroups,"ignoreItems":_vm.ignoreItems},on:{"conditionUpdated":_vm.onPricingConditionUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewCondition,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}})],1)}
-var PricingViewvue_type_template_id_7bcd18ab_staticRenderFns = []
+				)}})],1),_vm._v(" "),_c('conditions-container',{attrs:{"items":_vm.pricing.conditions,"ignoreGroups":_vm.ignoreGroups,"ignoreItems":_vm.ignoreItems},on:{"conditionUpdated":_vm.onPricingConditionUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewCondition,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}),_vm._v(" "),_c('save-bar',{attrs:{"show":_vm.showSave,"saving":_vm.showLoading,"cancel-to":"/pricing-list","show-leave-modal":_vm.showLeaveModal},on:{"save":_vm.savePricing,"confirm-leave":_vm.confirmLeave,"cancel-leave":_vm.cancelLeave}})],1)}
+var PricingViewvue_type_template_id_224625a6_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/PricingView.vue?vue&type=template&id=7bcd18ab&
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/PricingView.vue?vue&type=template&id=224625a6&
 
 // EXTERNAL MODULE: external {"this":["ewd","validators"]}
 var external_this_ewd_validators_ = __webpack_require__(68);
@@ -17848,25 +18436,8 @@ function PricingViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != 
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
+
 
 
 
@@ -17890,6 +18461,7 @@ function PricingViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != 
     ProductsSelectContainer: ProductsSelectContainer,
     ConditionsContainer: ConditionsContainer
   },
+  mixins: [UnsavedChangesMixin, FormValidationMixin],
   data: function data() {
     var _this$$route, _this$$route$query;
     var pricing = {
@@ -17949,9 +18521,6 @@ function PricingViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != 
       id: id,
       pricing: pricing,
       ordering: pricing.ordering,
-      showSave: false,
-      savedSuccessfully: false,
-      saveErrors: false,
       showLoading: false,
       ignoreGroups: ['shipping_package', 'shipping_package_items'],
       ignoreItems: ['subtotal_including_tax_excluding_coupons', 'subtotal_excluding_tax_excluding_coupons'],
@@ -18161,29 +18730,62 @@ function PricingViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != 
     addNewCondition: function addNewCondition(index) {
       this.pricing.conditions[index].push(this.initialCondition());
     },
-    checkErrors: function checkErrors() {
+    getFormErrors: function getFormErrors() {
+      var errors = [];
       if (!this.pricing.name || !this.pricing.name.trim().length) {
-        return this.saveErrors = true;
-      } else if (!this.pricing.items.length) {
-        return this.saveErrors = true;
-      } else if (this.isSimple) {
-        if (null == this.pricing.discount || !String(this.pricing.discount).trim().length || isNaN(this.pricing.discount) || parseFloat(this.pricing.discount) <= 0) {
-          return this.saveErrors = true;
-        }
-      } else if (this.isPurchase) {
-        if (!this.pricing.purchased_items || !this.pricing.purchased_items.length) {
-          return this.saveErrors = true;
-        }
-      } else if (this.isBulk || this.isTiered) {
-        if (!this.pricing.quantities || !this.pricing.quantities.length) {
-          return this.saveErrors = true;
-        }
-      } else if (this.isProductsGroup) {
-        if (null == this.pricing.discount || !String(this.pricing.discount).trim().length || isNaN(this.pricing.discount) || parseFloat(this.pricing.discount) <= 0) {
-          return this.saveErrors = true;
+        errors.push({
+          key: 'name',
+          label: this.__('Name', 'easy-woocommerce-discounts'),
+          message: this.__('Field is required.', 'easy-woocommerce-discounts'),
+          target: '#wccs-pricing-name'
+        });
+      }
+      if (this.isSimple || this.isProductsGroup) {
+        if (null == this.pricing.discount || !String(this.pricing.discount).trim().length) {
+          errors.push({
+            key: 'discount',
+            label: this.__('Adjustment', 'easy-woocommerce-discounts'),
+            message: this.__('Field is required.', 'easy-woocommerce-discounts'),
+            target: '#wccs-pricing-discount'
+          });
+        } else if (isNaN(this.pricing.discount) || parseFloat(this.pricing.discount) <= 0) {
+          errors.push({
+            key: 'discount',
+            label: this.__('Adjustment', 'easy-woocommerce-discounts'),
+            message: this.sprintf(this.__('Discount amount should be greater than %d.', 'easy-woocommerce-discounts'), 0),
+            target: '#wccs-pricing-discount'
+          });
         }
       }
-      return this.saveErrors = false;
+      if (this.isBulk || this.isTiered) {
+        if (!this.pricing.quantities || !this.pricing.quantities.length) {
+          errors.push({
+            key: 'quantities',
+            label: this.__('Quantities', 'easy-woocommerce-discounts'),
+            message: this.__('Please add at least one quantity range.', 'easy-woocommerce-discounts'),
+            target: '#wccs-pricing-quantities'
+          });
+        }
+      }
+      if (this.isPurchase) {
+        if (!this.pricing.purchased_items || !this.pricing.purchased_items.length) {
+          errors.push({
+            key: 'purchased_items',
+            label: this.__('Purchased Items', 'easy-woocommerce-discounts'),
+            message: this.__('Please add at least one purchased item.', 'easy-woocommerce-discounts'),
+            target: '#wccs-pricing-purchased-items'
+          });
+        }
+      }
+      if (!this.pricing.items || !this.pricing.items.length) {
+        errors.push({
+          key: 'items',
+          label: this.discountedItems,
+          message: this.__('Please add at least one item.', 'easy-woocommerce-discounts'),
+          target: '#wccs-pricing-items'
+        });
+      }
+      return errors;
     },
     savePricing: function savePricing() {
       var _this = this;
@@ -18191,7 +18793,6 @@ function PricingViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != 
         return;
       }
       this.showLoading = true;
-      this.savedSuccessfully = false;
       var data = {
         type: PRICING_TYPE,
         status: this.pricing.status,
@@ -18244,12 +18845,24 @@ function PricingViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != 
             _this.id = parseInt(response.condition.id);
           }
           _this.$store.commit('ADD_PRICING', response.condition);
-          _this.showSave = false;
-          _this.savedSuccessfully = true;
+          _this.markAsSaved();
+          _this.$store.commit('message/setMessage', {
+            message: _this.__('Saved successfully.', 'easy-woocommerce-discounts'),
+            type: 'success'
+          });
+        } else {
+          _this.$store.commit('message/setMessage', {
+            message: response && response.message || _this.__('Errors occurred in saving condition.', 'easy-woocommerce-discounts'),
+            type: 'error'
+          });
         }
         _this.showLoading = false;
       })["catch"](function (error) {
         _this.showLoading = false;
+        _this.$store.commit('message/setMessage', {
+          message: error && error.message || _this.__('Errors occurred in saving condition.', 'easy-woocommerce-discounts'),
+          type: 'error'
+        });
         console.log(error);
       });
     },
@@ -19487,6 +20100,9 @@ function PricingViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != 
     isExclude: function isExclude() {
       return 'exclude' === this.pricing.mode;
     },
+    dirtyModel: function dirtyModel() {
+      return this.pricing;
+    },
     discountedItems: function discountedItems() {
       if (this.isSimple || this.isBulk || this.isTiered || this.isPurchase || this.isPurchaseSame || this.isBOGO) {
         return Object(external_this_wp_i18n_["__"])('Discounted products', 'easy-woocommerce-discounts');
@@ -19513,16 +20129,6 @@ function PricingViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != 
         return ['categories_in_list', 'categories_not_in_list', 'all_products', 'products_not_in_list'];
       }
       return [];
-    }
-  },
-  watch: {
-    pricing: {
-      handler: function handler(newPricing) {
-        if (this.id > 0) {
-          this.showSave = true;
-        }
-      },
-      deep: true
     }
   },
   validations: {
@@ -19552,8 +20158,8 @@ function PricingViewvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != 
 
 var PricingView_component = Object(componentNormalizer["a" /* default */])(
   views_PricingViewvue_type_script_lang_js_,
-  PricingViewvue_type_template_id_7bcd18ab_render,
-  PricingViewvue_type_template_id_7bcd18ab_staticRenderFns,
+  PricingViewvue_type_template_id_224625a6_render,
+  PricingViewvue_type_template_id_224625a6_staticRenderFns,
   false,
   null,
   null,
@@ -19618,8 +20224,11 @@ var CheckoutFeeList_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var CheckoutFeeList = (CheckoutFeeList_component.exports);
-// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/ShippingList.vue?vue&type=template&id=af3b5738&
-var ShippingListvue_type_template_id_af3b5738_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-shipping-list"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Shipping Methods', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":"/shipping/new"}},[_vm._v(_vm._s(_vm.__( 'Add New', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary",on:{"click":function($event){_vm.showTemplatesModal = true}}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Add from Template', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.shippingList.length),expression:"shippingList.length"}],staticClass:"asnp-flex asnp-flex-col"},[_c('div',{staticClass:"asnp-my-2 asnp-overflow-x-auto sm:asnp-mx-6 lg:asnp-mx-8"},[_c('div',{staticClass:"asnp-py-2 asnp-align-middle asnp-inline-block asnp-min-w-full sm:asnp-px-6 lg:asnp-px-8"},[_c('div',{staticClass:"asnp-shadow asnp-overflow-hidden asnp-border-b asnp-border-gray-200 sm:asnp-rounded-lg"},[_c('table',{staticClass:"asnp-min-w-full asnp-divide-y asnp-divide-gray-200",attrs:{"id":"shipping-list"}},[_c('thead',{staticClass:"asnp-bg-gray-50"},[_c('tr',[_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}}),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/ShippingList.vue?vue&type=template&id=569e677c&
+var ShippingListvue_type_template_id_569e677c_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-shipping-list"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Shipping Methods', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-primary",attrs:{"to":"/shipping/new"}},[_vm._v(_vm._s(_vm.__( 'Add New', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary",on:{"click":function($event){_vm.showTemplatesModal = true}}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Add from Template', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.shippingList.length),expression:"shippingList.length"}],staticClass:"asnp-flex asnp-flex-col"},[_c('div',{staticClass:"asnp-my-2 asnp-overflow-x-auto sm:asnp-mx-6 lg:asnp-mx-8"},[_c('div',{staticClass:"asnp-py-2 asnp-align-middle asnp-inline-block asnp-min-w-full sm:asnp-px-6 lg:asnp-px-8"},[_c('bulk-actions',{attrs:{"selected-count":_vm.selectedIds.length,"disabled":_vm.showLoading},on:{"apply":_vm.onBulkActionApply},model:{value:(_vm.bulkAction),callback:function ($$v) {_vm.bulkAction=$$v},expression:"bulkAction"}}),_vm._v(" "),_c('div',{staticClass:"asnp-shadow asnp-overflow-hidden asnp-border-b asnp-border-gray-200 sm:asnp-rounded-lg"},[_c('table',{staticClass:"asnp-min-w-full asnp-divide-y asnp-divide-gray-200",attrs:{"id":"shipping-list"}},[_c('thead',{staticClass:"asnp-bg-gray-50"},[_c('tr',[_c('th',{staticClass:"asnp-w-10 asnp-px-4 asnp-py-3 asnp-text-left",attrs:{"scope":"col"}},[_c('input',{staticClass:"asnp-wccs-checkbox asnp-cursor-pointer",attrs:{"type":"checkbox","aria-label":_vm.__(
+												'Select all',
+												'easy-woocommerce-discounts'
+											)},domProps:{"checked":_vm.isAllSelected,"indeterminate":_vm.isIndeterminate},on:{"change":_vm.toggleSelectAll}})]),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}}),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
 											'ID',
 											'easy-woocommerce-discounts'
 										))+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('th',{staticClass:"asnp-px-6 asnp-py-3 asnp-text-left asnp-text-xs asnp-font-medium asnp-text-gray-500 asnp-uppercase asnp-tracking-wider",attrs:{"scope":"col"}},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(_vm.__(
@@ -19637,7 +20246,10 @@ var ShippingListvue_type_template_id_af3b5738_render = function () {var _vm=this
 										))+"\n\t\t\t\t\t\t\t\t")])])]),_vm._v(" "),_c('tbody',{directives:[{name:"sortable",rawName:"v-sortable",value:({
 								handle: '.reorder-shipping-list',
 								onUpdate: _vm.updateOrders,
-							}),expression:"{\n\t\t\t\t\t\t\t\thandle: '.reorder-shipping-list',\n\t\t\t\t\t\t\t\tonUpdate: updateOrders,\n\t\t\t\t\t\t\t}"}],staticClass:"asnp-bg-white asnp-divide-y asnp-divide-gray-200"},_vm._l((_vm.shippingList),function(shipping,index){return _c('tr',{key:shipping.id},[_vm._m(0,true),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(shipping.id)+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"hover:asnp-text-indigo-500 focus:asnp-outline-none focus:asnp-shadow-none",attrs:{"to":'/shipping/' + shipping.id}},[_vm._v(_vm._s(shipping.name +
+							}),expression:"{\n\t\t\t\t\t\t\t\thandle: '.reorder-shipping-list',\n\t\t\t\t\t\t\t\tonUpdate: updateOrders,\n\t\t\t\t\t\t\t}"}],staticClass:"asnp-bg-white asnp-divide-y asnp-divide-gray-200"},_vm._l((_vm.shippingList),function(shipping,index){return _c('tr',{key:shipping.id},[_c('td',{staticClass:"asnp-w-10 asnp-px-4 asnp-py-4 asnp-whitespace-nowrap"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.selectedIds),expression:"selectedIds"}],staticClass:"asnp-wccs-checkbox asnp-cursor-pointer",attrs:{"type":"checkbox","aria-label":_vm.__(
+												'Select item',
+												'easy-woocommerce-discounts'
+											)},domProps:{"value":shipping.id,"checked":Array.isArray(_vm.selectedIds)?_vm._i(_vm.selectedIds,shipping.id)>-1:(_vm.selectedIds)},on:{"change":function($event){var $$a=_vm.selectedIds,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=shipping.id,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.selectedIds=$$a.concat([$$v]))}else{$$i>-1&&(_vm.selectedIds=$$a.slice(0,$$i).concat($$a.slice($$i+1)))}}else{_vm.selectedIds=$$c}}}})]),_vm._v(" "),_vm._m(0,true),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_vm._v("\n\t\t\t\t\t\t\t\t\t"+_vm._s(shipping.id)+"\n\t\t\t\t\t\t\t\t")]),_vm._v(" "),_c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('router-link',{staticClass:"hover:asnp-text-indigo-500 focus:asnp-outline-none focus:asnp-shadow-none",attrs:{"to":'/shipping/' + shipping.id}},[_vm._v(_vm._s(shipping.name +
 											( null !=
 												shipping.private_note &&
 											shipping.private_note.length
@@ -19675,11 +20287,11 @@ var ShippingListvue_type_template_id_af3b5738_render = function () {var _vm=this
 											)}},[_c('i',{staticClass:"fa fa-bar-chart",attrs:{"aria-hidden":"true"}})]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-delete",attrs:{"title":_vm.__(
 												'Delete',
 												'easy-woocommerce-discounts'
-											)},on:{"click":function($event){return _vm.showDeleteWarning( shipping.id )}}},[_c('i',{staticClass:"fa fa-remove",attrs:{"aria-hidden":"true"}})])],1)])}),0)])])])])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.shippingList.length),expression:"! shippingList.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' ),"style-object":{ width: '600px', 'margin-top': '20px' }}})],1),_vm._v(" "),(_vm.showDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.deleteItem()},"cancel":function($event){_vm.showDeleteModal = false}}}):_vm._e(),_vm._v(" "),(_vm.showTemplatesModal)?_c('shipping-templates-modal',{on:{"cancel":function($event){_vm.showTemplatesModal = false},"add-campaign":_vm.handleAddCampaign}}):_vm._e()],1)}
-var ShippingListvue_type_template_id_af3b5738_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('i',{staticClass:"fa fa-reorder reorder-shipping-list",attrs:{"aria-hidden":"true"}})])}]
+											)},on:{"click":function($event){return _vm.showDeleteWarning( shipping.id )}}},[_c('i',{staticClass:"fa fa-remove",attrs:{"aria-hidden":"true"}})])],1)])}),0)])])],1)])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.shippingList.length),expression:"! shippingList.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'There is not any item.', 'easy-woocommerce-discounts' ),"style-object":{ width: '600px', 'margin-top': '20px' }}})],1),_vm._v(" "),(_vm.showDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.deleteItem()},"cancel":function($event){_vm.showDeleteModal = false}}}):_vm._e(),_vm._v(" "),(_vm.showBulkDeleteModal)?_c('modal',{on:{"apply":function($event){return _vm.bulkDeleteItems()},"cancel":function($event){_vm.showBulkDeleteModal = false}}},[_c('p',{attrs:{"slot":"body"},slot:"body"},[_vm._v(_vm._s(_vm.bulkDeleteMessage))])]):_vm._e(),_vm._v(" "),(_vm.showTemplatesModal)?_c('shipping-templates-modal',{on:{"cancel":function($event){_vm.showTemplatesModal = false},"add-campaign":_vm.handleAddCampaign}}):_vm._e()],1)}
+var ShippingListvue_type_template_id_569e677c_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"asnp-px-6 asnp-py-4 asnp-whitespace-nowrap"},[_c('i',{staticClass:"fa fa-reorder reorder-shipping-list",attrs:{"aria-hidden":"true"}})])}]
 
 
-// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/ShippingList.vue?vue&type=template&id=af3b5738&
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/ShippingList.vue?vue&type=template&id=569e677c&
 
 // CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/ShippingTemplatesModal.vue?vue&type=template&id=19cfa8b1&
 var ShippingTemplatesModalvue_type_template_id_19cfa8b1_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('transition',{attrs:{"name":"asnp-modal"}},[_c('div',{staticClass:"asnp-fixed asnp-inset-0 asnp-bg-black asnp-bg-opacity-50 asnp-flex asnp-items-center asnp-justify-center asnp-transition-opacity asnp-duration-300",staticStyle:{"z-index":"9998"},on:{"click":function($event){if($event.target !== $event.currentTarget){ return null; }return _vm.$emit( 'cancel' )}}},[_c('div',{staticClass:"asnp-w-full",staticStyle:{"max-width":"900px","width":"90%"}},[_c('div',{staticClass:"asnp-bg-white asnp-rounded-lg asnp-shadow-lg asnp-transition-all asnp-duration-300 asnp-flex asnp-flex-col asnp-w-full shipping-templates-modal",staticStyle:{"height":"650px","max-height":"90vh","scrollbar-gutter":"stable"}},[_c('div',{staticClass:"asnp-p-5 asnp-border-b asnp-border-gray-200"},[_c('div',{staticClass:"asnp-flex asnp-justify-between asnp-items-center"},[_c('h3',{staticClass:"asnp-m-0 asnp-text-xl asnp-font-semibold"},[_vm._v("\n\t\t\t\t\t\t\t"+_vm._s(_vm.__(
@@ -21035,6 +21647,54 @@ var ShippingTemplatesModal_component = Object(componentNormalizer["a" /* default
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
@@ -21044,6 +21704,15 @@ var ShippingTemplatesModal_component = Object(componentNormalizer["a" /* default
   name: 'shipping-list',
   components: {
     ShippingTemplatesModal: ShippingTemplatesModal
+  },
+  mixins: [BulkActionMixin],
+  computed: {
+    bulkListItems: function bulkListItems() {
+      return this.shippingList;
+    },
+    bulkStoreKey: function bulkStoreKey() {
+      return 'shippingList';
+    }
   },
   data: function data() {
     return {
@@ -21072,6 +21741,7 @@ var ShippingTemplatesModal_component = Object(componentNormalizer["a" /* default
       }).then(function (response) {
         if (1 == response.success) {
           _this.$store.commit('DELETE_SHIPPING', _this.deleteId);
+          _this.pruneSelectedId(_this.deleteId);
           _this.shippingList = cloneDeep_default()(_this.$store.state.shippingList);
         }
         _this.showLoading = false;
@@ -21167,8 +21837,8 @@ var ShippingTemplatesModal_component = Object(componentNormalizer["a" /* default
 
 var ShippingList_component = Object(componentNormalizer["a" /* default */])(
   views_ShippingListvue_type_script_lang_js_,
-  ShippingListvue_type_template_id_af3b5738_render,
-  ShippingListvue_type_template_id_af3b5738_staticRenderFns,
+  ShippingListvue_type_template_id_569e677c_render,
+  ShippingListvue_type_template_id_569e677c_staticRenderFns,
   false,
   null,
   null,
@@ -21177,15 +21847,12 @@ var ShippingList_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var ShippingList = (ShippingList_component.exports);
-// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/Shipping.vue?vue&type=template&id=6b43a7c0&
-var Shippingvue_type_template_id_6b43a7c0_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-shipping-view"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Shipping Method', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-secondary wccs-page-title-action",attrs:{"to":"/shipping-list","tag":"button"}},[_vm._v(_vm._s(_vm.__( 'Cancel', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary wccs-page-title-action",attrs:{"type":"button"},on:{"click":_vm.save}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Save', 'easy-woocommerce-discounts' ))+"\n\t\t")])],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.showSave),expression:"showSave"}],attrs:{"type":"danger","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'Please save changes.', 'easy-woocommerce-discounts' )}})],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.saveErrors),expression:"saveErrors"}],attrs:{"type":"danger","title":_vm.__( 'Warning!', 'easy-woocommerce-discounts' ),"message":_vm.__(
-					'There are some errors in the form please fix them and save it again.',
-					'easy-woocommerce-discounts'
-				),"dismissable":true},on:{"dismiss":function($event){_vm.saveErrors = false}}})],1),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(_vm.savedSuccessfully),expression:"savedSuccessfully"}],attrs:{"type":"success","title":_vm.__( 'Success!', 'easy-woocommerce-discounts' ),"message":_vm.__( 'Saved successfully.', 'easy-woocommerce-discounts' ),"dismissable":true},on:{"dismiss":function($event){_vm.savedSuccessfully = false}}})],1),_vm._v(" "),_c('div',{staticClass:"asnp-mt-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Name', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.shipping.name),expression:"shipping.name"}],class:{
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/Shipping.vue?vue&type=template&id=33f87f40&
+var Shippingvue_type_template_id_33f87f40_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-shipping-view"}},[_c('loading',{attrs:{"show":_vm.showLoading}}),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-space-x-2"},[_c('h1',{staticClass:"asnp-heading-inline"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Shipping Method', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_c('router-link',{staticClass:"asnp-btn asnp-btn-secondary wccs-page-title-action",attrs:{"to":"/shipping-list","tag":"button"}},[_vm._v(_vm._s(_vm.__( 'Cancel', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('save-button',{staticClass:"wccs-page-title-action",attrs:{"saving":_vm.showLoading},on:{"click":_vm.save}})],1),_vm._v(" "),_c('error-summary',{ref:"errorSummary",attrs:{"show":_vm.saveErrors,"errors":_vm.formErrors},on:{"dismiss":_vm.dismissSaveErrors}}),_vm._v(" "),_c('div',{staticClass:"asnp-mt-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Name', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.shipping.name),expression:"shipping.name"}],class:{
 					'asnp-block': true,
 					'asnp-text-field': true,
 					'wccs-field-error': _vm.$v.shipping.name.$error,
-				},attrs:{"type":"text"},domProps:{"value":(_vm.shipping.name)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.shipping, "name", $event.target.value)},function($event){return _vm.$v.shipping.name.$touch()}]}}),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(! _vm.$v.shipping.name.required),expression:"! $v.shipping.name.required"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__( 'Field is required.', 'easy-woocommerce-discounts' )))])]),_vm._v(" "),_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Private Note', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.shipping.private_note),expression:"shipping.private_note"}],staticClass:"asnp-block asnp-text-field",attrs:{"type":"text"},domProps:{"value":(_vm.shipping.private_note)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.shipping, "private_note", $event.target.value)}}})]),_vm._v(" "),_c('div',{staticClass:"asnp-space-y-1"},[_c('label',{staticClass:"asnp-inline-flex asnp-space-x-2 asnp-items-center"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Status', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('toggle',{attrs:{"value":_vm.toBool( _vm.shipping.status )},on:{"input":function($event){return _vm.setToggle( $event, 'status', 1, 0 )}}})],1),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__(
+				},attrs:{"id":"wccs-shipping-name","type":"text"},domProps:{"value":(_vm.shipping.name)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.shipping, "name", $event.target.value)},function($event){return _vm.$v.shipping.name.$touch()}]}}),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(! _vm.$v.shipping.name.required),expression:"! $v.shipping.name.required"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__( 'Field is required.', 'easy-woocommerce-discounts' )))])]),_vm._v(" "),_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Private Note', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.shipping.private_note),expression:"shipping.private_note"}],staticClass:"asnp-block asnp-text-field",attrs:{"type":"text"},domProps:{"value":(_vm.shipping.private_note)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.shipping, "private_note", $event.target.value)}}})]),_vm._v(" "),_c('div',{staticClass:"asnp-space-y-1"},[_c('label',{staticClass:"asnp-inline-flex asnp-space-x-2 asnp-items-center"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Status', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('toggle',{attrs:{"value":_vm.toBool( _vm.shipping.status )},on:{"input":function($event){return _vm.setToggle( $event, 'status', 1, 0 )}}})],1),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__(
 					'Enable or disable the rule.',
 					'easy-woocommerce-discounts'
 				)))])]),_vm._v(" "),_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Apply Mode', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('select',{directives:[{name:"model",rawName:"v-model",value:(_vm.shipping.apply_mode),expression:"shipping.apply_mode"}],staticClass:"asnp-block asnp-select-field",on:{"change":function($event){var $$selectedVal = Array.prototype.filter.call($event.target.options,function(o){return o.selected}).map(function(o){var val = "_value" in o ? o._value : o.value;return val}); _vm.$set(_vm.shipping, "apply_mode", $event.target.multiple ? $$selectedVal : $$selectedVal[0])}}},[_c('optgroup',{attrs:{"label":_vm.__( 'Non Exclusive', 'easy-woocommerce-discounts' )}},[_c('option',{attrs:{"value":"all"}},[_vm._v(_vm._s(_vm.__(
@@ -21200,8 +21867,20 @@ var Shippingvue_type_template_id_6b43a7c0_render = function () {var _vm=this;var
 						)))])])])]),_vm._v(" "),_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Tax Status', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('select',{directives:[{name:"model",rawName:"v-model",value:(_vm.shipping.tax_status),expression:"shipping.tax_status"}],staticClass:"asnp-block asnp-select-field",on:{"change":function($event){var $$selectedVal = Array.prototype.filter.call($event.target.options,function(o){return o.selected}).map(function(o){var val = "_value" in o ? o._value : o.value;return val}); _vm.$set(_vm.shipping, "tax_status", $event.target.multiple ? $$selectedVal : $$selectedVal[0])}}},[_c('option',{attrs:{"value":"taxable"}},[_vm._v(_vm._s(_vm.__( 'Taxable', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('option',{attrs:{"value":"none"}},[_vm._v(_vm._s(_vm.__( 'None', 'easy-woocommerce-discounts' )))])])]),_vm._v(" "),_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Cost', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.shipping.cost),expression:"shipping.cost"}],class:{
 					'asnp-block': true,
 					'asnp-text-field': true,
-					'wccs-field-error': _vm.$v.shipping.cost.$error,
-				},attrs:{"type":"number"},domProps:{"value":(_vm.shipping.cost)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.shipping, "cost", $event.target.value)},function($event){return _vm.$v.shipping.cost.$touch()}]}}),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__( 'A base shipping cost.', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(! _vm.$v.shipping.cost.required),expression:"! $v.shipping.cost.required"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__( 'Field is required.', 'easy-woocommerce-discounts' )))])]),_vm._v(" "),_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Cost Per Quantity', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.shipping.cost_per_quantity),expression:"shipping.cost_per_quantity"}],staticClass:"asnp-block asnp-text-field",attrs:{"type":"text"},domProps:{"value":(_vm.shipping.cost_per_quantity)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.shipping, "cost_per_quantity", $event.target.value)}}}),_vm._v(" "),_c('label',{staticClass:"asnp-block",domProps:{"innerHTML":_vm._s(
+					'wccs-field-error':
+						_vm.$v.shipping.cost.$error ||
+						( _vm.hasAttemptedSave &&
+							( isNaN( _vm.shipping.cost ) ||
+								0 > parseFloat( _vm.shipping.cost ) ) ),
+				},attrs:{"id":"wccs-shipping-cost","type":"number"},domProps:{"value":(_vm.shipping.cost)},on:{"input":[function($event){if($event.target.composing){ return; }_vm.$set(_vm.shipping, "cost", $event.target.value)},function($event){return _vm.$v.shipping.cost.$touch()}]}}),_vm._v(" "),_c('label',{staticClass:"asnp-block"},[_vm._v(_vm._s(_vm.__( 'A base shipping cost.', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(! _vm.$v.shipping.cost.required),expression:"! $v.shipping.cost.required"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__( 'Field is required.', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('label',{directives:[{name:"show",rawName:"v-show",value:(
+					_vm.hasAttemptedSave &&
+					_vm.$v.shipping.cost.required &&
+					( isNaN( _vm.shipping.cost ) ||
+						0 > parseFloat( _vm.shipping.cost ) )
+				),expression:"\n\t\t\t\t\thasAttemptedSave &&\n\t\t\t\t\t$v.shipping.cost.required &&\n\t\t\t\t\t( isNaN( shipping.cost ) ||\n\t\t\t\t\t\t0 > parseFloat( shipping.cost ) )\n\t\t\t\t"}],staticClass:"asnp-error-msg asnp-block"},[_vm._v(_vm._s(_vm.__(
+						'Cost must be 0 or greater.',
+						'easy-woocommerce-discounts'
+					)))])]),_vm._v(" "),_c('label',{staticClass:"asnp-block asnp-space-y-1"},[_c('span',{staticClass:"asnp-field-title"},[_vm._v(_vm._s(_vm.__( 'Cost Per Quantity', 'easy-woocommerce-discounts' )))]),_vm._v(" "),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.shipping.cost_per_quantity),expression:"shipping.cost_per_quantity"}],staticClass:"asnp-block asnp-text-field",attrs:{"type":"text"},domProps:{"value":(_vm.shipping.cost_per_quantity)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.shipping, "cost_per_quantity", $event.target.value)}}}),_vm._v(" "),_c('label',{staticClass:"asnp-block",domProps:{"innerHTML":_vm._s(
 					_vm.sprintf(
 						_vm.__(
 							'Cost for each item quantity in the cart.%1$s Use %2$s a for percentage base amount. e.g: %3$s',
@@ -21249,11 +21928,11 @@ var Shippingvue_type_template_id_6b43a7c0_render = function () {var _vm=this;var
 				)}})],1),_vm._v(" "),_c('date-time-container',{attrs:{"items":_vm.shipping.date_time},on:{"dateTimeUpdated":_vm.onDateTimeItemUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewDateTime,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}),_vm._v(" "),_c('div',{staticClass:"asnp-my-4 asnp-max-w-lg asnp-grid asnp-grid-cols-1 asnp-gap-6"},[_c('h3',{staticClass:"asnp-text-gray-700 asnp-text-lg asnp-font-semibold"},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Conditions', 'easy-woocommerce-discounts' ))+"\n\t\t")])]),_vm._v(" "),_c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[_c('alert',{directives:[{name:"show",rawName:"v-show",value:(! _vm.shipping.conditions.length),expression:"! shipping.conditions.length"}],attrs:{"type":"info","title":_vm.__( 'Info!', 'easy-woocommerce-discounts' ),"message":_vm.__(
 					'There is not any condition.',
 					'easy-woocommerce-discounts'
-				)}})],1),_vm._v(" "),_c('conditions-container',{attrs:{"items":_vm.shipping.conditions},on:{"conditionUpdated":_vm.onConditionUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewCondition,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}})],1)}
-var Shippingvue_type_template_id_6b43a7c0_staticRenderFns = []
+				)}})],1),_vm._v(" "),_c('conditions-container',{attrs:{"items":_vm.shipping.conditions},on:{"conditionUpdated":_vm.onConditionUpdated,"deleteItem":_vm.onDeleteItem,"addItem":_vm.addNewCondition,"addGroup":_vm.onAddGroup,"deleteGroup":_vm.onDeleteGroup}}),_vm._v(" "),_c('save-bar',{attrs:{"show":_vm.showSave,"saving":_vm.showLoading,"cancel-to":"/shipping-list","show-leave-modal":_vm.showLeaveModal},on:{"save":_vm.save,"confirm-leave":_vm.confirmLeave,"cancel-leave":_vm.cancelLeave}})],1)}
+var Shippingvue_type_template_id_33f87f40_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/Shipping.vue?vue&type=template&id=6b43a7c0&
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/views/Shipping.vue?vue&type=template&id=33f87f40&
 
 // CONCATENATED MODULE: ./node_modules/babel-loader/lib!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/views/Shipping.vue?vue&type=script&lang=js&
 function Shippingvue_type_script_lang_js_typeof(o) { "@babel/helpers - typeof"; return Shippingvue_type_script_lang_js_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, Shippingvue_type_script_lang_js_typeof(o); }
@@ -21644,9 +22323,8 @@ function Shippingvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Shi
 //
 //
 //
-//
-//
-//
+
+
 
 
 
@@ -21660,6 +22338,7 @@ function Shippingvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Shi
     DateTimeContainer: DateTimeContainer,
     ConditionsContainer: ConditionsContainer
   },
+  mixins: [UnsavedChangesMixin, FormValidationMixin],
   data: function data() {
     var _this$$route, _this$$route$query;
     var shipping = {
@@ -21699,12 +22378,14 @@ function Shippingvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Shi
       id: id,
       shipping: shipping,
       ordering: shipping.ordering,
-      showSave: false,
-      savedSuccessfully: false,
-      saveErrors: false,
       showLoading: false,
       hiddenOptions: ['discounted_products', 'recently_viewed_products', 'similar_products_to_customer_cart_products']
     };
+  },
+  computed: {
+    dirtyModel: function dirtyModel() {
+      return this.shipping;
+    }
   },
   methods: {
     getFromTemplate: function getFromTemplate(slug) {
@@ -22053,13 +22734,32 @@ function Shippingvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Shi
       var falseValue = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
       this.shipping = Object.assign({}, this.shipping, Shippingvue_type_script_lang_js_defineProperty({}, prop, value ? trueValue : falseValue));
     },
-    checkErrors: function checkErrors() {
+    getFormErrors: function getFormErrors() {
+      var errors = [];
       if (!this.shipping.name || !this.shipping.name.trim().length) {
-        return this.saveErrors = true;
-      } else if (null == this.shipping.cost || !String(this.shipping.cost).trim().length || isNaN(this.shipping.cost) || 0 > parseFloat(this.shipping.cost)) {
-        return this.saveErrors = true;
+        errors.push({
+          key: 'name',
+          label: this.__('Name', 'easy-woocommerce-discounts'),
+          message: this.__('Field is required.', 'easy-woocommerce-discounts'),
+          target: '#wccs-shipping-name'
+        });
       }
-      return this.saveErrors = false;
+      if (null == this.shipping.cost || !String(this.shipping.cost).trim().length) {
+        errors.push({
+          key: 'cost',
+          label: this.__('Cost', 'easy-woocommerce-discounts'),
+          message: this.__('Field is required.', 'easy-woocommerce-discounts'),
+          target: '#wccs-shipping-cost'
+        });
+      } else if (isNaN(this.shipping.cost) || 0 > parseFloat(this.shipping.cost)) {
+        errors.push({
+          key: 'cost',
+          label: this.__('Cost', 'easy-woocommerce-discounts'),
+          message: this.__('Cost must be 0 or greater.', 'easy-woocommerce-discounts'),
+          target: '#wccs-shipping-cost'
+        });
+      }
+      return errors;
     },
     save: function save() {
       var _this = this;
@@ -22067,7 +22767,6 @@ function Shippingvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Shi
         return;
       }
       this.showLoading = true;
-      this.savedSuccessfully = false;
       condition_save({
         type: SHIPPING_TYPE,
         id: this.id,
@@ -22093,24 +22792,26 @@ function Shippingvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Shi
             _this.id = parseInt(response.condition.id);
           }
           _this.$store.commit('ADD_SHIPPING', response.condition);
-          _this.showSave = false;
-          _this.savedSuccessfully = true;
+          _this.markAsSaved();
+          _this.$store.commit('message/setMessage', {
+            message: _this.__('Saved successfully.', 'easy-woocommerce-discounts'),
+            type: 'success'
+          });
+        } else {
+          _this.$store.commit('message/setMessage', {
+            message: response && response.message || _this.__('Errors occurred in saving condition.', 'easy-woocommerce-discounts'),
+            type: 'error'
+          });
         }
         _this.showLoading = false;
       })["catch"](function (error) {
         _this.showLoading = false;
+        _this.$store.commit('message/setMessage', {
+          message: error && error.message || _this.__('Errors occurred in saving condition.', 'easy-woocommerce-discounts'),
+          type: 'error'
+        });
         console.log(error);
       });
-    }
-  },
-  watch: {
-    shipping: {
-      handler: function handler(value) {
-        if (this.id > 0) {
-          this.showSave = true;
-        }
-      },
-      deep: true
     }
   },
   validations: {
@@ -22136,8 +22837,8 @@ function Shippingvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Shi
 
 var Shipping_component = Object(componentNormalizer["a" /* default */])(
   views_Shippingvue_type_script_lang_js_,
-  Shippingvue_type_template_id_6b43a7c0_render,
-  Shippingvue_type_template_id_6b43a7c0_staticRenderFns,
+  Shippingvue_type_template_id_33f87f40_render,
+  Shippingvue_type_template_id_33f87f40_staticRenderFns,
   false,
   null,
   null,
@@ -37873,12 +38574,12 @@ var Appvue_type_template_id_0fab1d10_staticRenderFns = []
 
 // CONCATENATED MODULE: ./admin/vue/wc-conditions/src/App.vue?vue&type=template&id=0fab1d10&
 
-// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/Snackbar/index.vue?vue&type=template&id=7885c5dd&
-var Snackbarvue_type_template_id_7885c5dd_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return (_vm.show && _vm.message.length)?_c('div',{staticClass:"asnp-snackbar asnp-flex asnp-flex-col asnp-justify-center asnp-fixed"},[_c('div',{staticClass:"asnp-flex asnp-items-center asnp-w-full asnp-max-w-xs asnp-p-4 asnp-mb-4 asnp-text-gray-500 asnp-bg-white asnp-rounded-lg asnp-shadow",attrs:{"id":"toast-success","role":"alert"}},[_c('div',{class:_vm.classes},[_c('svg',{staticClass:"asnp-w-5 asnp-h-5",attrs:{"fill":"currentColor","viewBox":"0 0 20 20","xmlns":"http://www.w3.org/2000/svg"}},[_c('path',{attrs:{"fillRule":"evenodd","d":_vm.path,"clipRule":"evenodd"}})])]),_vm._v(" "),_c('div',{staticClass:"asnp-ml-3 asnp-text-sm asnp-font-normal"},[_vm._v("\n\t\t\t"+_vm._s(_vm.message)+"\n\t\t")])])]):_vm._e()}
-var Snackbarvue_type_template_id_7885c5dd_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/Snackbar/index.vue?vue&type=template&id=c2a3dab0&
+var Snackbarvue_type_template_id_c2a3dab0_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return (_vm.show && _vm.message.length)?_c('div',{staticClass:"asnp-snackbar asnp-flex asnp-flex-col asnp-justify-center asnp-fixed"},[_c('div',{staticClass:"asnp-flex asnp-items-center asnp-w-full asnp-max-w-xs asnp-p-4 asnp-mb-4 asnp-text-gray-500 asnp-bg-white asnp-rounded-lg asnp-shadow",attrs:{"id":"toast-success","role":"alert"}},[_c('div',{class:_vm.classes},[_c('svg',{staticClass:"asnp-w-5 asnp-h-5",attrs:{"fill":"currentColor","viewBox":"0 0 20 20","xmlns":"http://www.w3.org/2000/svg"}},[_c('path',{attrs:{"fillRule":"evenodd","d":_vm.path,"clipRule":"evenodd"}})])]),_vm._v(" "),_c('div',{staticClass:"asnp-ml-3 asnp-text-sm asnp-font-normal"},[_vm._v("\n\t\t\t"+_vm._s(_vm.message)+"\n\t\t")])])]):_vm._e()}
+var Snackbarvue_type_template_id_c2a3dab0_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/Snackbar/index.vue?vue&type=template&id=7885c5dd&
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/Snackbar/index.vue?vue&type=template&id=c2a3dab0&
 
 // CONCATENATED MODULE: ./node_modules/babel-loader/lib!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/Snackbar/index.vue?vue&type=script&lang=js&
 function Snackbarvue_type_script_lang_js_typeof(o) { "@babel/helpers - typeof"; return Snackbarvue_type_script_lang_js_typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, Snackbarvue_type_script_lang_js_typeof(o); }
@@ -37923,6 +38624,11 @@ function Snackbarvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Sna
 
 /* harmony default export */ var Snackbarvue_type_script_lang_js_ = ({
   name: 'Snackbar',
+  data: function data() {
+    return {
+      timer: null
+    };
+  },
   computed: Snackbarvue_type_script_lang_js_objectSpread(Snackbarvue_type_script_lang_js_objectSpread({}, Object(external_Vuex_["mapState"])({
     message: function message(state) {
       return state.message.message;
@@ -37932,6 +38638,9 @@ function Snackbarvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Sna
     },
     show: function show(state) {
       return state.message.show;
+    },
+    timeout: function timeout(state) {
+      return state.message.timeout;
     }
   })), {}, {
     classes: function classes() {
@@ -37965,11 +38674,20 @@ function Snackbarvue_type_script_lang_js_toPrimitive(t, r) { if ("object" != Sna
   watch: {
     show: function show(value) {
       var _this = this;
-      if (value) {
-        setTimeout(function () {
-          _this.$store.commit('message/hideMessage');
-        }, 2000);
+      if (this.timer) {
+        clearTimeout(this.timer);
+        this.timer = null;
       }
+      if (value) {
+        this.timer = setTimeout(function () {
+          _this.$store.commit('message/hideMessage');
+        }, this.timeout || 2000);
+      }
+    }
+  },
+  beforeDestroy: function beforeDestroy() {
+    if (this.timer) {
+      clearTimeout(this.timer);
     }
   }
 });
@@ -37989,8 +38707,8 @@ var Snackbarvue_type_style_index_0_lang_scss_ = __webpack_require__(144);
 
 var Snackbar_component = Object(componentNormalizer["a" /* default */])(
   components_Snackbarvue_type_script_lang_js_,
-  Snackbarvue_type_template_id_7885c5dd_render,
-  Snackbarvue_type_template_id_7885c5dd_staticRenderFns,
+  Snackbarvue_type_template_id_c2a3dab0_render,
+  Snackbarvue_type_template_id_c2a3dab0_staticRenderFns,
   false,
   null,
   null,
@@ -39423,6 +40141,134 @@ var Alert_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var Alert = (Alert_component.exports);
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/BulkActions.vue?vue&type=template&id=e16883a0&
+var BulkActionsvue_type_template_id_e16883a0_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"asnp-flex asnp-items-center asnp-space-x-2 asnp-mb-2"},[_c('select',{staticClass:"asnp-border asnp-border-gray-300 asnp-rounded-lg asnp-bg-white asnp-text-gray-700 asnp-text-sm asnp-py-2 asnp-pl-3 asnp-pr-8 focus:asnp-outline-none focus:asnp-border-indigo-500",staticStyle:{"width":"auto","min-width":"160px"},attrs:{"disabled":_vm.disabled,"aria-label":_vm.__( 'Bulk actions', 'easy-woocommerce-discounts' )},domProps:{"value":_vm.value},on:{"change":function($event){return _vm.$emit( 'input', $event.target.value )}}},[_c('option',{attrs:{"value":""}},[_vm._v("\n\t\t\t"+_vm._s(_vm.__( 'Bulk actions', 'easy-woocommerce-discounts' ))+"\n\t\t")]),_vm._v(" "),_vm._l((_vm.availableActions),function(action){return _c('option',{key:action.value,domProps:{"value":action.value}},[_vm._v("\n\t\t\t"+_vm._s(action.label)+"\n\t\t")])})],2),_vm._v(" "),_c('button',{staticClass:"asnp-btn asnp-btn-primary asnp-text-sm",class:{ 'asnp-opacity-50 asnp-cursor-not-allowed': ! _vm.canApply },attrs:{"type":"button","disabled":! _vm.canApply},on:{"click":_vm.applyAction}},[_vm._v("\n\t\t"+_vm._s(_vm.__( 'Apply', 'easy-woocommerce-discounts' ))+"\n\t")]),_vm._v(" "),(_vm.selectedCount > 0)?_c('span',{staticClass:"asnp-text-sm asnp-text-gray-600"},[_vm._v("\n\t\t"+_vm._s(_vm.sprintf(
+				_vm.__( '%d selected', 'easy-woocommerce-discounts' ),
+				_vm.selectedCount
+			))+"\n\t")]):_vm._e()])}
+var BulkActionsvue_type_template_id_e16883a0_staticRenderFns = []
+
+
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/BulkActions.vue?vue&type=template&id=e16883a0&
+
+// CONCATENATED MODULE: ./node_modules/babel-loader/lib!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/BulkActions.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ var BulkActionsvue_type_script_lang_js_ = ({
+  name: 'bulk-actions',
+  props: {
+    value: {
+      type: String,
+      "default": ''
+    },
+    selectedCount: {
+      type: Number,
+      "default": 0
+    },
+    disabled: {
+      type: Boolean,
+      "default": false
+    },
+    actions: {
+      type: Array,
+      "default": null
+    }
+  },
+  computed: {
+    availableActions: function availableActions() {
+      if (Array.isArray(this.actions) && this.actions.length) {
+        return this.actions;
+      }
+      return [{
+        value: 'activate',
+        label: this.__('Activate', 'easy-woocommerce-discounts')
+      }, {
+        value: 'deactivate',
+        label: this.__('Deactivate', 'easy-woocommerce-discounts')
+      }, {
+        value: 'delete',
+        label: this.__('Delete', 'easy-woocommerce-discounts')
+      }];
+    },
+    canApply: function canApply() {
+      return !this.disabled && this.selectedCount > 0 && '' !== this.value;
+    }
+  },
+  methods: {
+    applyAction: function applyAction() {
+      if (this.canApply) {
+        this.$emit('apply', this.value);
+      }
+    }
+  }
+});
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/BulkActions.vue?vue&type=script&lang=js&
+ /* harmony default export */ var components_BulkActionsvue_type_script_lang_js_ = (BulkActionsvue_type_script_lang_js_); 
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/BulkActions.vue
+
+
+
+
+
+/* normalize component */
+
+var BulkActions_component = Object(componentNormalizer["a" /* default */])(
+  components_BulkActionsvue_type_script_lang_js_,
+  BulkActionsvue_type_template_id_e16883a0_render,
+  BulkActionsvue_type_template_id_e16883a0_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var BulkActions = (BulkActions_component.exports);
 // CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/Loading.vue?vue&type=template&id=729e0af0&
 var Loadingvue_type_template_id_729e0af0_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.show),expression:"show"}],attrs:{"id":"wccs-loading"}},[_vm._m(0)])}
 var Loadingvue_type_template_id_729e0af0_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{attrs:{"id":"wccs-spinner"}},[_c('i',{staticClass:"fa fa-spinner fa-pulse fa-3x fa-fw margin-bottom asnp-text-indigo-600"})])}]
@@ -39877,7 +40723,510 @@ var BlackFriday_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var BlackFriday = (BlackFriday_component.exports);
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/SaveBar.vue?vue&type=template&id=2a1ba438&
+var SaveBarvue_type_template_id_2a1ba438_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"asnp-save-bar-wrapper",class:{ 'asnp-save-bar-empty': ! _vm.show && ! _vm.showLeaveModal }},[_c('transition',{attrs:{"name":"asnp-save-bar"}},[(_vm.show)?_c('div',{staticClass:"asnp-save-bar asnp-bg-white asnp-border asnp-border-gray-200 asnp-rounded-lg asnp-shadow-lg asnp-px-5 asnp-py-3 asnp-flex asnp-flex-wrap asnp-items-center asnp-justify-between asnp-gap-4",attrs:{"role":"region","aria-label":_vm.resolvedTitle}},[_c('div',{staticClass:"asnp-flex asnp-items-center asnp-space-x-3"},[_c('span',{staticClass:"asnp-save-bar-dot asnp-inline-block asnp-rounded-full asnp-flex-shrink-0",attrs:{"aria-hidden":"true"}}),_vm._v(" "),_c('div',[_c('p',{staticClass:"asnp-text-sm asnp-font-semibold asnp-text-gray-800"},[_vm._v("\n\t\t\t\t\t\t"+_vm._s(_vm.resolvedTitle)+"\n\t\t\t\t\t")]),_vm._v(" "),_c('p',{staticClass:"asnp-text-xs asnp-text-gray-500"},[_vm._v("\n\t\t\t\t\t\t"+_vm._s(_vm.resolvedMessage)+"\n\t\t\t\t\t")])])]),_vm._v(" "),_c('div',{staticClass:"asnp-flex asnp-items-center asnp-space-x-2"},[(_vm.cancelTo)?_c('router-link',{staticClass:"asnp-btn asnp-btn-secondary asnp-text-sm",attrs:{"to":_vm.cancelTo}},[_vm._v("\n\t\t\t\t\t"+_vm._s(_vm.resolvedCancelText)+"\n\t\t\t\t")]):_vm._e(),_vm._v(" "),_c('save-button',{staticClass:"asnp-text-sm",attrs:{"saving":_vm.saving,"label":_vm.resolvedSaveText,"saving-label":_vm.resolvedSavingText},on:{"click":function($event){return _vm.$emit( 'save' )}}})],1)]):_vm._e()]),_vm._v(" "),(_vm.showLeaveModal)?_c('modal',{on:{"apply":function($event){return _vm.$emit( 'confirm-leave' )},"cancel":function($event){return _vm.$emit( 'cancel-leave' )}}},[_c('h3',{staticClass:"asnp-modal-warning-header",attrs:{"slot":"header"},slot:"header"},[_vm._v("\n\t\t\t"+_vm._s(_vm.resolvedLeaveTitle)+"\n\t\t")]),_vm._v(" "),_c('p',{attrs:{"slot":"body"},slot:"body"},[_vm._v("\n\t\t\t"+_vm._s(_vm.resolvedLeaveMessage)+"\n\t\t")]),_vm._v(" "),_c('div',{attrs:{"slot":"footer"},slot:"footer"},[_c('div',{staticClass:"asnp-modal-footer-buttons"},[_c('button',{staticClass:"asnp-modal-default-button asnp-btn asnp-btn-delete",attrs:{"type":"button"},on:{"click":function($event){return _vm.$emit( 'confirm-leave' )}}},[_vm._v("\n\t\t\t\t\t"+_vm._s(_vm.resolvedLeaveConfirmText)+"\n\t\t\t\t")]),_vm._v(" "),_c('button',{staticClass:"asnp-modal-default-button asnp-btn asnp-btn-secondary",attrs:{"type":"button"},on:{"click":function($event){return _vm.$emit( 'cancel-leave' )}}},[_vm._v("\n\t\t\t\t\t"+_vm._s(_vm.resolvedLeaveCancelText)+"\n\t\t\t\t")])]),_vm._v(" "),_c('div',{staticClass:"clear"})])]):_vm._e()],1)}
+var SaveBarvue_type_template_id_2a1ba438_staticRenderFns = []
+
+
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/SaveBar.vue?vue&type=template&id=2a1ba438&
+
+// CONCATENATED MODULE: ./node_modules/babel-loader/lib!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/SaveBar.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ var SaveBarvue_type_script_lang_js_ = ({
+  name: 'save-bar',
+  props: {
+    show: {
+      type: Boolean,
+      "default": false
+    },
+    saving: {
+      type: Boolean,
+      "default": false
+    },
+    cancelTo: {
+      type: [String, Object],
+      "default": null
+    },
+    title: {
+      type: String,
+      "default": ''
+    },
+    message: {
+      type: String,
+      "default": ''
+    },
+    saveText: {
+      type: String,
+      "default": ''
+    },
+    savingText: {
+      type: String,
+      "default": ''
+    },
+    cancelText: {
+      type: String,
+      "default": ''
+    },
+    showLeaveModal: {
+      type: Boolean,
+      "default": false
+    }
+  },
+  computed: {
+    resolvedTitle: function resolvedTitle() {
+      return this.title || this.__('Unsaved changes', 'easy-woocommerce-discounts');
+    },
+    resolvedMessage: function resolvedMessage() {
+      return this.message || this.__('You have unsaved changes. Save your changes before leaving this page.', 'easy-woocommerce-discounts');
+    },
+    resolvedSaveText: function resolvedSaveText() {
+      return this.saveText || this.__('Save Changes', 'easy-woocommerce-discounts');
+    },
+    resolvedSavingText: function resolvedSavingText() {
+      return this.savingText || this.__('Saving...', 'easy-woocommerce-discounts');
+    },
+    resolvedCancelText: function resolvedCancelText() {
+      return this.cancelText || this.__('Cancel', 'easy-woocommerce-discounts');
+    },
+    resolvedLeaveTitle: function resolvedLeaveTitle() {
+      return this.__('Unsaved Changes', 'easy-woocommerce-discounts');
+    },
+    resolvedLeaveMessage: function resolvedLeaveMessage() {
+      return this.__('You have unsaved changes. Are you sure you want to leave without saving?', 'easy-woocommerce-discounts');
+    },
+    resolvedLeaveConfirmText: function resolvedLeaveConfirmText() {
+      return this.__('Leave', 'easy-woocommerce-discounts');
+    },
+    resolvedLeaveCancelText: function resolvedLeaveCancelText() {
+      return this.__('Stay', 'easy-woocommerce-discounts');
+    }
+  }
+});
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/SaveBar.vue?vue&type=script&lang=js&
+ /* harmony default export */ var components_SaveBarvue_type_script_lang_js_ = (SaveBarvue_type_script_lang_js_); 
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/SaveBar.vue
+
+
+
+
+
+/* normalize component */
+
+var SaveBar_component = Object(componentNormalizer["a" /* default */])(
+  components_SaveBarvue_type_script_lang_js_,
+  SaveBarvue_type_template_id_2a1ba438_render,
+  SaveBarvue_type_template_id_2a1ba438_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var SaveBar = (SaveBar_component.exports);
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/SaveButton.vue?vue&type=template&id=292fccbe&
+var SaveButtonvue_type_template_id_292fccbe_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('button',{staticClass:"asnp-btn asnp-btn-primary asnp-inline-flex asnp-items-center",class:{
+		'asnp-opacity-50 asnp-cursor-not-allowed': _vm.saving,
+	},attrs:{"type":"button","disabled":_vm.saving,"aria-busy":_vm.saving ? 'true' : 'false'},on:{"click":function($event){return _vm.$emit( 'click', $event )}}},[(_vm.saving)?_c('svg',{staticClass:"asnp-save-btn-spinner",attrs:{"xmlns":"http://www.w3.org/2000/svg","fill":"none","viewBox":"0 0 24 24","aria-hidden":"true"}},[_c('circle',{staticStyle:{"opacity":"0.25"},attrs:{"cx":"12","cy":"12","r":"10","stroke":"currentColor","stroke-width":"3"}}),_vm._v(" "),_c('path',{staticStyle:{"opacity":"0.85"},attrs:{"fill":"currentColor","d":"M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"}})]):_vm._e(),_vm._v(" "),_c('span',[_vm._v(_vm._s(_vm.saving ? _vm.resolvedSavingLabel : _vm.resolvedLabel))])])}
+var SaveButtonvue_type_template_id_292fccbe_staticRenderFns = []
+
+
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/SaveButton.vue?vue&type=template&id=292fccbe&
+
+// CONCATENATED MODULE: ./node_modules/babel-loader/lib!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/SaveButton.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ var SaveButtonvue_type_script_lang_js_ = ({
+  name: 'save-button',
+  props: {
+    saving: {
+      type: Boolean,
+      "default": false
+    },
+    label: {
+      type: String,
+      "default": ''
+    },
+    savingLabel: {
+      type: String,
+      "default": ''
+    }
+  },
+  computed: {
+    resolvedLabel: function resolvedLabel() {
+      return this.label || this.__('Save', 'easy-woocommerce-discounts');
+    },
+    resolvedSavingLabel: function resolvedSavingLabel() {
+      return this.savingLabel || this.__('Saving...', 'easy-woocommerce-discounts');
+    }
+  }
+});
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/SaveButton.vue?vue&type=script&lang=js&
+ /* harmony default export */ var components_SaveButtonvue_type_script_lang_js_ = (SaveButtonvue_type_script_lang_js_); 
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/SaveButton.vue
+
+
+
+
+
+/* normalize component */
+
+var SaveButton_component = Object(componentNormalizer["a" /* default */])(
+  components_SaveButtonvue_type_script_lang_js_,
+  SaveButtonvue_type_template_id_292fccbe_render,
+  SaveButtonvue_type_template_id_292fccbe_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var SaveButton = (SaveButton_component.exports);
+// CONCATENATED MODULE: ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/ErrorSummary.vue?vue&type=template&id=08b5f144&
+var ErrorSummaryvue_type_template_id_08b5f144_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('transition',{attrs:{"name":"alert-fade","mode":"out-in"}},[(_vm.show && _vm.errors && _vm.errors.length)?_c('div',{staticClass:"asnp-error-summary asnp-w-full md:asnp-w-3/4 xl:asnp-w-1/2 asnp-my-4 asnp-px-4 asnp-py-3 asnp-rounded-lg asnp-relative",attrs:{"role":"alert","aria-live":"polite"}},[_c('div',{staticClass:"asnp-flex asnp-items-start asnp-pr-6"},[_c('svg',{staticClass:"asnp-error-summary-icon asnp-flex-shrink-0",attrs:{"xmlns":"http://www.w3.org/2000/svg","viewBox":"0 0 20 20","fill":"currentColor","aria-hidden":"true"}},[_c('path',{attrs:{"fill-rule":"evenodd","d":"M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z","clip-rule":"evenodd"}})]),_vm._v(" "),_c('div',{staticClass:"asnp-flex-1"},[_c('p',{staticClass:"asnp-error-summary-title asnp-text-sm asnp-font-bold"},[_vm._v("\n\t\t\t\t\t"+_vm._s(_vm.resolvedTitle)+"\n\t\t\t\t")]),_vm._v(" "),_c('ul',{staticClass:"asnp-error-summary-list asnp-mt-2 asnp-space-y-1"},_vm._l((_vm.errors),function(error,index){return _c('li',{key:error.key || index},[(error.target)?_c('button',{staticClass:"asnp-error-summary-link asnp-text-sm",attrs:{"type":"button"},on:{"click":function($event){return _vm.onSelectError( error )}}},[_c('span',{staticClass:"asnp-font-semibold"},[_vm._v("\n\t\t\t\t\t\t\t\t"+_vm._s(error.label)+":\n\t\t\t\t\t\t\t")]),_vm._v(" "),_c('span',[_vm._v(_vm._s(error.message))]),_vm._v(" "),_c('span',{staticClass:"asnp-error-summary-jump",attrs:{"aria-hidden":"true"}},[_vm._v("\n\t\t\t\t\t\t\t\t→\n\t\t\t\t\t\t\t")])]):_c('span',{staticClass:"asnp-error-summary-text asnp-text-sm"},[_c('span',{staticClass:"asnp-font-semibold"},[_vm._v("\n\t\t\t\t\t\t\t\t"+_vm._s(error.label)+":\n\t\t\t\t\t\t\t")]),_vm._v(" "),_c('span',[_vm._v(_vm._s(error.message))])])])}),0)])]),_vm._v(" "),(_vm.dismissable)?_c('button',{staticClass:"asnp-error-summary-close",attrs:{"type":"button","aria-label":_vm.__( 'Close', 'easy-woocommerce-discounts' )},on:{"click":function($event){return _vm.$emit( 'dismiss' )}}},[_c('svg',{staticClass:"asnp-fill-current asnp-h-5 asnp-w-5",attrs:{"xmlns":"http://www.w3.org/2000/svg","viewBox":"0 0 20 20","aria-hidden":"true"}},[_c('path',{attrs:{"d":"M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"}})])]):_vm._e()]):_vm._e()])}
+var ErrorSummaryvue_type_template_id_08b5f144_staticRenderFns = []
+
+
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/ErrorSummary.vue?vue&type=template&id=08b5f144&
+
+// CONCATENATED MODULE: ./node_modules/babel-loader/lib!./node_modules/vue-loader/lib??vue-loader-options!./admin/vue/wc-conditions/src/components/ErrorSummary.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+var FOCUSABLE_TAGS = ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'];
+/* harmony default export */ var ErrorSummaryvue_type_script_lang_js_ = ({
+  name: 'error-summary',
+  props: {
+    show: {
+      type: Boolean,
+      "default": false
+    },
+    errors: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    title: {
+      type: String,
+      "default": ''
+    },
+    dismissable: {
+      type: Boolean,
+      "default": true
+    }
+  },
+  data: function data() {
+    return {
+      highlightTimer: null,
+      lastHighlightedEl: null
+    };
+  },
+  beforeDestroy: function beforeDestroy() {
+    this.clearHighlight();
+  },
+  computed: {
+    resolvedTitle: function resolvedTitle() {
+      if (this.title) {
+        return this.title;
+      }
+      var count = this.errors ? this.errors.length : 0;
+      if (1 === count) {
+        return this.__('Please fix the following error before saving:', 'easy-woocommerce-discounts');
+      }
+      return this.sprintf(this.__('Please fix the following %d errors before saving:', 'easy-woocommerce-discounts'), count);
+    }
+  },
+  methods: {
+    clearHighlight: function clearHighlight() {
+      if (this.highlightTimer) {
+        clearTimeout(this.highlightTimer);
+        this.highlightTimer = null;
+      }
+      if (this.lastHighlightedEl) {
+        this.lastHighlightedEl.classList.remove('asnp-field-jump-highlight');
+        this.lastHighlightedEl = null;
+      }
+    },
+    focusFirst: function focusFirst() {
+      if (this.errors && this.errors.length && this.errors[0].target) {
+        this.focusTarget(this.errors[0].target);
+      } else {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
+    },
+    onSelectError: function onSelectError(error) {
+      this.$emit('select', error);
+      if (error && error.target) {
+        this.focusTarget(error.target);
+      }
+    },
+    focusTarget: function focusTarget(target) {
+      var _this = this;
+      if (!target) {
+        return;
+      }
+      var el = 'string' === typeof target ? document.querySelector(target) : target;
+      if (!el || 'function' !== typeof el.scrollIntoView) {
+        return;
+      }
+      el.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+      if (-1 !== FOCUSABLE_TAGS.indexOf(el.tagName) && !el.disabled && 'function' === typeof el.focus) {
+        try {
+          el.focus({
+            preventScroll: true
+          });
+        } catch (e) {
+          el.focus();
+        }
+      }
+      this.clearHighlight();
+      // Force reflow so consecutive jumps replay the pulse highlight.
+      void el.offsetWidth;
+      el.classList.add('asnp-field-jump-highlight');
+      this.lastHighlightedEl = el;
+      this.highlightTimer = setTimeout(function () {
+        _this.clearHighlight();
+      }, 1600);
+    }
+  }
+});
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/ErrorSummary.vue?vue&type=script&lang=js&
+ /* harmony default export */ var components_ErrorSummaryvue_type_script_lang_js_ = (ErrorSummaryvue_type_script_lang_js_); 
+// CONCATENATED MODULE: ./admin/vue/wc-conditions/src/components/ErrorSummary.vue
+
+
+
+
+
+/* normalize component */
+
+var ErrorSummary_component = Object(componentNormalizer["a" /* default */])(
+  components_ErrorSummaryvue_type_script_lang_js_,
+  ErrorSummaryvue_type_template_id_08b5f144_render,
+  ErrorSummaryvue_type_template_id_08b5f144_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var ErrorSummary = (ErrorSummary_component.exports);
 // CONCATENATED MODULE: ./admin/vue/wc-conditions/src/plugins/Components.js
+
+
+
+
 
 
 
@@ -39900,6 +41249,7 @@ var BlackFriday_component = Object(componentNormalizer["a" /* default */])(
 /* harmony default export */ var Components = ({
   install: function install(app, options) {
     app.component(Alert.name, Alert);
+    app.component(BulkActions.name, BulkActions);
     app.component(ColorPicker.name, ColorPicker);
     app.component(Loading.name, Loading);
     app.component(DateTimeItem.name, DateTimeItem);
@@ -39918,6 +41268,9 @@ var BlackFriday_component = Object(componentNormalizer["a" /* default */])(
     app.component(CurrentTime.name, CurrentTime);
     app.component(ProductLabels.name, ProductLabels);
     app.component(BlackFriday.name, BlackFriday);
+    app.component(SaveBar.name, SaveBar);
+    app.component(SaveButton.name, SaveButton);
+    app.component(ErrorSummary.name, ErrorSummary);
   }
 });
 // CONCATENATED MODULE: ./admin/vue/wc-conditions/src/plugins/I18n.js

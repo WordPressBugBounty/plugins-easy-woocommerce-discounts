@@ -23,7 +23,9 @@ class WCCS_Admin_Ajax {
 	public function __construct( WCCS_Loader $loader ) {
 		$loader->add_action( 'wp_ajax_wccs_save_condition', $this, 'save_condition' );
 		$loader->add_action( 'wp_ajax_wccs_delete_condition', $this, 'delete_condition' );
+		$loader->add_action( 'wp_ajax_wccs_delete_conditions', $this, 'delete_conditions' );
 		$loader->add_action( 'wp_ajax_wccs_update_condition', $this, 'update_condition' );
+		$loader->add_action( 'wp_ajax_wccs_update_conditions_status', $this, 'update_conditions_status' );
 		$loader->add_action( 'wp_ajax_wccs_update_conditions_ordering', $this, 'update_conditions_ordering' );
 		$loader->add_action( 'wp_ajax_wccs_duplicate_condition', $this, 'duplicate_condition' );
 		$loader->add_action( 'wp_ajax_wccs_select_autocomplete', $this, 'select_autocomplete' );
@@ -278,6 +280,67 @@ class WCCS_Admin_Ajax {
 	}
 
 	/**
+	 * Deleting multiple conditions in bulk.
+	 *
+	 * @return void
+	 */
+	public function delete_conditions() {
+		check_ajax_referer( 'wccs_conditions_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( -1 );
+		}
+
+		$errors = array();
+
+		$raw_ids = isset( $_POST['ids'] ) && is_array( $_POST['ids'] ) ? $_POST['ids'] : array();
+		$ids     = array_values( array_unique( array_filter( array_map( 'absint', $raw_ids ) ) ) );
+		if ( empty( $ids ) ) {
+			$errors[] = __( 'Condition IDs are required for bulk deleting.', 'easy-woocommerce-discounts' );
+		}
+
+		if ( ! empty( $errors ) ) {
+			die(
+				json_encode(
+					array(
+						'success' => 0,
+						'message' => __( 'Some errors occurred in deleting conditions.', 'easy-woocommerce-discounts' ),
+						'errors'  => $errors,
+					)
+				)
+			);
+		}
+
+		$deleted = WCCS()->conditions->delete_conditions( $ids );
+
+		if ( false !== $deleted && ! empty( $deleted ) ) {
+			$event_data  = $this->prepare_bulk_condition_event_data( $deleted );
+			$deleted_ids = $event_data['ids'];
+
+			do_action( 'wccs_conditions_deleted', $deleted_ids, $event_data['types'] );
+
+			die(
+				json_encode(
+					array(
+						'success'     => 1,
+						'deleted_ids' => $deleted_ids,
+						'message'     => __( 'Selected items deleted successfully.', 'easy-woocommerce-discounts' ),
+					)
+				)
+			);
+		}
+
+		die(
+			json_encode(
+				array(
+					'success' => 0,
+					'message' => __( 'Errors occurred in deleting conditions.', 'easy-woocommerce-discounts' ),
+				)
+			)
+		);
+	}
+
+	/**
 	 * Updating condition.
 	 *
 	 * @since  1.1.0
@@ -375,6 +438,108 @@ class WCCS_Admin_Ajax {
 					'message' => __( 'Errors occurred in updating condition.', 'easy-woocommerce-discounts' ),
 				)
 			)
+		);
+	}
+
+	/**
+	 * Updating status for multiple conditions in bulk.
+	 *
+	 * @return void
+	 */
+	public function update_conditions_status() {
+		check_ajax_referer( 'wccs_conditions_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( -1 );
+		}
+
+		$errors = array();
+
+		$raw_ids = isset( $_POST['ids'] ) && is_array( $_POST['ids'] ) ? $_POST['ids'] : array();
+		$ids     = array_values( array_unique( array_filter( array_map( 'absint', $raw_ids ) ) ) );
+		if ( empty( $ids ) ) {
+			$errors[] = __( 'Condition IDs are required for bulk status update.', 'easy-woocommerce-discounts' );
+		}
+
+		$raw_status = isset( $_POST['status'] ) ? (string) wp_unslash( $_POST['status'] ) : '';
+		if ( ! in_array( $raw_status, array( '0', '1' ), true ) ) {
+			$errors[] = __( 'Valid status (0 or 1) is required.', 'easy-woocommerce-discounts' );
+		}
+
+		if ( ! empty( $errors ) ) {
+			die(
+				json_encode(
+					array(
+						'success' => 0,
+						'message' => __( 'Some errors occurred in updating conditions status.', 'easy-woocommerce-discounts' ),
+						'errors'  => $errors,
+					)
+				)
+			);
+		}
+
+		$status  = (int) $raw_status;
+		$updated = WCCS()->conditions->update_conditions_status( $ids, $status );
+
+		if ( false !== $updated && ! empty( $updated ) ) {
+			$event_data  = $this->prepare_bulk_condition_event_data( $updated );
+			$updated_ids = $event_data['ids'];
+
+			do_action( 'wccs_conditions_status_updated', $updated_ids, $status, $event_data['types'] );
+
+			die(
+				json_encode(
+					array(
+						'success'     => 1,
+						'updated_ids' => $updated_ids,
+						'status'      => $status,
+						'message'     => $status
+							? __( 'Selected items activated successfully.', 'easy-woocommerce-discounts' )
+							: __( 'Selected items deactivated successfully.', 'easy-woocommerce-discounts' ),
+					)
+				)
+			);
+		}
+
+		die(
+			json_encode(
+				array(
+					'success' => 0,
+					'message' => __( 'Errors occurred in updating conditions status.', 'easy-woocommerce-discounts' ),
+				)
+			)
+		);
+	}
+
+	/**
+	 * Extract condition IDs and distinct types from summary rows, and purge coupon code cache.
+	 *
+	 * @param array $conditions Condition summary objects (id, name, type).
+	 * @return array{ids: int[], types: string[]}
+	 */
+	protected function prepare_bulk_condition_event_data( array $conditions ) {
+		$ids   = array();
+		$types = array();
+
+		foreach ( $conditions as $condition ) {
+			$id = isset( $condition->id ) ? absint( $condition->id ) : 0;
+			if ( $id > 0 ) {
+				$ids[] = $id;
+			}
+
+			if ( ! empty( $condition->type ) ) {
+				$type           = sanitize_key( $condition->type );
+				$types[ $type ] = $type;
+
+				if ( 'cart-discount' === $condition->type && ! empty( $condition->name ) ) {
+					wp_cache_delete( 'asnp_ewd_coupon_id_from_code_' . $condition->name, 'asnp_ewd_discounts' );
+				}
+			}
+		}
+
+		return array(
+			'ids'   => $ids,
+			'types' => array_values( $types ),
 		);
 	}
 

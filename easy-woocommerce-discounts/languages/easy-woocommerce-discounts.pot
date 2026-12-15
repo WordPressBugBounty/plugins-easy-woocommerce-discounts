@@ -2,14 +2,14 @@
 # This file is distributed under the http://www.gnu.org/licenses/gpl-2.0.html.
 msgid ""
 msgstr ""
-"Project-Id-Version: Discount Rules and Dynamic Pricing for WooCommerce 9.5.1\n"
+"Project-Id-Version: Discount Rules and Dynamic Pricing for WooCommerce 9.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/easy-woocommerce-discounts\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-02T19:15:45+00:00\n"
+"POT-Creation-Date: 2026-12-14T20:03:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: easy-woocommerce-discounts\n"
@@ -39,133 +39,188 @@ msgstr ""
 msgid "https://www.asanaplugins.com/"
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:53
+#: admin/class-wccs-admin-ajax.php:55
 msgid "Condition type required"
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:61
+#: admin/class-wccs-admin-ajax.php:63
 msgid "Some errors occurred in saving condition."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:203
+#: admin/class-wccs-admin-ajax.php:205
 #, php-format
 msgid "Condition %s successfully."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:213
+#: admin/class-wccs-admin-ajax.php:215
+#: admin/js/conditions/index.js:9854
+#: admin/js/conditions/index.js:9862
+#: admin/js/conditions/index.js:13395
+#: admin/js/conditions/index.js:13403
+#: admin/js/conditions/index.js:18855
+#: admin/js/conditions/index.js:18863
+#: admin/js/conditions/index.js:22802
+#: admin/js/conditions/index.js:22810
 msgid "Errors occurred in saving condition."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:237
+#: admin/class-wccs-admin-ajax.php:239
 msgid "Condition id required to deleting it."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:245
+#: admin/class-wccs-admin-ajax.php:247
 msgid "Some errors occurred in deleting condition."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:263
+#: admin/class-wccs-admin-ajax.php:265
 msgid "Condition deleted successfully."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:274
+#: admin/class-wccs-admin-ajax.php:276
 msgid "Errors occurred in deleting condition."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:297
+#: admin/class-wccs-admin-ajax.php:299
+msgid "Condition IDs are required for bulk deleting."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:307
+msgid "Some errors occurred in deleting conditions."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:327
+#: admin/js/conditions/index.js:6136
+msgid "Selected items deleted successfully."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:337
+#: admin/js/conditions/index.js:6141
+#: admin/js/conditions/index.js:6147
+msgid "Errors occurred in deleting conditions."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:360
 msgid "ID is required to updating condition."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:301
+#: admin/class-wccs-admin-ajax.php:364
 msgid "Type is required to updating condition."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:305
+#: admin/class-wccs-admin-ajax.php:368
 msgid "Data is required to updating condition."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:313
+#: admin/class-wccs-admin-ajax.php:376
 msgid "Some errors occurred in updating condition."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:364
+#: admin/class-wccs-admin-ajax.php:427
 msgid "Condition updated successfully."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:375
+#: admin/class-wccs-admin-ajax.php:438
 msgid "Errors occurred in updating condition."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:398
-msgid "Conditions required for ordering"
-msgstr ""
-
-#: admin/class-wccs-admin-ajax.php:402
-msgid "Type required for ordering."
-msgstr ""
-
-#: admin/class-wccs-admin-ajax.php:410
-msgid "Some errors occurred in ordering conditions."
-msgstr ""
-
-#: admin/class-wccs-admin-ajax.php:426
-msgid "Conditions ordered successfully."
-msgstr ""
-
-#: admin/class-wccs-admin-ajax.php:437
-msgid "Conditions did not ordered successfully."
-msgstr ""
-
 #: admin/class-wccs-admin-ajax.php:461
-msgid "Condition id required to duplicate it."
+msgid "Condition IDs are required for bulk status update."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:465
-msgid "Type required for duplicating."
+#: admin/class-wccs-admin-ajax.php:466
+msgid "Valid status (0 or 1) is required."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:473
-msgid "Some errors occurred in duplicating condition."
+#: admin/class-wccs-admin-ajax.php:474
+msgid "Some errors occurred in updating conditions status."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:486
-msgid "Errors occurred in duplicating condition."
+#: admin/class-wccs-admin-ajax.php:497
+#: admin/js/conditions/index.js:6093
+msgid "Selected items activated successfully."
 msgstr ""
 
 #: admin/class-wccs-admin-ajax.php:498
-msgid "Condition duplicated successfully."
+#: admin/js/conditions/index.js:6093
+msgid "Selected items deactivated successfully."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:522
-msgid "Search term is required to select data."
+#: admin/class-wccs-admin-ajax.php:508
+#: admin/js/conditions/index.js:6098
+#: admin/js/conditions/index.js:6104
+msgid "Errors occurred in updating conditions status."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:526
-msgid "Type is required to select data."
+#: admin/class-wccs-admin-ajax.php:563
+msgid "Conditions required for ordering"
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:534
-msgid "Some errors occurred in selecting data."
+#: admin/class-wccs-admin-ajax.php:567
+msgid "Type required for ordering."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:579
-msgid "Options are required to get select data."
-msgstr ""
-
-#: admin/class-wccs-admin-ajax.php:583
-msgid "Type is required to get select data."
+#: admin/class-wccs-admin-ajax.php:575
+msgid "Some errors occurred in ordering conditions."
 msgstr ""
 
 #: admin/class-wccs-admin-ajax.php:591
+msgid "Conditions ordered successfully."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:602
+msgid "Conditions did not ordered successfully."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:626
+msgid "Condition id required to duplicate it."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:630
+msgid "Type required for duplicating."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:638
+msgid "Some errors occurred in duplicating condition."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:651
+msgid "Errors occurred in duplicating condition."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:663
+msgid "Condition duplicated successfully."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:687
+msgid "Search term is required to select data."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:691
+msgid "Type is required to select data."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:699
+msgid "Some errors occurred in selecting data."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:744
+msgid "Options are required to get select data."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:748
+msgid "Type is required to get select data."
+msgstr ""
+
+#: admin/class-wccs-admin-ajax.php:756
 msgid "Some errors occurred in getting select data."
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:622
-#: admin/js/conditions/index.js:15605
+#: admin/class-wccs-admin-ajax.php:787
+#: admin/js/conditions/index.js:16138
 msgid "Bundle"
 msgstr ""
 
-#: admin/class-wccs-admin-ajax.php:635
+#: admin/class-wccs-admin-ajax.php:800
 msgid "Addons"
 msgstr ""
 
@@ -199,13 +254,13 @@ msgid "Cheatin&#8217; huh?"
 msgstr ""
 
 #: admin/class-wccs-admin-order-hooks.php:38
-#: admin/js/conditions/index.js:37491
+#: admin/js/conditions/index.js:38192
 msgid "Total Discounts"
 msgstr ""
 
 #: admin/class-wccs-admin.php:162
 #: admin/class-wccs-admin.php:188
-#: admin/js/conditions/index.js:19595
+#: admin/js/conditions/index.js:20201
 msgid "Go Pro"
 msgstr ""
 
@@ -252,7 +307,7 @@ msgid "Please update the plugin database then reload the page!"
 msgstr ""
 
 #: includes/api/class-wccs-rest-analytics.php:153
-#: admin/js/conditions/index.js:22537
+#: admin/js/conditions/index.js:23238
 msgid "Please provide a search query."
 msgstr ""
 
@@ -285,12 +340,12 @@ msgid "from previous period"
 msgstr ""
 
 #: includes/api/class-wccs-rest-analytics.php:258
-#: admin/js/conditions/index.js:37582
+#: admin/js/conditions/index.js:38283
 msgid "Analytics enabled successfully."
 msgstr ""
 
 #: includes/api/class-wccs-rest-analytics.php:259
-#: admin/js/conditions/index.js:37582
+#: admin/js/conditions/index.js:38283
 msgid "Analytics disabled successfully."
 msgstr ""
 
@@ -348,9 +403,9 @@ msgid "Completed product price update job."
 msgstr ""
 
 #: includes/class-wccs-settings-manager.php:33
-#: admin/js/conditions/index.js:10817
-#: admin/js/conditions/index.js:15599
-#: admin/js/conditions/index.js:20657
+#: admin/js/conditions/index.js:11292
+#: admin/js/conditions/index.js:16132
+#: admin/js/conditions/index.js:21269
 msgid "General"
 msgstr ""
 
@@ -484,7 +539,7 @@ msgstr ""
 #: includes/class-wccs-settings-manager.php:1345
 #: includes/class-wccs-settings-manager.php:1374
 #: includes/class-wccs-settings-manager.php:1385
-#: admin/js/conditions/index.js:39483
+#: admin/js/conditions/index.js:40329
 msgid "Yes"
 msgstr ""
 
@@ -655,13 +710,13 @@ msgstr ""
 #: includes/class-wccs-settings-manager.php:1299
 #: public/class-wccs-public-cart-discount-hooks.php:256
 #: public/class-wccs-public-product-pricing.php:930
-#: admin/js/conditions/index.js:11349
-#: admin/js/conditions/index.js:11372
-#: admin/js/conditions/index.js:11739
-#: admin/js/conditions/index.js:16328
-#: admin/js/conditions/index.js:16388
-#: admin/js/conditions/index.js:16428
-#: admin/js/conditions/index.js:16440
+#: admin/js/conditions/index.js:11882
+#: admin/js/conditions/index.js:11902
+#: admin/js/conditions/index.js:12269
+#: admin/js/conditions/index.js:16916
+#: admin/js/conditions/index.js:16976
+#: admin/js/conditions/index.js:17016
+#: admin/js/conditions/index.js:17028
 msgid "Discount"
 msgstr ""
 
@@ -1075,7 +1130,7 @@ msgstr ""
 #: includes/class-wccs-settings-manager.php:967
 #: includes/class-wccs-settings-manager.php:978
 #: includes/class-wccs-settings-manager.php:1030
-#: admin/js/conditions/index.js:21200
+#: admin/js/conditions/index.js:21867
 msgid "None"
 msgstr ""
 
@@ -1395,7 +1450,7 @@ msgid "Message Position"
 msgstr ""
 
 #: includes/class-wccs-settings-manager.php:914
-#: admin/js/conditions/index.js:16313
+#: admin/js/conditions/index.js:16901
 msgid "Message Background Color"
 msgstr ""
 
@@ -1404,7 +1459,7 @@ msgid "Default background color of messages in the message box."
 msgstr ""
 
 #: includes/class-wccs-settings-manager.php:921
-#: admin/js/conditions/index.js:16319
+#: admin/js/conditions/index.js:16907
 msgid "Message Color"
 msgstr ""
 
@@ -1510,17 +1565,17 @@ msgid "Hour"
 msgstr ""
 
 #: includes/class-wccs-settings-manager.php:1061
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "Day"
 msgstr ""
 
 #: includes/class-wccs-settings-manager.php:1062
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "Week"
 msgstr ""
 
 #: includes/class-wccs-settings-manager.php:1063
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "Month"
 msgstr ""
 
@@ -1538,7 +1593,7 @@ msgstr ""
 
 #: includes/class-wccs-settings-manager.php:1084
 #: includes/class-wccs-settings-manager.php:1087
-#: admin/js/conditions/index.js:7121
+#: admin/js/conditions/index.js:7456
 msgid "Days"
 msgstr ""
 
@@ -1757,16 +1812,16 @@ msgstr ""
 #: includes/class-wccs-settings-manager.php:1285
 #: includes/class-wccs-settings-manager.php:1287
 #: public/class-wccs-public-product-pricing.php:929
-#: admin/js/conditions/index.js:16344
-#: admin/js/conditions/index.js:16434
-#: admin/js/conditions/index.js:16446
+#: admin/js/conditions/index.js:16932
+#: admin/js/conditions/index.js:17022
+#: admin/js/conditions/index.js:17034
 msgid "Price"
 msgstr ""
 
 #: includes/class-wccs-settings-manager.php:1291
 #: includes/class-wccs-settings-manager.php:1293
 #: public/class-wccs-public-product-pricing.php:931
-#: admin/js/conditions/index.js:6196
+#: admin/js/conditions/index.js:6531
 msgid "Quantity"
 msgstr ""
 
@@ -1789,7 +1844,7 @@ msgid "Automatically pre-calculate and warm product prices in the background whe
 msgstr ""
 
 #: includes/class-wccs-settings-manager.php:1329
-#: admin/js/conditions/index.js:22325
+#: admin/js/conditions/index.js:23026
 msgid "Enable Analytics"
 msgstr ""
 
@@ -1901,3835 +1956,3952 @@ msgstr ""
 msgid "Cannot add %2$s quantities of &quot;%1$s&quot; to the cart because there is not enough stock (%3$s remaining)."
 msgstr ""
 
-#: admin/js/conditions/index.js:5451
-#: admin/js/conditions/index.js:6257
+#: admin/js/conditions/index.js:5481
+#: admin/js/conditions/index.js:6592
 msgid "There was an error on getting items."
 msgstr ""
 
-#: admin/js/conditions/index.js:5568
-#: admin/js/conditions/index.js:6145
-#: admin/js/conditions/index.js:6758
-#: admin/js/conditions/index.js:19496
+#: admin/js/conditions/index.js:5598
+#: admin/js/conditions/index.js:6483
+#: admin/js/conditions/index.js:7093
+#: admin/js/conditions/index.js:20112
 msgid "Products"
 msgstr ""
 
-#: admin/js/conditions/index.js:5568
-#: admin/js/conditions/index.js:9442
-#: admin/js/conditions/index.js:13795
-#: admin/js/conditions/index.js:19622
+#: admin/js/conditions/index.js:5598
+#: admin/js/conditions/index.js:9911
+#: admin/js/conditions/index.js:14322
+#: admin/js/conditions/index.js:20228
 msgid "Add New"
 msgstr ""
 
-#: admin/js/conditions/index.js:5568
-#: admin/js/conditions/index.js:9442
-#: admin/js/conditions/index.js:13795
-#: admin/js/conditions/index.js:19622
+#: admin/js/conditions/index.js:5598
+#: admin/js/conditions/index.js:9911
+#: admin/js/conditions/index.js:14322
+#: admin/js/conditions/index.js:20228
+msgid "Select all"
+msgstr ""
+
+#: admin/js/conditions/index.js:5601
+#: admin/js/conditions/index.js:9914
+#: admin/js/conditions/index.js:14325
+#: admin/js/conditions/index.js:20231
 msgid "ID"
 msgstr ""
 
-#: admin/js/conditions/index.js:5571
-#: admin/js/conditions/index.js:6148
-#: admin/js/conditions/index.js:9445
-#: admin/js/conditions/index.js:11352
-#: admin/js/conditions/index.js:13798
-#: admin/js/conditions/index.js:16123
-#: admin/js/conditions/index.js:19625
-#: admin/js/conditions/index.js:21184
+#: admin/js/conditions/index.js:5604
+#: admin/js/conditions/index.js:6483
+#: admin/js/conditions/index.js:9809
+#: admin/js/conditions/index.js:9917
+#: admin/js/conditions/index.js:11882
+#: admin/js/conditions/index.js:13343
+#: admin/js/conditions/index.js:14328
+#: admin/js/conditions/index.js:16711
+#: admin/js/conditions/index.js:18738
+#: admin/js/conditions/index.js:20234
+#: admin/js/conditions/index.js:21851
+#: admin/js/conditions/index.js:22742
 msgid "Name"
 msgstr ""
 
-#: admin/js/conditions/index.js:5574
-#: admin/js/conditions/index.js:16313
+#: admin/js/conditions/index.js:5607
+#: admin/js/conditions/index.js:16901
 msgid "Shortcode"
 msgstr ""
 
-#: admin/js/conditions/index.js:5577
-#: admin/js/conditions/index.js:9454
-#: admin/js/conditions/index.js:13807
-#: admin/js/conditions/index.js:19634
+#: admin/js/conditions/index.js:5610
+#: admin/js/conditions/index.js:9926
+#: admin/js/conditions/index.js:14337
+#: admin/js/conditions/index.js:20243
 msgid "Actions"
 msgstr ""
 
-#: admin/js/conditions/index.js:5580
-#: admin/js/conditions/index.js:9486
-#: admin/js/conditions/index.js:13833
-#: admin/js/conditions/index.js:19666
+#: admin/js/conditions/index.js:5613
+#: admin/js/conditions/index.js:9932
+#: admin/js/conditions/index.js:14343
+#: admin/js/conditions/index.js:20249
+msgid "Select item"
+msgstr ""
+
+#: admin/js/conditions/index.js:5616
+#: admin/js/conditions/index.js:9961
+#: admin/js/conditions/index.js:14366
+#: admin/js/conditions/index.js:20278
 msgid "Edit"
 msgstr ""
 
-#: admin/js/conditions/index.js:5583
-#: admin/js/conditions/index.js:9489
-#: admin/js/conditions/index.js:13836
-#: admin/js/conditions/index.js:19669
+#: admin/js/conditions/index.js:5619
+#: admin/js/conditions/index.js:9964
+#: admin/js/conditions/index.js:14369
+#: admin/js/conditions/index.js:20281
 msgid "Duplicate"
 msgstr ""
 
-#: admin/js/conditions/index.js:5586
-#: admin/js/conditions/index.js:6189
-#: admin/js/conditions/index.js:7146
-#: admin/js/conditions/index.js:7588
-#: admin/js/conditions/index.js:9495
-#: admin/js/conditions/index.js:11745
-#: admin/js/conditions/index.js:13842
-#: admin/js/conditions/index.js:16440
-#: admin/js/conditions/index.js:19675
+#: admin/js/conditions/index.js:5622
+#: admin/js/conditions/index.js:6401
+#: admin/js/conditions/index.js:6524
+#: admin/js/conditions/index.js:7481
+#: admin/js/conditions/index.js:7923
+#: admin/js/conditions/index.js:9970
+#: admin/js/conditions/index.js:12275
+#: admin/js/conditions/index.js:14375
+#: admin/js/conditions/index.js:17028
+#: admin/js/conditions/index.js:20287
+#: admin/js/conditions/index.js:40235
 msgid "Delete"
 msgstr ""
 
-#: admin/js/conditions/index.js:5589
-#: admin/js/conditions/index.js:6145
-#: admin/js/conditions/index.js:6172
-#: admin/js/conditions/index.js:6175
-#: admin/js/conditions/index.js:9398
-#: admin/js/conditions/index.js:9498
-#: admin/js/conditions/index.js:11349
-#: admin/js/conditions/index.js:11470
-#: admin/js/conditions/index.js:11473
-#: admin/js/conditions/index.js:11481
-#: admin/js/conditions/index.js:11484
-#: admin/js/conditions/index.js:13845
-#: admin/js/conditions/index.js:16120
-#: admin/js/conditions/index.js:16412
-#: admin/js/conditions/index.js:16415
-#: admin/js/conditions/index.js:19566
-#: admin/js/conditions/index.js:19678
-#: admin/js/conditions/index.js:21181
-#: admin/js/conditions/index.js:21246
-#: admin/js/conditions/index.js:21249
+#: admin/js/conditions/index.js:5625
+#: admin/js/conditions/index.js:6507
+#: admin/js/conditions/index.js:6510
+#: admin/js/conditions/index.js:9877
+#: admin/js/conditions/index.js:9973
+#: admin/js/conditions/index.js:12000
+#: admin/js/conditions/index.js:12003
+#: admin/js/conditions/index.js:12011
+#: admin/js/conditions/index.js:12014
+#: admin/js/conditions/index.js:14378
+#: admin/js/conditions/index.js:17000
+#: admin/js/conditions/index.js:17003
+#: admin/js/conditions/index.js:20172
+#: admin/js/conditions/index.js:20290
+#: admin/js/conditions/index.js:21925
+#: admin/js/conditions/index.js:21928
 msgid "Info!"
 msgstr ""
 
-#: admin/js/conditions/index.js:5589
-#: admin/js/conditions/index.js:9498
-#: admin/js/conditions/index.js:11473
-#: admin/js/conditions/index.js:13845
-#: admin/js/conditions/index.js:16409
-#: admin/js/conditions/index.js:16412
-#: admin/js/conditions/index.js:19678
+#: admin/js/conditions/index.js:5625
+#: admin/js/conditions/index.js:9973
+#: admin/js/conditions/index.js:12003
+#: admin/js/conditions/index.js:14378
+#: admin/js/conditions/index.js:16997
+#: admin/js/conditions/index.js:17000
+#: admin/js/conditions/index.js:20290
 msgid "There is not any item."
 msgstr ""
 
-#: admin/js/conditions/index.js:5623
-#: admin/js/conditions/index.js:6236
+#: admin/js/conditions/index.js:5659
+#: admin/js/conditions/index.js:6571
 msgid "Data is required."
 msgstr ""
 
-#: admin/js/conditions/index.js:5629
-#: admin/js/conditions/index.js:5686
-#: admin/js/conditions/index.js:5738
-#: admin/js/conditions/index.js:5790
-#: admin/js/conditions/index.js:5841
+#: admin/js/conditions/index.js:5665
+#: admin/js/conditions/index.js:5722
+#: admin/js/conditions/index.js:5774
+#: admin/js/conditions/index.js:5935
+#: admin/js/conditions/index.js:5986
 msgid "Type is required."
 msgstr ""
 
-#: admin/js/conditions/index.js:5650
+#: admin/js/conditions/index.js:5686
 msgid "There was an error on saving the item."
 msgstr ""
 
-#: admin/js/conditions/index.js:5674
+#: admin/js/conditions/index.js:5710
 msgid "Data is required to update an item."
 msgstr ""
 
-#: admin/js/conditions/index.js:5680
+#: admin/js/conditions/index.js:5716
 msgid "Item ID is required to update it."
 msgstr ""
 
-#: admin/js/conditions/index.js:5732
+#: admin/js/conditions/index.js:5768
 msgid "ID is required to delete an item."
 msgstr ""
 
-#: admin/js/conditions/index.js:5759
+#: admin/js/conditions/index.js:5795
 msgid "There was an error on deleting the item."
 msgstr ""
 
-#: admin/js/conditions/index.js:5784
+#: admin/js/conditions/index.js:5824
+msgid "IDs are required to delete items."
+msgstr ""
+
+#: admin/js/conditions/index.js:5846
+msgid "There was an error on deleting the items."
+msgstr ""
+
+#: admin/js/conditions/index.js:5875
+msgid "IDs are required to update items."
+msgstr ""
+
+#: admin/js/conditions/index.js:5881
+msgid "Status is required."
+msgstr ""
+
+#: admin/js/conditions/index.js:5904
+msgid "There was an error on updating the items."
+msgstr ""
+
+#: admin/js/conditions/index.js:5929
 msgid "ID is required to duplicate an item."
 msgstr ""
 
-#: admin/js/conditions/index.js:5811
-#: admin/js/conditions/index.js:5862
+#: admin/js/conditions/index.js:5956
+#: admin/js/conditions/index.js:6007
 msgid "There was an error on duplicating the item."
 msgstr ""
 
-#: admin/js/conditions/index.js:5835
+#: admin/js/conditions/index.js:5980
 msgid "Items is required for reordering."
 msgstr ""
 
-#: admin/js/conditions/index.js:6145
-#: admin/js/conditions/index.js:9637
-#: admin/js/conditions/index.js:11349
-#: admin/js/conditions/index.js:13969
-#: admin/js/conditions/index.js:16120
-#: admin/js/conditions/index.js:19802
-#: admin/js/conditions/index.js:21181
-#: admin/js/conditions/index.js:39486
+#: admin/js/conditions/index.js:6040
+#, js-format
+msgid "Are you sure you want to delete %d selected item(s)?"
+msgstr ""
+
+#: admin/js/conditions/index.js:6483
+#: admin/js/conditions/index.js:10112
+#: admin/js/conditions/index.js:11882
+#: admin/js/conditions/index.js:14502
+#: admin/js/conditions/index.js:16711
+#: admin/js/conditions/index.js:20414
+#: admin/js/conditions/index.js:21851
+#: admin/js/conditions/index.js:40332
+#: admin/js/conditions/index.js:40870
 msgid "Cancel"
 msgstr ""
 
-#: admin/js/conditions/index.js:6145
-#: admin/js/conditions/index.js:11349
-#: admin/js/conditions/index.js:16120
-#: admin/js/conditions/index.js:21181
-msgid "Save"
-msgstr ""
-
-#: admin/js/conditions/index.js:6145
-#: admin/js/conditions/index.js:11349
-#: admin/js/conditions/index.js:16120
-#: admin/js/conditions/index.js:21181
-msgid "Please save changes."
-msgstr ""
-
-#: admin/js/conditions/index.js:6145
-#: admin/js/conditions/index.js:9398
-#: admin/js/conditions/index.js:11349
-#: admin/js/conditions/index.js:16120
-#: admin/js/conditions/index.js:16406
-#: admin/js/conditions/index.js:16409
-#: admin/js/conditions/index.js:21181
-#: admin/js/conditions/index.js:39477
-msgid "Warning!"
-msgstr ""
-
-#: admin/js/conditions/index.js:6145
-#: admin/js/conditions/index.js:11349
-#: admin/js/conditions/index.js:16120
-#: admin/js/conditions/index.js:21181
-msgid "There are some errors in the form please fix them and save it again."
-msgstr ""
-
-#: admin/js/conditions/index.js:6148
-#: admin/js/conditions/index.js:11352
-#: admin/js/conditions/index.js:16123
-#: admin/js/conditions/index.js:21184
-msgid "Success!"
-msgstr ""
-
-#: admin/js/conditions/index.js:6148
-#: admin/js/conditions/index.js:11352
-#: admin/js/conditions/index.js:16123
-#: admin/js/conditions/index.js:21184
-msgid "Saved successfully."
-msgstr ""
-
-#: admin/js/conditions/index.js:6150
-#: admin/js/conditions/index.js:11357
-#: admin/js/conditions/index.js:11434
-#: admin/js/conditions/index.js:11481
-#: admin/js/conditions/index.js:16125
-#: admin/js/conditions/index.js:16368
-#: admin/js/conditions/index.js:16385
-#: admin/js/conditions/index.js:21188
-#: admin/js/conditions/index.js:21204
+#: admin/js/conditions/index.js:6485
+#: admin/js/conditions/index.js:9810
+#: admin/js/conditions/index.js:11887
+#: admin/js/conditions/index.js:11964
+#: admin/js/conditions/index.js:12011
+#: admin/js/conditions/index.js:13344
+#: admin/js/conditions/index.js:13353
+#: admin/js/conditions/index.js:16713
+#: admin/js/conditions/index.js:16956
+#: admin/js/conditions/index.js:16973
+#: admin/js/conditions/index.js:18739
+#: admin/js/conditions/index.js:18748
+#: admin/js/conditions/index.js:21855
+#: admin/js/conditions/index.js:21875
+#: admin/js/conditions/index.js:22743
+#: admin/js/conditions/index.js:22751
 msgid "Field is required."
 msgstr ""
 
-#: admin/js/conditions/index.js:6150
+#: admin/js/conditions/index.js:6485
 msgid "Paginate"
 msgstr ""
 
-#: admin/js/conditions/index.js:6150
+#: admin/js/conditions/index.js:6485
 msgid "If enabled it will paginate products otherwise it will show all of the products without pagination."
 msgstr ""
 
-#: admin/js/conditions/index.js:6153
+#: admin/js/conditions/index.js:6488
+#: admin/js/conditions/index.js:9817
 msgid "Include products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6153
+#: admin/js/conditions/index.js:6488
 msgid "Products that will be included in products list result."
 msgstr ""
 
-#: admin/js/conditions/index.js:6156
-#: admin/js/conditions/index.js:6165
+#: admin/js/conditions/index.js:6491
+#: admin/js/conditions/index.js:6500
 msgid "There is not any product"
 msgstr ""
 
-#: admin/js/conditions/index.js:6162
-#: admin/js/conditions/index.js:6172
-#: admin/js/conditions/index.js:11751
-#: admin/js/conditions/index.js:16452
+#: admin/js/conditions/index.js:6497
+#: admin/js/conditions/index.js:6507
+#: admin/js/conditions/index.js:12281
+#: admin/js/conditions/index.js:17040
 msgid "Add"
 msgstr ""
 
-#: admin/js/conditions/index.js:6162
+#: admin/js/conditions/index.js:6497
 msgid "Exclude products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6162
-#: admin/js/conditions/index.js:19501
+#: admin/js/conditions/index.js:6497
+#: admin/js/conditions/index.js:20117
 msgid "Products that will be excluded from results of products list."
 msgstr ""
 
-#: admin/js/conditions/index.js:6172
-#: admin/js/conditions/index.js:7121
-#: admin/js/conditions/index.js:7595
-#: admin/js/conditions/index.js:11481
-#: admin/js/conditions/index.js:16412
-#: admin/js/conditions/index.js:21246
+#: admin/js/conditions/index.js:6507
+#: admin/js/conditions/index.js:7456
+#: admin/js/conditions/index.js:7930
+#: admin/js/conditions/index.js:12011
+#: admin/js/conditions/index.js:17000
+#: admin/js/conditions/index.js:21925
 msgid "Date Time"
 msgstr ""
 
-#: admin/js/conditions/index.js:6172
-#: admin/js/conditions/index.js:11481
-#: admin/js/conditions/index.js:16412
-#: admin/js/conditions/index.js:21246
+#: admin/js/conditions/index.js:6507
+#: admin/js/conditions/index.js:12011
+#: admin/js/conditions/index.js:17000
+#: admin/js/conditions/index.js:21925
 msgid "There is not any date time."
 msgstr ""
 
-#: admin/js/conditions/index.js:6175
-#: admin/js/conditions/index.js:11484
-#: admin/js/conditions/index.js:16415
-#: admin/js/conditions/index.js:21249
+#: admin/js/conditions/index.js:6510
+#: admin/js/conditions/index.js:12014
+#: admin/js/conditions/index.js:17003
+#: admin/js/conditions/index.js:21928
 msgid "Conditions"
 msgstr ""
 
-#: admin/js/conditions/index.js:6175
-#: admin/js/conditions/index.js:11484
-#: admin/js/conditions/index.js:16415
-#: admin/js/conditions/index.js:21249
+#: admin/js/conditions/index.js:6510
+#: admin/js/conditions/index.js:12014
+#: admin/js/conditions/index.js:17003
+#: admin/js/conditions/index.js:21928
 msgid "There is not any condition."
 msgstr ""
 
-#: admin/js/conditions/index.js:6196
-#: admin/js/conditions/index.js:7615
+#: admin/js/conditions/index.js:6531
+#: admin/js/conditions/index.js:7950
 msgid "At least one of"
 msgstr ""
 
-#: admin/js/conditions/index.js:6196
-#: admin/js/conditions/index.js:7615
+#: admin/js/conditions/index.js:6531
+#: admin/js/conditions/index.js:7950
 msgid "All of"
 msgstr ""
 
-#: admin/js/conditions/index.js:6196
-#: admin/js/conditions/index.js:7615
+#: admin/js/conditions/index.js:6531
+#: admin/js/conditions/index.js:7950
 msgid "Only"
 msgstr ""
 
-#: admin/js/conditions/index.js:6196
-#: admin/js/conditions/index.js:7615
+#: admin/js/conditions/index.js:6531
+#: admin/js/conditions/index.js:7950
 msgid "None of"
 msgstr ""
 
-#: admin/js/conditions/index.js:6748
+#: admin/js/conditions/index.js:7083
 msgid "Products of"
 msgstr ""
 
-#: admin/js/conditions/index.js:6751
+#: admin/js/conditions/index.js:7086
 msgid "Categories in list"
 msgstr ""
 
-#: admin/js/conditions/index.js:6754
+#: admin/js/conditions/index.js:7089
 msgid "Categories not in list"
 msgstr ""
 
-#: admin/js/conditions/index.js:6761
-#: admin/js/conditions/index.js:16243
+#: admin/js/conditions/index.js:7096
+#: admin/js/conditions/index.js:16831
 msgid "All products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6764
+#: admin/js/conditions/index.js:7099
 msgid "Products in list"
 msgstr ""
 
-#: admin/js/conditions/index.js:6767
+#: admin/js/conditions/index.js:7102
 msgid "Products not in list"
 msgstr ""
 
-#: admin/js/conditions/index.js:6770
+#: admin/js/conditions/index.js:7105
 msgid "Product variations in list"
 msgstr ""
 
-#: admin/js/conditions/index.js:6770
-#: admin/js/conditions/index.js:6774
-#: admin/js/conditions/index.js:6778
-#: admin/js/conditions/index.js:6782
-#: admin/js/conditions/index.js:6786
-#: admin/js/conditions/index.js:6790
-#: admin/js/conditions/index.js:6794
-#: admin/js/conditions/index.js:6798
-#: admin/js/conditions/index.js:6802
-#: admin/js/conditions/index.js:6806
-#: admin/js/conditions/index.js:6810
-#: admin/js/conditions/index.js:6814
-#: admin/js/conditions/index.js:6818
-#: admin/js/conditions/index.js:6822
-#: admin/js/conditions/index.js:6826
-#: admin/js/conditions/index.js:6834
-#: admin/js/conditions/index.js:6838
-#: admin/js/conditions/index.js:6842
-#: admin/js/conditions/index.js:6846
-#: admin/js/conditions/index.js:6850
-#: admin/js/conditions/index.js:6877
-#: admin/js/conditions/index.js:8184
-#: admin/js/conditions/index.js:8188
-#: admin/js/conditions/index.js:8192
-#: admin/js/conditions/index.js:8196
-#: admin/js/conditions/index.js:8200
-#: admin/js/conditions/index.js:8204
-#: admin/js/conditions/index.js:8208
-#: admin/js/conditions/index.js:8212
-#: admin/js/conditions/index.js:8216
-#: admin/js/conditions/index.js:8224
-#: admin/js/conditions/index.js:8228
-#: admin/js/conditions/index.js:8232
-#: admin/js/conditions/index.js:8236
-#: admin/js/conditions/index.js:8240
-#: admin/js/conditions/index.js:8244
-#: admin/js/conditions/index.js:8255
-#: admin/js/conditions/index.js:8259
-#: admin/js/conditions/index.js:8263
-#: admin/js/conditions/index.js:8267
-#: admin/js/conditions/index.js:8271
-#: admin/js/conditions/index.js:8275
-#: admin/js/conditions/index.js:8283
-#: admin/js/conditions/index.js:8287
-#: admin/js/conditions/index.js:8291
-#: admin/js/conditions/index.js:8295
-#: admin/js/conditions/index.js:8299
-#: admin/js/conditions/index.js:8303
-#: admin/js/conditions/index.js:8307
-#: admin/js/conditions/index.js:8311
-#: admin/js/conditions/index.js:8319
-#: admin/js/conditions/index.js:8323
-#: admin/js/conditions/index.js:8327
-#: admin/js/conditions/index.js:8331
-#: admin/js/conditions/index.js:8335
-#: admin/js/conditions/index.js:8339
-#: admin/js/conditions/index.js:8343
-#: admin/js/conditions/index.js:8347
-#: admin/js/conditions/index.js:8351
-#: admin/js/conditions/index.js:8355
-#: admin/js/conditions/index.js:8359
-#: admin/js/conditions/index.js:8363
-#: admin/js/conditions/index.js:8367
-#: admin/js/conditions/index.js:8371
-#: admin/js/conditions/index.js:8379
-#: admin/js/conditions/index.js:8383
-#: admin/js/conditions/index.js:8387
-#: admin/js/conditions/index.js:8391
-#: admin/js/conditions/index.js:8395
-#: admin/js/conditions/index.js:8403
-#: admin/js/conditions/index.js:8407
-#: admin/js/conditions/index.js:8411
-#: admin/js/conditions/index.js:8415
-#: admin/js/conditions/index.js:8419
-#: admin/js/conditions/index.js:8423
-#: admin/js/conditions/index.js:8427
-#: admin/js/conditions/index.js:8435
-#: admin/js/conditions/index.js:8439
-#: admin/js/conditions/index.js:8443
-#: admin/js/conditions/index.js:8447
-#: admin/js/conditions/index.js:8451
-#: admin/js/conditions/index.js:8459
-#: admin/js/conditions/index.js:8463
-#: admin/js/conditions/index.js:8467
-#: admin/js/conditions/index.js:8471
-#: admin/js/conditions/index.js:8475
-#: admin/js/conditions/index.js:8483
-#: admin/js/conditions/index.js:8487
-#: admin/js/conditions/index.js:8495
-#: admin/js/conditions/index.js:8499
-#: admin/js/conditions/index.js:8503
-#: admin/js/conditions/index.js:8507
-#: admin/js/conditions/index.js:8511
+#: admin/js/conditions/index.js:7105
+#: admin/js/conditions/index.js:7109
+#: admin/js/conditions/index.js:7113
+#: admin/js/conditions/index.js:7117
+#: admin/js/conditions/index.js:7121
+#: admin/js/conditions/index.js:7125
+#: admin/js/conditions/index.js:7129
+#: admin/js/conditions/index.js:7133
+#: admin/js/conditions/index.js:7137
+#: admin/js/conditions/index.js:7141
+#: admin/js/conditions/index.js:7145
+#: admin/js/conditions/index.js:7149
+#: admin/js/conditions/index.js:7153
+#: admin/js/conditions/index.js:7157
+#: admin/js/conditions/index.js:7161
+#: admin/js/conditions/index.js:7169
+#: admin/js/conditions/index.js:7173
+#: admin/js/conditions/index.js:7177
+#: admin/js/conditions/index.js:7181
+#: admin/js/conditions/index.js:7185
+#: admin/js/conditions/index.js:7212
 #: admin/js/conditions/index.js:8519
 #: admin/js/conditions/index.js:8523
 #: admin/js/conditions/index.js:8527
+#: admin/js/conditions/index.js:8531
 #: admin/js/conditions/index.js:8535
 #: admin/js/conditions/index.js:8539
 #: admin/js/conditions/index.js:8543
 #: admin/js/conditions/index.js:8547
 #: admin/js/conditions/index.js:8551
-#: admin/js/conditions/index.js:8555
-#: admin/js/conditions/index.js:8566
+#: admin/js/conditions/index.js:8559
+#: admin/js/conditions/index.js:8563
+#: admin/js/conditions/index.js:8567
 #: admin/js/conditions/index.js:8571
-#: admin/js/conditions/index.js:8576
-#: admin/js/conditions/index.js:8581
-#: admin/js/conditions/index.js:8586
-#: admin/js/conditions/index.js:8591
-#: admin/js/conditions/index.js:8596
-#: admin/js/conditions/index.js:11380
-#: admin/js/conditions/index.js:11397
-#: admin/js/conditions/index.js:11402
-#: admin/js/conditions/index.js:11410
-#: admin/js/conditions/index.js:11415
+#: admin/js/conditions/index.js:8575
+#: admin/js/conditions/index.js:8579
+#: admin/js/conditions/index.js:8590
+#: admin/js/conditions/index.js:8594
+#: admin/js/conditions/index.js:8598
+#: admin/js/conditions/index.js:8602
+#: admin/js/conditions/index.js:8606
+#: admin/js/conditions/index.js:8610
+#: admin/js/conditions/index.js:8618
+#: admin/js/conditions/index.js:8622
+#: admin/js/conditions/index.js:8626
+#: admin/js/conditions/index.js:8630
+#: admin/js/conditions/index.js:8634
+#: admin/js/conditions/index.js:8638
+#: admin/js/conditions/index.js:8642
+#: admin/js/conditions/index.js:8646
+#: admin/js/conditions/index.js:8654
+#: admin/js/conditions/index.js:8658
+#: admin/js/conditions/index.js:8662
+#: admin/js/conditions/index.js:8666
+#: admin/js/conditions/index.js:8670
+#: admin/js/conditions/index.js:8674
+#: admin/js/conditions/index.js:8678
+#: admin/js/conditions/index.js:8682
+#: admin/js/conditions/index.js:8686
+#: admin/js/conditions/index.js:8690
+#: admin/js/conditions/index.js:8694
+#: admin/js/conditions/index.js:8698
+#: admin/js/conditions/index.js:8702
+#: admin/js/conditions/index.js:8706
+#: admin/js/conditions/index.js:8714
+#: admin/js/conditions/index.js:8718
+#: admin/js/conditions/index.js:8722
+#: admin/js/conditions/index.js:8726
+#: admin/js/conditions/index.js:8730
+#: admin/js/conditions/index.js:8738
+#: admin/js/conditions/index.js:8742
+#: admin/js/conditions/index.js:8746
+#: admin/js/conditions/index.js:8750
+#: admin/js/conditions/index.js:8754
+#: admin/js/conditions/index.js:8758
+#: admin/js/conditions/index.js:8762
+#: admin/js/conditions/index.js:8770
+#: admin/js/conditions/index.js:8774
+#: admin/js/conditions/index.js:8778
+#: admin/js/conditions/index.js:8782
+#: admin/js/conditions/index.js:8786
+#: admin/js/conditions/index.js:8794
+#: admin/js/conditions/index.js:8798
+#: admin/js/conditions/index.js:8802
+#: admin/js/conditions/index.js:8806
+#: admin/js/conditions/index.js:8810
+#: admin/js/conditions/index.js:8818
+#: admin/js/conditions/index.js:8822
+#: admin/js/conditions/index.js:8830
+#: admin/js/conditions/index.js:8834
+#: admin/js/conditions/index.js:8838
+#: admin/js/conditions/index.js:8842
+#: admin/js/conditions/index.js:8846
+#: admin/js/conditions/index.js:8854
+#: admin/js/conditions/index.js:8858
+#: admin/js/conditions/index.js:8862
+#: admin/js/conditions/index.js:8870
+#: admin/js/conditions/index.js:8874
+#: admin/js/conditions/index.js:8878
+#: admin/js/conditions/index.js:8882
+#: admin/js/conditions/index.js:8886
+#: admin/js/conditions/index.js:8890
+#: admin/js/conditions/index.js:8901
+#: admin/js/conditions/index.js:8906
+#: admin/js/conditions/index.js:8911
+#: admin/js/conditions/index.js:8916
+#: admin/js/conditions/index.js:8921
+#: admin/js/conditions/index.js:8926
+#: admin/js/conditions/index.js:8931
+#: admin/js/conditions/index.js:11910
+#: admin/js/conditions/index.js:11927
+#: admin/js/conditions/index.js:11932
+#: admin/js/conditions/index.js:11940
+#: admin/js/conditions/index.js:11945
 msgid "PRO Version"
 msgstr ""
 
-#: admin/js/conditions/index.js:6774
+#: admin/js/conditions/index.js:7109
 msgid "Product variations not in list"
 msgstr ""
 
-#: admin/js/conditions/index.js:6778
+#: admin/js/conditions/index.js:7113
 msgid "Discounted Products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6782
+#: admin/js/conditions/index.js:7117
 msgid "Product attributes"
 msgstr ""
 
-#: admin/js/conditions/index.js:6786
+#: admin/js/conditions/index.js:7121
 msgid "Products have tags"
 msgstr ""
 
-#: admin/js/conditions/index.js:6790
+#: admin/js/conditions/index.js:7125
 msgid "Featured products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6794
+#: admin/js/conditions/index.js:7129
 msgid "On-sale products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6798
+#: admin/js/conditions/index.js:7133
 msgid "Top rated products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6802
+#: admin/js/conditions/index.js:7137
 msgid "Recently viewed products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6806
+#: admin/js/conditions/index.js:7141
 msgid "Products added"
 msgstr ""
 
-#: admin/js/conditions/index.js:6810
+#: admin/js/conditions/index.js:7145
 msgid "Top seller products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6814
+#: admin/js/conditions/index.js:7149
 msgid "Top earner products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6818
+#: admin/js/conditions/index.js:7153
 msgid "Top free products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6822
+#: admin/js/conditions/index.js:7157
 msgid "Similar products to customer bought products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6826
+#: admin/js/conditions/index.js:7161
 msgid "Similar products to customer cart products"
 msgstr ""
 
-#: admin/js/conditions/index.js:6831
+#: admin/js/conditions/index.js:7166
 msgid "Product Properties"
 msgstr ""
 
-#: admin/js/conditions/index.js:6834
+#: admin/js/conditions/index.js:7169
 msgid "Product regular price"
 msgstr ""
 
-#: admin/js/conditions/index.js:6838
+#: admin/js/conditions/index.js:7173
 msgid "Product display price"
 msgstr ""
 
-#: admin/js/conditions/index.js:6842
+#: admin/js/conditions/index.js:7177
 msgid "Product is on sale"
 msgstr ""
 
-#: admin/js/conditions/index.js:6846
+#: admin/js/conditions/index.js:7181
 msgid "Product stock quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:6850
+#: admin/js/conditions/index.js:7185
 msgid "Product meta field"
 msgstr ""
 
-#: admin/js/conditions/index.js:6867
-#: admin/js/conditions/index.js:8602
+#: admin/js/conditions/index.js:7202
+#: admin/js/conditions/index.js:8937
 msgid "Product Taxonomies"
 msgstr ""
 
-#: admin/js/conditions/index.js:7101
-#: admin/js/conditions/index.js:7568
-#: admin/js/conditions/index.js:11498
+#: admin/js/conditions/index.js:7436
+#: admin/js/conditions/index.js:7903
+#: admin/js/conditions/index.js:12028
 msgid "OR"
 msgstr ""
 
-#: admin/js/conditions/index.js:7102
-#: admin/js/conditions/index.js:7569
-#: admin/js/conditions/index.js:11504
+#: admin/js/conditions/index.js:7437
+#: admin/js/conditions/index.js:7904
+#: admin/js/conditions/index.js:12034
 #, js-format
 msgid "%s OR New Group"
 msgstr ""
 
-#: admin/js/conditions/index.js:7112
-#: admin/js/conditions/index.js:7579
-#: admin/js/conditions/index.js:11514
+#: admin/js/conditions/index.js:7447
+#: admin/js/conditions/index.js:7914
+#: admin/js/conditions/index.js:12044
 #, js-format
 msgid "%s And New Rule"
 msgstr ""
 
-#: admin/js/conditions/index.js:7114
-#: admin/js/conditions/index.js:7581
-#: admin/js/conditions/index.js:11516
+#: admin/js/conditions/index.js:7449
+#: admin/js/conditions/index.js:7916
+#: admin/js/conditions/index.js:12046
 msgid "Delete Group"
 msgstr ""
 
-#: admin/js/conditions/index.js:7121
-#: admin/js/conditions/index.js:7142
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7456
+#: admin/js/conditions/index.js:7477
+#: admin/js/conditions/index.js:7930
 msgid "Date"
 msgstr ""
 
-#: admin/js/conditions/index.js:7121
+#: admin/js/conditions/index.js:7456
 msgid "Specific Date"
 msgstr ""
 
-#: admin/js/conditions/index.js:7121
+#: admin/js/conditions/index.js:7456
 msgid "Time"
 msgstr ""
 
-#: admin/js/conditions/index.js:7122
-#: admin/js/conditions/index.js:7132
+#: admin/js/conditions/index.js:7457
+#: admin/js/conditions/index.js:7467
 msgid "Start"
 msgstr ""
 
-#: admin/js/conditions/index.js:7127
-#: admin/js/conditions/index.js:7137
+#: admin/js/conditions/index.js:7462
+#: admin/js/conditions/index.js:7472
 msgid "End"
 msgstr ""
 
-#: admin/js/conditions/index.js:7595
-#: admin/js/conditions/index.js:7601
-#: admin/js/conditions/index.js:7611
+#: admin/js/conditions/index.js:7930
+#: admin/js/conditions/index.js:7936
+#: admin/js/conditions/index.js:7946
 msgid "Before"
 msgstr ""
 
-#: admin/js/conditions/index.js:7595
-#: admin/js/conditions/index.js:7596
-#: admin/js/conditions/index.js:7606
+#: admin/js/conditions/index.js:7930
+#: admin/js/conditions/index.js:7931
+#: admin/js/conditions/index.js:7941
 msgid "After"
 msgstr ""
 
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "All time"
 msgstr ""
 
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "Current"
 msgstr ""
 
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "Previous days"
 msgstr ""
 
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "Previous weeks"
 msgstr ""
 
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "Previous months"
 msgstr ""
 
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "Previous years"
 msgstr ""
 
-#: admin/js/conditions/index.js:7595
+#: admin/js/conditions/index.js:7930
 msgid "Year"
 msgstr ""
 
-#: admin/js/conditions/index.js:7615
+#: admin/js/conditions/index.js:7950
 msgid "At least number of"
 msgstr ""
 
-#: admin/js/conditions/index.js:7615
+#: admin/js/conditions/index.js:7950
 msgid "At least one of any"
 msgstr ""
 
-#: admin/js/conditions/index.js:7618
+#: admin/js/conditions/index.js:7953
 msgid "At least one of selected"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "All of selected"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Only selected"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "None of selected"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "None at all"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Selected"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Not selected"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Match"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Not match"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Less than"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Less equal to"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Greater than"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Greater equal to"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Equal to"
 msgstr ""
 
-#: admin/js/conditions/index.js:7621
+#: admin/js/conditions/index.js:7956
 msgid "Not equal to"
 msgstr ""
 
-#: admin/js/conditions/index.js:8040
+#: admin/js/conditions/index.js:8375
 msgid "Is"
 msgstr ""
 
-#: admin/js/conditions/index.js:8042
+#: admin/js/conditions/index.js:8377
 msgid "Are"
 msgstr ""
 
-#: admin/js/conditions/index.js:8143
+#: admin/js/conditions/index.js:8478
 msgid "Days ago"
 msgstr ""
 
-#: admin/js/conditions/index.js:8145
+#: admin/js/conditions/index.js:8480
 msgid "After days ago"
 msgstr ""
 
-#: admin/js/conditions/index.js:8149
+#: admin/js/conditions/index.js:8484
 msgid "Weeks ago"
 msgstr ""
 
-#: admin/js/conditions/index.js:8151
+#: admin/js/conditions/index.js:8486
 msgid "After weeks ago"
 msgstr ""
 
-#: admin/js/conditions/index.js:8155
+#: admin/js/conditions/index.js:8490
 msgid "Months ago"
 msgstr ""
 
-#: admin/js/conditions/index.js:8157
+#: admin/js/conditions/index.js:8492
 msgid "After months ago"
 msgstr ""
 
-#: admin/js/conditions/index.js:8161
+#: admin/js/conditions/index.js:8496
 msgid "Years ago"
 msgstr ""
 
-#: admin/js/conditions/index.js:8163
+#: admin/js/conditions/index.js:8498
 msgid "After years ago"
 msgstr ""
 
-#: admin/js/conditions/index.js:8169
+#: admin/js/conditions/index.js:8504
 msgid "Cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8172
+#: admin/js/conditions/index.js:8507
 msgid "Cart total weight"
 msgstr ""
 
-#: admin/js/conditions/index.js:8176
+#: admin/js/conditions/index.js:8511
 msgid "Number of cart items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8180
+#: admin/js/conditions/index.js:8515
 msgid "Subtotal including tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8184
+#: admin/js/conditions/index.js:8519
 msgid "Subtotal excluding tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8188
+#: admin/js/conditions/index.js:8523
 msgid "Subtotal including tax excluding coupons"
 msgstr ""
 
-#: admin/js/conditions/index.js:8192
+#: admin/js/conditions/index.js:8527
 msgid "Subtotal excluding tax excluding coupons"
 msgstr ""
 
-#: admin/js/conditions/index.js:8196
+#: admin/js/conditions/index.js:8531
 msgid "Quantity of cart items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8200
+#: admin/js/conditions/index.js:8535
 msgid "Coupons applied"
 msgstr ""
 
-#: admin/js/conditions/index.js:8204
+#: admin/js/conditions/index.js:8539
 msgid "Maximum width of cart items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8208
+#: admin/js/conditions/index.js:8543
 msgid "Maximum height of cart items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8212
+#: admin/js/conditions/index.js:8547
 msgid "Maximum length of cart items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8216
+#: admin/js/conditions/index.js:8551
 msgid "Minimum stock quantity of cart items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8221
+#: admin/js/conditions/index.js:8556
 msgid "Customer"
 msgstr ""
 
-#: admin/js/conditions/index.js:8224
+#: admin/js/conditions/index.js:8559
 msgid "Customers"
 msgstr ""
 
-#: admin/js/conditions/index.js:8228
+#: admin/js/conditions/index.js:8563
 msgid "Roles"
 msgstr ""
 
-#: admin/js/conditions/index.js:8232
+#: admin/js/conditions/index.js:8567
 msgid "Is logged in"
 msgstr ""
 
-#: admin/js/conditions/index.js:8236
+#: admin/js/conditions/index.js:8571
 msgid "User capability"
 msgstr ""
 
-#: admin/js/conditions/index.js:8240
+#: admin/js/conditions/index.js:8575
 msgid "User meta"
 msgstr ""
 
-#: admin/js/conditions/index.js:8244
+#: admin/js/conditions/index.js:8579
 msgid "Email"
 msgstr ""
 
-#: admin/js/conditions/index.js:8248
+#: admin/js/conditions/index.js:8583
 msgid "User usage limit"
 msgstr ""
 
-#: admin/js/conditions/index.js:8252
+#: admin/js/conditions/index.js:8587
 msgid "Customer value"
 msgstr ""
 
-#: admin/js/conditions/index.js:8255
+#: admin/js/conditions/index.js:8590
 msgid "Money spent"
 msgstr ""
 
-#: admin/js/conditions/index.js:8259
+#: admin/js/conditions/index.js:8594
 msgid "Number of orders"
 msgstr ""
 
-#: admin/js/conditions/index.js:8263
+#: admin/js/conditions/index.js:8598
 msgid "Last order amount"
 msgstr ""
 
-#: admin/js/conditions/index.js:8267
+#: admin/js/conditions/index.js:8602
 msgid "Average money spent per order"
 msgstr ""
 
-#: admin/js/conditions/index.js:8271
+#: admin/js/conditions/index.js:8606
 msgid "Last order date"
 msgstr ""
 
-#: admin/js/conditions/index.js:8275
+#: admin/js/conditions/index.js:8610
 msgid "Number of products reviews"
 msgstr ""
 
-#: admin/js/conditions/index.js:8280
+#: admin/js/conditions/index.js:8615
 msgid "Cart items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8283
+#: admin/js/conditions/index.js:8618
 msgid "Products in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8287
+#: admin/js/conditions/index.js:8622
 msgid "Product variations in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8291
+#: admin/js/conditions/index.js:8626
 msgid "Featured products in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8295
+#: admin/js/conditions/index.js:8630
 msgid "Onsale products in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8299
+#: admin/js/conditions/index.js:8634
 msgid "Product categories in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8303
+#: admin/js/conditions/index.js:8638
 msgid "Product attributes in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8307
+#: admin/js/conditions/index.js:8642
 msgid "Product tags in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8311
+#: admin/js/conditions/index.js:8646
 msgid "Shipping classes in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8316
+#: admin/js/conditions/index.js:8651
 msgid "Cart items subtotal"
 msgstr ""
 
-#: admin/js/conditions/index.js:8319
+#: admin/js/conditions/index.js:8654
 msgid "Subtotal of products include tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8323
+#: admin/js/conditions/index.js:8658
 msgid "Subtotal of products exclude tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8327
+#: admin/js/conditions/index.js:8662
 msgid "Subtotal of variations include tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8331
+#: admin/js/conditions/index.js:8666
 msgid "Subtotal of variations exclude tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8335
+#: admin/js/conditions/index.js:8670
 msgid "Subtotal of categories include tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8339
+#: admin/js/conditions/index.js:8674
 msgid "Subtotal of categories exclude tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8343
+#: admin/js/conditions/index.js:8678
 msgid "Subtotal of attributes include tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8347
+#: admin/js/conditions/index.js:8682
 msgid "Subtotal of attributes exclude tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8351
+#: admin/js/conditions/index.js:8686
 msgid "Subtotal of tags include tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8355
+#: admin/js/conditions/index.js:8690
 msgid "Subtotal of tags exclude tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8359
+#: admin/js/conditions/index.js:8694
 msgid "Subtotal of regular products include tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8363
+#: admin/js/conditions/index.js:8698
 msgid "Subtotal of regular products exclude tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8367
+#: admin/js/conditions/index.js:8702
 msgid "Subtotal of onsale products include tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8371
+#: admin/js/conditions/index.js:8706
 msgid "Subtotal of onsale products exclude tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8376
+#: admin/js/conditions/index.js:8711
 msgid "Cart items quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:8379
+#: admin/js/conditions/index.js:8714
 msgid "Quantity of products"
 msgstr ""
 
-#: admin/js/conditions/index.js:8383
+#: admin/js/conditions/index.js:8718
 msgid "Quantity of variations"
 msgstr ""
 
-#: admin/js/conditions/index.js:8387
+#: admin/js/conditions/index.js:8722
 msgid "Quantity of categories"
 msgstr ""
 
-#: admin/js/conditions/index.js:8391
+#: admin/js/conditions/index.js:8726
 msgid "Quantity of attributes"
 msgstr ""
 
-#: admin/js/conditions/index.js:8395
+#: admin/js/conditions/index.js:8730
 msgid "Quantity of tags"
 msgstr ""
 
-#: admin/js/conditions/index.js:8400
+#: admin/js/conditions/index.js:8735
 msgid "Purchase history"
 msgstr ""
 
-#: admin/js/conditions/index.js:8403
+#: admin/js/conditions/index.js:8738
 msgid "Bought products"
 msgstr ""
 
-#: admin/js/conditions/index.js:8407
+#: admin/js/conditions/index.js:8742
 msgid "Bought variations"
 msgstr ""
 
-#: admin/js/conditions/index.js:8411
+#: admin/js/conditions/index.js:8746
 msgid "Bought categories"
 msgstr ""
 
-#: admin/js/conditions/index.js:8415
+#: admin/js/conditions/index.js:8750
 msgid "Bought product attributes"
 msgstr ""
 
-#: admin/js/conditions/index.js:8419
+#: admin/js/conditions/index.js:8754
 msgid "Bought product tags"
 msgstr ""
 
-#: admin/js/conditions/index.js:8423
+#: admin/js/conditions/index.js:8758
 msgid "Bought featured products"
 msgstr ""
 
-#: admin/js/conditions/index.js:8427
+#: admin/js/conditions/index.js:8762
 msgid "Bought onsale products"
 msgstr ""
 
-#: admin/js/conditions/index.js:8432
+#: admin/js/conditions/index.js:8767
 msgid "Purchase history quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:8435
+#: admin/js/conditions/index.js:8770
 msgid "Quantity of bought products"
 msgstr ""
 
-#: admin/js/conditions/index.js:8439
+#: admin/js/conditions/index.js:8774
 msgid "Quantity of bought variations"
 msgstr ""
 
-#: admin/js/conditions/index.js:8443
+#: admin/js/conditions/index.js:8778
 msgid "Quantity of bought categories"
 msgstr ""
 
-#: admin/js/conditions/index.js:8447
+#: admin/js/conditions/index.js:8782
 msgid "Quantity of bought attributes"
 msgstr ""
 
-#: admin/js/conditions/index.js:8451
+#: admin/js/conditions/index.js:8786
 msgid "Quantity of bought tags"
 msgstr ""
 
-#: admin/js/conditions/index.js:8456
+#: admin/js/conditions/index.js:8791
 msgid "Purchase history amount"
 msgstr ""
 
-#: admin/js/conditions/index.js:8459
+#: admin/js/conditions/index.js:8794
 msgid "Amount of bought products"
 msgstr ""
 
-#: admin/js/conditions/index.js:8463
+#: admin/js/conditions/index.js:8798
 msgid "Amount of bought variations"
 msgstr ""
 
-#: admin/js/conditions/index.js:8467
+#: admin/js/conditions/index.js:8802
 msgid "Amount of bought categories"
 msgstr ""
 
-#: admin/js/conditions/index.js:8471
+#: admin/js/conditions/index.js:8806
 msgid "Amount of bought attributes"
 msgstr ""
 
-#: admin/js/conditions/index.js:8475
+#: admin/js/conditions/index.js:8810
 msgid "Amount of bought tags"
 msgstr ""
 
-#: admin/js/conditions/index.js:8480
+#: admin/js/conditions/index.js:8815
 msgid "Checkout"
 msgstr ""
 
-#: admin/js/conditions/index.js:8483
+#: admin/js/conditions/index.js:8818
 msgid "Payment method"
 msgstr ""
 
-#: admin/js/conditions/index.js:8487
+#: admin/js/conditions/index.js:8822
 msgid "Shipping method"
 msgstr ""
 
-#: admin/js/conditions/index.js:8492
+#: admin/js/conditions/index.js:8827
 msgid "Shipping Address"
 msgstr ""
 
-#: admin/js/conditions/index.js:8495
+#: admin/js/conditions/index.js:8830
 msgid "Shipping country"
 msgstr ""
 
-#: admin/js/conditions/index.js:8499
+#: admin/js/conditions/index.js:8834
 msgid "Shipping state"
 msgstr ""
 
-#: admin/js/conditions/index.js:8503
+#: admin/js/conditions/index.js:8838
 msgid "Shipping city"
 msgstr ""
 
-#: admin/js/conditions/index.js:8507
+#: admin/js/conditions/index.js:8842
 msgid "Shipping postcode"
 msgstr ""
 
-#: admin/js/conditions/index.js:8511
+#: admin/js/conditions/index.js:8846
 msgid "Shipping zone"
 msgstr ""
 
-#: admin/js/conditions/index.js:8516
+#: admin/js/conditions/index.js:8851
 msgid "Shipping package"
 msgstr ""
 
-#: admin/js/conditions/index.js:8519
+#: admin/js/conditions/index.js:8854
 msgid "Package total weight"
 msgstr ""
 
-#: admin/js/conditions/index.js:8523
+#: admin/js/conditions/index.js:8858
 msgid "Number of package items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8527
+#: admin/js/conditions/index.js:8862
 msgid "Quantity of package items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8532
+#: admin/js/conditions/index.js:8867
 msgid "Shipping package items"
 msgstr ""
 
-#: admin/js/conditions/index.js:8535
+#: admin/js/conditions/index.js:8870
 msgid "Products in package"
 msgstr ""
 
-#: admin/js/conditions/index.js:8539
+#: admin/js/conditions/index.js:8874
 msgid "Product variations in package"
 msgstr ""
 
-#: admin/js/conditions/index.js:8543
+#: admin/js/conditions/index.js:8878
 msgid "Product categories in package"
 msgstr ""
 
-#: admin/js/conditions/index.js:8547
+#: admin/js/conditions/index.js:8882
 msgid "Product attributes in package"
 msgstr ""
 
-#: admin/js/conditions/index.js:8551
+#: admin/js/conditions/index.js:8886
 msgid "Product tags in package"
 msgstr ""
 
-#: admin/js/conditions/index.js:8555
+#: admin/js/conditions/index.js:8890
 msgid "Shipping classes in package"
 msgstr ""
 
-#: admin/js/conditions/index.js:8566
+#: admin/js/conditions/index.js:8901
 msgid "in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8571
+#: admin/js/conditions/index.js:8906
 msgid "subtotal including tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8576
+#: admin/js/conditions/index.js:8911
 msgid "subtotal excluding tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:8581
+#: admin/js/conditions/index.js:8916
 msgid "quantity in cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:8586
+#: admin/js/conditions/index.js:8921
 msgid "Bought"
 msgstr ""
 
-#: admin/js/conditions/index.js:8591
+#: admin/js/conditions/index.js:8926
 msgid "Amount of bought"
 msgstr ""
 
-#: admin/js/conditions/index.js:8596
+#: admin/js/conditions/index.js:8931
 msgid "Quantity of bought"
 msgstr ""
 
-#: admin/js/conditions/index.js:9442
-#: admin/js/conditions/index.js:22798
-#: admin/js/conditions/index.js:36288
-#: admin/js/conditions/index.js:36422
+#: admin/js/conditions/index.js:9818
+msgid "Please add at least one included or excluded product."
+msgstr ""
+
+#: admin/js/conditions/index.js:9849
+#: admin/js/conditions/index.js:13390
+#: admin/js/conditions/index.js:18850
+#: admin/js/conditions/index.js:22797
+msgid "Saved successfully."
+msgstr ""
+
+#: admin/js/conditions/index.js:9877
+#: admin/js/conditions/index.js:16994
+#: admin/js/conditions/index.js:16997
+#: admin/js/conditions/index.js:40323
+msgid "Warning!"
+msgstr ""
+
+#: admin/js/conditions/index.js:9911
+#: admin/js/conditions/index.js:23499
+#: admin/js/conditions/index.js:36989
+#: admin/js/conditions/index.js:37123
 msgid "Discounts"
 msgstr ""
 
-#: admin/js/conditions/index.js:9442
-#: admin/js/conditions/index.js:13795
-#: admin/js/conditions/index.js:19622
+#: admin/js/conditions/index.js:9911
+#: admin/js/conditions/index.js:14322
+#: admin/js/conditions/index.js:20228
 msgid "Add from Template"
 msgstr ""
 
-#: admin/js/conditions/index.js:9448
-#: admin/js/conditions/index.js:11363
-#: admin/js/conditions/index.js:13801
-#: admin/js/conditions/index.js:16224
-#: admin/js/conditions/index.js:19628
-#: admin/js/conditions/index.js:21191
+#: admin/js/conditions/index.js:9920
+#: admin/js/conditions/index.js:11893
+#: admin/js/conditions/index.js:14331
+#: admin/js/conditions/index.js:16812
+#: admin/js/conditions/index.js:20237
+#: admin/js/conditions/index.js:21858
 msgid "Apply Mode"
 msgstr ""
 
-#: admin/js/conditions/index.js:9451
-#: admin/js/conditions/index.js:11357
-#: admin/js/conditions/index.js:13804
-#: admin/js/conditions/index.js:16125
-#: admin/js/conditions/index.js:19631
-#: admin/js/conditions/index.js:21188
+#: admin/js/conditions/index.js:9923
+#: admin/js/conditions/index.js:11887
+#: admin/js/conditions/index.js:14334
+#: admin/js/conditions/index.js:16713
+#: admin/js/conditions/index.js:20240
+#: admin/js/conditions/index.js:21855
 msgid "Status"
 msgstr ""
 
-#: admin/js/conditions/index.js:9469
-#: admin/js/conditions/index.js:11363
-#: admin/js/conditions/index.js:13816
-#: admin/js/conditions/index.js:16224
-#: admin/js/conditions/index.js:19649
-#: admin/js/conditions/index.js:21191
+#: admin/js/conditions/index.js:9944
+#: admin/js/conditions/index.js:11893
+#: admin/js/conditions/index.js:14349
+#: admin/js/conditions/index.js:16812
+#: admin/js/conditions/index.js:20261
+#: admin/js/conditions/index.js:21858
 msgid "Non Exclusive"
 msgstr ""
 
-#: admin/js/conditions/index.js:9472
-#: admin/js/conditions/index.js:11363
-#: admin/js/conditions/index.js:13819
-#: admin/js/conditions/index.js:16224
-#: admin/js/conditions/index.js:19652
-#: admin/js/conditions/index.js:21191
+#: admin/js/conditions/index.js:9947
+#: admin/js/conditions/index.js:11893
+#: admin/js/conditions/index.js:14352
+#: admin/js/conditions/index.js:16812
+#: admin/js/conditions/index.js:20264
+#: admin/js/conditions/index.js:21858
 msgid "Apply with other applicable rules"
 msgstr ""
 
-#: admin/js/conditions/index.js:9475
-#: admin/js/conditions/index.js:11366
-#: admin/js/conditions/index.js:13822
-#: admin/js/conditions/index.js:16227
-#: admin/js/conditions/index.js:19655
-#: admin/js/conditions/index.js:21194
+#: admin/js/conditions/index.js:9950
+#: admin/js/conditions/index.js:11896
+#: admin/js/conditions/index.js:14355
+#: admin/js/conditions/index.js:16815
+#: admin/js/conditions/index.js:20267
+#: admin/js/conditions/index.js:21861
 msgid "Exclusive"
 msgstr ""
 
-#: admin/js/conditions/index.js:9478
-#: admin/js/conditions/index.js:11366
-#: admin/js/conditions/index.js:13825
-#: admin/js/conditions/index.js:16227
-#: admin/js/conditions/index.js:19658
-#: admin/js/conditions/index.js:21194
+#: admin/js/conditions/index.js:9953
+#: admin/js/conditions/index.js:11896
+#: admin/js/conditions/index.js:14358
+#: admin/js/conditions/index.js:16815
+#: admin/js/conditions/index.js:20270
+#: admin/js/conditions/index.js:21861
 msgid "Apply this rule and disregard other rules"
 msgstr ""
 
-#: admin/js/conditions/index.js:9481
-#: admin/js/conditions/index.js:11369
-#: admin/js/conditions/index.js:13828
-#: admin/js/conditions/index.js:16230
-#: admin/js/conditions/index.js:19661
-#: admin/js/conditions/index.js:21197
+#: admin/js/conditions/index.js:9956
+#: admin/js/conditions/index.js:11899
+#: admin/js/conditions/index.js:14361
+#: admin/js/conditions/index.js:16818
+#: admin/js/conditions/index.js:20273
+#: admin/js/conditions/index.js:21864
 msgid "Apply if other rules are not applicable"
 msgstr ""
 
-#: admin/js/conditions/index.js:9492
-#: admin/js/conditions/index.js:13839
-#: admin/js/conditions/index.js:19672
-#: admin/js/conditions/index.js:22315
+#: admin/js/conditions/index.js:9967
+#: admin/js/conditions/index.js:14372
+#: admin/js/conditions/index.js:20284
+#: admin/js/conditions/index.js:23016
 msgid "Analytics"
 msgstr ""
 
-#: admin/js/conditions/index.js:9505
-#: admin/js/conditions/index.js:13852
+#: admin/js/conditions/index.js:9980
+#: admin/js/conditions/index.js:14385
 msgid "Choose your desired campaign"
 msgstr ""
 
-#: admin/js/conditions/index.js:9508
-#: admin/js/conditions/index.js:13855
-#: admin/js/conditions/index.js:19688
+#: admin/js/conditions/index.js:9983
+#: admin/js/conditions/index.js:14388
+#: admin/js/conditions/index.js:20300
 msgid "Search templates..."
 msgstr ""
 
-#: admin/js/conditions/index.js:9511
-#: admin/js/conditions/index.js:13858
-#: admin/js/conditions/index.js:19691
+#: admin/js/conditions/index.js:9986
+#: admin/js/conditions/index.js:14391
+#: admin/js/conditions/index.js:20303
 msgid "All Categories"
 msgstr ""
 
-#: admin/js/conditions/index.js:9517
+#: admin/js/conditions/index.js:9992
 msgid "URL Coupons are not enabled. Please download and install the addon from"
 msgstr ""
 
-#: admin/js/conditions/index.js:9533
-#: admin/js/conditions/index.js:9614
-#: admin/js/conditions/index.js:13867
-#: admin/js/conditions/index.js:13946
-#: admin/js/conditions/index.js:19700
-#: admin/js/conditions/index.js:19779
+#: admin/js/conditions/index.js:10008
+#: admin/js/conditions/index.js:10089
+#: admin/js/conditions/index.js:14400
+#: admin/js/conditions/index.js:14479
+#: admin/js/conditions/index.js:20312
+#: admin/js/conditions/index.js:20391
 msgid "Pro"
 msgstr ""
 
-#: admin/js/conditions/index.js:9560
-#: admin/js/conditions/index.js:13892
-#: admin/js/conditions/index.js:19725
+#: admin/js/conditions/index.js:10035
+#: admin/js/conditions/index.js:14425
+#: admin/js/conditions/index.js:20337
 msgid "Campaign Timing"
 msgstr ""
 
-#: admin/js/conditions/index.js:9575
-#: admin/js/conditions/index.js:13907
-#: admin/js/conditions/index.js:19740
+#: admin/js/conditions/index.js:10050
+#: admin/js/conditions/index.js:14440
+#: admin/js/conditions/index.js:20352
 msgid "Normal"
 msgstr ""
 
-#: admin/js/conditions/index.js:9590
-#: admin/js/conditions/index.js:13922
-#: admin/js/conditions/index.js:15601
-#: admin/js/conditions/index.js:19755
+#: admin/js/conditions/index.js:10065
+#: admin/js/conditions/index.js:14455
+#: admin/js/conditions/index.js:16134
+#: admin/js/conditions/index.js:20367
 msgid "Black Friday"
 msgstr ""
 
-#: admin/js/conditions/index.js:9605
-#: admin/js/conditions/index.js:13937
-#: admin/js/conditions/index.js:19770
+#: admin/js/conditions/index.js:10080
+#: admin/js/conditions/index.js:14470
+#: admin/js/conditions/index.js:20382
 msgid "Seasonal"
 msgstr ""
 
-#: admin/js/conditions/index.js:9610
-#: admin/js/conditions/index.js:13942
-#: admin/js/conditions/index.js:19775
+#: admin/js/conditions/index.js:10085
+#: admin/js/conditions/index.js:14475
+#: admin/js/conditions/index.js:20387
 msgid "No templates found."
 msgstr ""
 
-#: admin/js/conditions/index.js:9620
-#: admin/js/conditions/index.js:13952
-#: admin/js/conditions/index.js:19785
+#: admin/js/conditions/index.js:10095
+#: admin/js/conditions/index.js:14485
+#: admin/js/conditions/index.js:20397
 msgid "Eg:"
 msgstr ""
 
-#: admin/js/conditions/index.js:9623
-#: admin/js/conditions/index.js:13955
-#: admin/js/conditions/index.js:19788
+#: admin/js/conditions/index.js:10098
+#: admin/js/conditions/index.js:14488
+#: admin/js/conditions/index.js:20400
 msgid "You can edit everything later."
 msgstr ""
 
-#: admin/js/conditions/index.js:9628
-#: admin/js/conditions/index.js:13960
-#: admin/js/conditions/index.js:19793
+#: admin/js/conditions/index.js:10103
+#: admin/js/conditions/index.js:14493
+#: admin/js/conditions/index.js:20405
 #, js-format
 msgid "This is a PRO feature. Unlock it by upgrading to the %s."
 msgstr ""
 
-#: admin/js/conditions/index.js:9632
-#: admin/js/conditions/index.js:13964
-#: admin/js/conditions/index.js:16130
-#: admin/js/conditions/index.js:16132
-#: admin/js/conditions/index.js:16143
-#: admin/js/conditions/index.js:16238
-#: admin/js/conditions/index.js:16243
-#: admin/js/conditions/index.js:16248
-#: admin/js/conditions/index.js:16253
-#: admin/js/conditions/index.js:16342
-#: admin/js/conditions/index.js:16344
-#: admin/js/conditions/index.js:16355
-#: admin/js/conditions/index.js:16399
-#: admin/js/conditions/index.js:19797
+#: admin/js/conditions/index.js:10107
+#: admin/js/conditions/index.js:14497
+#: admin/js/conditions/index.js:16718
+#: admin/js/conditions/index.js:16720
+#: admin/js/conditions/index.js:16731
+#: admin/js/conditions/index.js:16826
+#: admin/js/conditions/index.js:16831
+#: admin/js/conditions/index.js:16836
+#: admin/js/conditions/index.js:16841
+#: admin/js/conditions/index.js:16930
+#: admin/js/conditions/index.js:16932
+#: admin/js/conditions/index.js:16943
+#: admin/js/conditions/index.js:16987
+#: admin/js/conditions/index.js:20409
 msgid "PRO version"
 msgstr ""
 
-#: admin/js/conditions/index.js:9641
-#: admin/js/conditions/index.js:13973
+#: admin/js/conditions/index.js:10116
+#: admin/js/conditions/index.js:14506
 msgid "Add Campaign"
 msgstr ""
 
-#: admin/js/conditions/index.js:10245
+#: admin/js/conditions/index.js:10720
 msgid "Custom Discount Campaign"
 msgstr ""
 
-#: admin/js/conditions/index.js:10247
+#: admin/js/conditions/index.js:10722
 msgid "Design a unique discount strategy perfectly tailored to your business goals."
 msgstr ""
 
-#: admin/js/conditions/index.js:10254
-#: admin/js/conditions/index.js:12880
+#: admin/js/conditions/index.js:10729
+#: admin/js/conditions/index.js:13421
 msgid "Storewide 20% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10256
+#: admin/js/conditions/index.js:10731
 msgid "Instantly boost sales by applying a 20% discount across your entire store."
 msgstr ""
 
-#: admin/js/conditions/index.js:10263
-#: admin/js/conditions/index.js:12888
+#: admin/js/conditions/index.js:10738
+#: admin/js/conditions/index.js:13429
 msgid "Flat Amount $20 Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10265
+#: admin/js/conditions/index.js:10740
 msgid "Encourage larger purchases by offering a fixed $20 savings on the total cart value."
 msgstr ""
 
-#: admin/js/conditions/index.js:10272
-#: admin/js/conditions/index.js:12896
+#: admin/js/conditions/index.js:10747
+#: admin/js/conditions/index.js:13437
 msgid "Targeted Product Sale (10% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10274
+#: admin/js/conditions/index.js:10749
 msgid "Boost the visibility of specific products with a targeted percentage discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:10281
-#: admin/js/conditions/index.js:12920
+#: admin/js/conditions/index.js:10756
+#: admin/js/conditions/index.js:13461
 msgid "Targeted Product Sale ($20 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10283
+#: admin/js/conditions/index.js:10758
 msgid "Boost the visibility of specific products with a targeted fixed price discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:10290
-#: admin/js/conditions/index.js:12908
+#: admin/js/conditions/index.js:10765
+#: admin/js/conditions/index.js:13449
 msgid "Per-Product Savings ($2 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10292
+#: admin/js/conditions/index.js:10767
 msgid "Apply a fixed $2 discount for every eligible product added to the cart."
 msgstr ""
 
-#: admin/js/conditions/index.js:10299
-#: admin/js/conditions/index.js:12932
+#: admin/js/conditions/index.js:10774
+#: admin/js/conditions/index.js:13473
 msgid "Category-Wide Sale (20% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10301
+#: admin/js/conditions/index.js:10776
 msgid "Clearance or seasonal sale for entire product categories with 20% off."
 msgstr ""
 
-#: admin/js/conditions/index.js:10308
+#: admin/js/conditions/index.js:10783
 msgid "Category-Wide Sale ($20 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10310
+#: admin/js/conditions/index.js:10785
 msgid "Clearance or seasonal sale for entire product categories with $20 off."
 msgstr ""
 
-#: admin/js/conditions/index.js:10317
-#: admin/js/conditions/index.js:12944
+#: admin/js/conditions/index.js:10792
+#: admin/js/conditions/index.js:13485
 msgid "Category Item Savings ($2 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10319
+#: admin/js/conditions/index.js:10794
 msgid "Incentivize category purchases with a $2 discount on each item."
 msgstr ""
 
-#: admin/js/conditions/index.js:10326
-#: admin/js/conditions/index.js:12968
+#: admin/js/conditions/index.js:10801
+#: admin/js/conditions/index.js:13509
 msgid "Black Friday Mega Deal (50% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10328
+#: admin/js/conditions/index.js:10803
 msgid "The ultimate holiday deal! A massive 50% discount applied automatically."
 msgstr ""
 
-#: admin/js/conditions/index.js:10335
-#: admin/js/conditions/index.js:12977
+#: admin/js/conditions/index.js:10810
+#: admin/js/conditions/index.js:13518
 msgid "Black Friday High-Value ($200 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10337
+#: admin/js/conditions/index.js:10812
 msgid "Incentivize big spenders during Black Friday with a generous $200 discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:10344
-#: admin/js/conditions/index.js:12986
+#: admin/js/conditions/index.js:10819
+#: admin/js/conditions/index.js:13527
 msgid "Black Friday Product Special (50% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10346
+#: admin/js/conditions/index.js:10821
 msgid "Select products at half price specifically for the Black Friday event."
 msgstr ""
 
-#: admin/js/conditions/index.js:10353
-#: admin/js/conditions/index.js:12999
+#: admin/js/conditions/index.js:10828
+#: admin/js/conditions/index.js:13540
 msgid "Black Friday Category Blast (50% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10355
+#: admin/js/conditions/index.js:10830
 msgid "Category-wide 50% savings to drive holiday traffic to specific sections."
 msgstr ""
 
-#: admin/js/conditions/index.js:10362
-#: admin/js/conditions/index.js:13048
+#: admin/js/conditions/index.js:10837
+#: admin/js/conditions/index.js:13589
 msgid "Payment Method Incentive (20% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10364
+#: admin/js/conditions/index.js:10839
 msgid "Encourage the use of a specific payment method with a 20% discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:10371
-#: admin/js/conditions/index.js:13061
+#: admin/js/conditions/index.js:10846
+#: admin/js/conditions/index.js:13602
 msgid "Payment Method Reward ($5 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10373
+#: admin/js/conditions/index.js:10848
 msgid "Reward customers for choosing your preferred payment gateway with $5 off."
 msgstr ""
 
-#: admin/js/conditions/index.js:10380
-#: admin/js/conditions/index.js:13012
+#: admin/js/conditions/index.js:10855
+#: admin/js/conditions/index.js:13553
 msgid "New Customer Welcome (20% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10382
+#: admin/js/conditions/index.js:10857
 msgid "Greet new shoppers with a 20% discount on their very first order."
 msgstr ""
 
-#: admin/js/conditions/index.js:10389
-#: admin/js/conditions/index.js:13030
+#: admin/js/conditions/index.js:10864
+#: admin/js/conditions/index.js:13571
 msgid "Welcome Gift ($20 Off First Order)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10391
+#: admin/js/conditions/index.js:10866
 msgid "A generous $20 discount to convert new visitors into first-time buyers."
 msgstr ""
 
-#: admin/js/conditions/index.js:10398
+#: admin/js/conditions/index.js:10873
 msgid "Minimum Spend (incl tax): Spend $100 Get 5% Off,..."
 msgstr ""
 
-#: admin/js/conditions/index.js:10400
-#: admin/js/conditions/index.js:10417
+#: admin/js/conditions/index.js:10875
+#: admin/js/conditions/index.js:10892
 msgid "Drive higher order values by rewarding customers who spend more."
 msgstr ""
 
-#: admin/js/conditions/index.js:10405
-#: admin/js/conditions/index.js:10422
+#: admin/js/conditions/index.js:10880
+#: admin/js/conditions/index.js:10897
 msgid "Spend 100$ Get 5% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10407
-#: admin/js/conditions/index.js:10424
+#: admin/js/conditions/index.js:10882
+#: admin/js/conditions/index.js:10899
 msgid "Spend 200$ Get 10% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10409
-#: admin/js/conditions/index.js:10426
+#: admin/js/conditions/index.js:10884
+#: admin/js/conditions/index.js:10901
 msgid "Spend 300$ Get 15% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10411
-#: admin/js/conditions/index.js:10428
+#: admin/js/conditions/index.js:10886
+#: admin/js/conditions/index.js:10903
 msgid "Spend 400$ Get 20% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10415
+#: admin/js/conditions/index.js:10890
 msgid "Minimum Spend (excl tax): Spend $100 Get 5% Off,..."
 msgstr ""
 
-#: admin/js/conditions/index.js:10432
+#: admin/js/conditions/index.js:10907
 msgid "Minimum Spend (products): Spend $100 Get 5% Off,..."
 msgstr ""
 
-#: admin/js/conditions/index.js:10434
+#: admin/js/conditions/index.js:10909
 msgid "Drive higher order values by rewarding customers who spend more on selected products."
 msgstr ""
 
-#: admin/js/conditions/index.js:10439
+#: admin/js/conditions/index.js:10914
 msgid "Spend 100$ for jacket Get 5% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10441
+#: admin/js/conditions/index.js:10916
 msgid "Spend 200$ for jacket Get 10% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10443
+#: admin/js/conditions/index.js:10918
 msgid "Spend 300$ for jacket Get 15% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10445
+#: admin/js/conditions/index.js:10920
 msgid "Spend 400$ for jacket Get 20% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10449
+#: admin/js/conditions/index.js:10924
 msgid "Minimum Spend (categories): Spend $100 Get 5% Off,..."
 msgstr ""
 
-#: admin/js/conditions/index.js:10451
+#: admin/js/conditions/index.js:10926
 msgid "Drive higher order values by rewarding customers who spend more on selected categories."
 msgstr ""
 
-#: admin/js/conditions/index.js:10456
+#: admin/js/conditions/index.js:10931
 msgid "Spend 100$ for hoodies Get 5% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10458
+#: admin/js/conditions/index.js:10933
 msgid "Spend 200$ for hoodies Get 10% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10460
+#: admin/js/conditions/index.js:10935
 msgid "Spend 300$ for hoodies Get 15% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10462
+#: admin/js/conditions/index.js:10937
 msgid "Spend 400$ for hoodies Get 20% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10466
+#: admin/js/conditions/index.js:10941
 msgid "Role based Discount: 30% Off for Wholesalers"
 msgstr ""
 
-#: admin/js/conditions/index.js:10468
-#: admin/js/conditions/index.js:10613
-#: admin/js/conditions/index.js:10732
+#: admin/js/conditions/index.js:10943
+#: admin/js/conditions/index.js:11088
+#: admin/js/conditions/index.js:11207
 msgid "Reward your best customers or partners with exclusive, role based discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:10475
+#: admin/js/conditions/index.js:10950
 msgid "Role based Discount (Product): 30% Off for Wholesalers"
 msgstr ""
 
-#: admin/js/conditions/index.js:10477
-#: admin/js/conditions/index.js:10622
-#: admin/js/conditions/index.js:10741
+#: admin/js/conditions/index.js:10952
+#: admin/js/conditions/index.js:11097
+#: admin/js/conditions/index.js:11216
 msgid "Reward your best customers or partners with exclusive, role based discount across selected products."
 msgstr ""
 
-#: admin/js/conditions/index.js:10503
-#: admin/js/conditions/index.js:13107
+#: admin/js/conditions/index.js:10978
+#: admin/js/conditions/index.js:13648
 msgid "Coupon: Storewide 20% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10505
+#: admin/js/conditions/index.js:10980
 msgid "Classic 20% off coupon code that customers can apply at checkout."
 msgstr ""
 
-#: admin/js/conditions/index.js:10512
-#: admin/js/conditions/index.js:13116
+#: admin/js/conditions/index.js:10987
+#: admin/js/conditions/index.js:13657
 msgid "Coupon: Flat Amount $20 Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10514
+#: admin/js/conditions/index.js:10989
 msgid "Reward customers with a flat $20 discount when they enter this code."
 msgstr ""
 
-#: admin/js/conditions/index.js:10521
-#: admin/js/conditions/index.js:13125
+#: admin/js/conditions/index.js:10996
+#: admin/js/conditions/index.js:13666
 msgid "Coupon: Product Special (10% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10523
+#: admin/js/conditions/index.js:10998
 msgid "Apply a 10% discount on specific products manually using a coupon."
 msgstr ""
 
-#: admin/js/conditions/index.js:10530
-#: admin/js/conditions/index.js:13151
+#: admin/js/conditions/index.js:11005
+#: admin/js/conditions/index.js:13692
 msgid "Coupon: Product Special ($20)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10532
+#: admin/js/conditions/index.js:11007
 msgid "Apply a $20 discount on specific products manually using a coupon."
 msgstr ""
 
-#: admin/js/conditions/index.js:10539
-#: admin/js/conditions/index.js:13138
+#: admin/js/conditions/index.js:11014
+#: admin/js/conditions/index.js:13679
 msgid "Coupon: Per-Product Savings ($2 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10541
+#: admin/js/conditions/index.js:11016
 msgid "Apply a $2 discount for each eligible product manually."
 msgstr ""
 
-#: admin/js/conditions/index.js:10548
-#: admin/js/conditions/index.js:13164
+#: admin/js/conditions/index.js:11023
+#: admin/js/conditions/index.js:13705
 msgid "Coupon: Category Sale (20% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10550
+#: admin/js/conditions/index.js:11025
 msgid "Drive traffic to specific categories with a 20% manual discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:10557
+#: admin/js/conditions/index.js:11032
 msgid "Coupon: Category Sale ($20 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10559
+#: admin/js/conditions/index.js:11034
 msgid "Drive traffic to specific categories with a $20 manual discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:10566
+#: admin/js/conditions/index.js:11041
 msgid "Coupon: Category Savings ($2 Off per Item)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10568
+#: admin/js/conditions/index.js:11043
 msgid "Apply a $2 discount per category item manually."
 msgstr ""
 
-#: admin/js/conditions/index.js:10575
-#: admin/js/conditions/index.js:13203
+#: admin/js/conditions/index.js:11050
+#: admin/js/conditions/index.js:13744
 msgid "Coupon: Black Friday 50% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10577
+#: admin/js/conditions/index.js:11052
 msgid "High-conversion 50% off coupon code for Black Friday promotions."
 msgstr ""
 
-#: admin/js/conditions/index.js:10584
-#: admin/js/conditions/index.js:13213
+#: admin/js/conditions/index.js:11059
+#: admin/js/conditions/index.js:13754
 msgid "Coupon: Black Friday $200 Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10586
+#: admin/js/conditions/index.js:11061
 msgid "Incentivize big spenders during Black Friday with a generous $200 discount via coupon code."
 msgstr ""
 
-#: admin/js/conditions/index.js:10593
-#: admin/js/conditions/index.js:13223
+#: admin/js/conditions/index.js:11068
+#: admin/js/conditions/index.js:13764
 msgid "Coupon: Black Friday Product Special"
 msgstr ""
 
-#: admin/js/conditions/index.js:10595
+#: admin/js/conditions/index.js:11070
 msgid "Manual 50% discount on specific products for the holiday season."
 msgstr ""
 
-#: admin/js/conditions/index.js:10602
-#: admin/js/conditions/index.js:13237
+#: admin/js/conditions/index.js:11077
+#: admin/js/conditions/index.js:13778
 msgid "Coupon: Black Friday Category Blast"
 msgstr ""
 
-#: admin/js/conditions/index.js:10604
+#: admin/js/conditions/index.js:11079
 msgid "50% manual savings on entire categories during Black Friday."
 msgstr ""
 
-#: admin/js/conditions/index.js:10611
+#: admin/js/conditions/index.js:11086
 msgid "Coupon: Role based Discount 30% Off for Wholesalers"
 msgstr ""
 
-#: admin/js/conditions/index.js:10620
+#: admin/js/conditions/index.js:11095
 msgid "Coupon: (Product) Role based Discount 30% Off for Wholesalers"
 msgstr ""
 
-#: admin/js/conditions/index.js:10631
-#: admin/js/conditions/index.js:13287
+#: admin/js/conditions/index.js:11106
+#: admin/js/conditions/index.js:13828
 msgid "Link: Storewide 20% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10633
+#: admin/js/conditions/index.js:11108
 msgid "Automatically apply a 20% discount when customers visit via this URL."
 msgstr ""
 
-#: admin/js/conditions/index.js:10640
-#: admin/js/conditions/index.js:13296
+#: admin/js/conditions/index.js:11115
+#: admin/js/conditions/index.js:13837
 msgid "Link: Flat Amount $20 Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10642
+#: admin/js/conditions/index.js:11117
 msgid "Apply a fixed $20 discount to the cart via a direct link."
 msgstr ""
 
-#: admin/js/conditions/index.js:10649
-#: admin/js/conditions/index.js:13305
+#: admin/js/conditions/index.js:11124
+#: admin/js/conditions/index.js:13846
 msgid "Link: Product Special (10% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10651
+#: admin/js/conditions/index.js:11126
 msgid "Driving traffic to products? Use this link for an automatic 10% discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:10658
-#: admin/js/conditions/index.js:13331
+#: admin/js/conditions/index.js:11133
+#: admin/js/conditions/index.js:13872
 msgid "Link: Product Special ($20 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10660
+#: admin/js/conditions/index.js:11135
 msgid "Driving traffic to products? Use this link for an automatic $20 discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:10667
-#: admin/js/conditions/index.js:13318
+#: admin/js/conditions/index.js:11142
+#: admin/js/conditions/index.js:13859
 msgid "Link: Per-Product Savings ($2 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10669
+#: admin/js/conditions/index.js:11144
 msgid "Apply a $2 discount for each eligible product via this URL."
 msgstr ""
 
-#: admin/js/conditions/index.js:10676
-#: admin/js/conditions/index.js:13344
+#: admin/js/conditions/index.js:11151
+#: admin/js/conditions/index.js:13885
 msgid "Link: Category Sale (20% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10678
+#: admin/js/conditions/index.js:11153
 msgid "Promote your categories with a 20% discount applied via URL."
 msgstr ""
 
-#: admin/js/conditions/index.js:10685
-#: admin/js/conditions/index.js:13370
+#: admin/js/conditions/index.js:11160
+#: admin/js/conditions/index.js:13911
 msgid "Link: Category Sale ($20 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10687
+#: admin/js/conditions/index.js:11162
 msgid "Promote your categories with a $20 discount applied via URL."
 msgstr ""
 
-#: admin/js/conditions/index.js:10694
-#: admin/js/conditions/index.js:13357
+#: admin/js/conditions/index.js:11169
+#: admin/js/conditions/index.js:13898
 msgid "Link: Category Item Savings ($2 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10696
+#: admin/js/conditions/index.js:11171
 msgid "Apply a $2 discount per category item via an automatic link."
 msgstr ""
 
-#: admin/js/conditions/index.js:10703
-#: admin/js/conditions/index.js:13383
+#: admin/js/conditions/index.js:11178
+#: admin/js/conditions/index.js:13924
 msgid "Link: Auto-Add Products"
 msgstr ""
 
-#: admin/js/conditions/index.js:10705
+#: admin/js/conditions/index.js:11180
 msgid "Automatically add products to the cart (with or without discount) via URL."
 msgstr ""
 
-#: admin/js/conditions/index.js:10712
-#: admin/js/conditions/index.js:13401
+#: admin/js/conditions/index.js:11187
+#: admin/js/conditions/index.js:13942
 msgid "Link: Auto-Add with 20% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:10714
+#: admin/js/conditions/index.js:11189
 msgid "Add products to the cart and apply a 20% discount simultaneously via URL."
 msgstr ""
 
-#: admin/js/conditions/index.js:10721
-#: admin/js/conditions/index.js:13419
+#: admin/js/conditions/index.js:11196
+#: admin/js/conditions/index.js:13960
 msgid "Link: Auto-Add Free Gift"
 msgstr ""
 
-#: admin/js/conditions/index.js:10723
+#: admin/js/conditions/index.js:11198
 msgid "Automatically add a free gift product to the customer's cart via this link."
 msgstr ""
 
-#: admin/js/conditions/index.js:10730
+#: admin/js/conditions/index.js:11205
 msgid "Link: Role based Discount 30% Off for Wholesalers"
 msgstr ""
 
-#: admin/js/conditions/index.js:10739
+#: admin/js/conditions/index.js:11214
 msgid "Link: (Product) Role based Discount 30% Off for Wholesalers"
 msgstr ""
 
-#: admin/js/conditions/index.js:10750
-#: admin/js/conditions/index.js:13473
+#: admin/js/conditions/index.js:11225
+#: admin/js/conditions/index.js:14014
 msgid "Recurring: 20% Discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:10752
+#: admin/js/conditions/index.js:11227
 msgid "Apply a 20% discount that repeats for every subscription renewal."
 msgstr ""
 
-#: admin/js/conditions/index.js:10759
-#: admin/js/conditions/index.js:13481
+#: admin/js/conditions/index.js:11234
+#: admin/js/conditions/index.js:14022
 msgid "Recurring: $20 Discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:10761
+#: admin/js/conditions/index.js:11236
 msgid "Apply a fixed $20 discount on every recurring subscription payment."
 msgstr ""
 
-#: admin/js/conditions/index.js:10768
-#: admin/js/conditions/index.js:13489
+#: admin/js/conditions/index.js:11243
+#: admin/js/conditions/index.js:14030
 msgid "Recurring: Product Special (10% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10770
+#: admin/js/conditions/index.js:11245
 msgid "Offer a 10% recurring discount on specific subscription products."
 msgstr ""
 
-#: admin/js/conditions/index.js:10777
-#: admin/js/conditions/index.js:13501
+#: admin/js/conditions/index.js:11252
+#: admin/js/conditions/index.js:14042
 msgid "Recurring: Product Savings ($2 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10779
+#: admin/js/conditions/index.js:11254
 msgid "Save $2 on every billing cycle for specific subscription products."
 msgstr ""
 
-#: admin/js/conditions/index.js:10786
-#: admin/js/conditions/index.js:13513
+#: admin/js/conditions/index.js:11261
+#: admin/js/conditions/index.js:14054
 msgid "Recurring: Category Sale (20% Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10788
+#: admin/js/conditions/index.js:11263
 msgid "20% recurring discount across specific subscription categories."
 msgstr ""
 
-#: admin/js/conditions/index.js:10795
-#: admin/js/conditions/index.js:13525
+#: admin/js/conditions/index.js:11270
+#: admin/js/conditions/index.js:14066
 msgid "Recurring: Category Savings ($2 Off)"
 msgstr ""
 
-#: admin/js/conditions/index.js:10797
+#: admin/js/conditions/index.js:11272
 msgid "Save $2 on every billing cycle for subscription items in specific categories."
 msgstr ""
 
-#: admin/js/conditions/index.js:10818
+#: admin/js/conditions/index.js:11293
 msgid "Automatic Coupons"
 msgstr ""
 
-#: admin/js/conditions/index.js:10819
+#: admin/js/conditions/index.js:11294
 msgid "Manual Coupons"
 msgstr ""
 
-#: admin/js/conditions/index.js:10820
+#: admin/js/conditions/index.js:11295
 msgid "URL Coupons"
 msgstr ""
 
-#: admin/js/conditions/index.js:10821
+#: admin/js/conditions/index.js:11296
 msgid "Recurring Coupons"
 msgstr ""
 
-#: admin/js/conditions/index.js:10822
-#: admin/js/conditions/index.js:15607
-#: admin/js/conditions/index.js:20660
+#: admin/js/conditions/index.js:11297
+#: admin/js/conditions/index.js:16140
+#: admin/js/conditions/index.js:21272
 msgid "Other"
 msgstr ""
 
-#: admin/js/conditions/index.js:11354
+#: admin/js/conditions/index.js:11884
 msgid "Generate coupon code"
 msgstr ""
 
-#: admin/js/conditions/index.js:11357
+#: admin/js/conditions/index.js:11887
 msgid "Enter a unique name."
 msgstr ""
 
-#: admin/js/conditions/index.js:11357
-#: admin/js/conditions/index.js:21188
+#: admin/js/conditions/index.js:11887
+#: admin/js/conditions/index.js:21855
 msgid "Private Note"
 msgstr ""
 
-#: admin/js/conditions/index.js:11357
-#: admin/js/conditions/index.js:16125
-#: admin/js/conditions/index.js:21188
+#: admin/js/conditions/index.js:11887
+#: admin/js/conditions/index.js:16713
+#: admin/js/conditions/index.js:21855
 msgid "Enable or disable the rule."
 msgstr ""
 
-#: admin/js/conditions/index.js:11360
+#: admin/js/conditions/index.js:11890
 msgid "Manual Coupon"
 msgstr ""
 
-#: admin/js/conditions/index.js:11360
+#: admin/js/conditions/index.js:11890
 msgid "User should enter the discount name manually to the cart to get the discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:11372
+#: admin/js/conditions/index.js:11902
 msgid "Discount Type"
 msgstr ""
 
-#: admin/js/conditions/index.js:11372
-#: admin/js/conditions/index.js:11745
-#: admin/js/conditions/index.js:11751
-#: admin/js/conditions/index.js:16337
-#: admin/js/conditions/index.js:16391
-#: admin/js/conditions/index.js:16431
-#: admin/js/conditions/index.js:16443
+#: admin/js/conditions/index.js:11902
+#: admin/js/conditions/index.js:12275
+#: admin/js/conditions/index.js:12281
+#: admin/js/conditions/index.js:16925
+#: admin/js/conditions/index.js:16979
+#: admin/js/conditions/index.js:17019
+#: admin/js/conditions/index.js:17031
 msgid "Price discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:11372
-#: admin/js/conditions/index.js:11742
-#: admin/js/conditions/index.js:11748
-#: admin/js/conditions/index.js:16334
-#: admin/js/conditions/index.js:16388
-#: admin/js/conditions/index.js:16428
-#: admin/js/conditions/index.js:16440
+#: admin/js/conditions/index.js:11902
+#: admin/js/conditions/index.js:12272
+#: admin/js/conditions/index.js:12278
+#: admin/js/conditions/index.js:16922
+#: admin/js/conditions/index.js:16976
+#: admin/js/conditions/index.js:17016
+#: admin/js/conditions/index.js:17028
 msgid "Percentage discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:11375
+#: admin/js/conditions/index.js:11905
 msgid "Fixed price discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:11380
+#: admin/js/conditions/index.js:11910
 msgid "Discount Per Item"
 msgstr ""
 
-#: admin/js/conditions/index.js:11383
+#: admin/js/conditions/index.js:11913
 msgid "Price discount per item"
 msgstr ""
 
-#: admin/js/conditions/index.js:11386
+#: admin/js/conditions/index.js:11916
 msgid "Percentage discount per item"
 msgstr ""
 
-#: admin/js/conditions/index.js:11389
+#: admin/js/conditions/index.js:11919
 msgid "Order Total"
 msgstr ""
 
-#: admin/js/conditions/index.js:11389
+#: admin/js/conditions/index.js:11919
 msgid "Cart subtotal including tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:11392
+#: admin/js/conditions/index.js:11922
 msgid "Cart subtotal excluding tax"
 msgstr ""
 
-#: admin/js/conditions/index.js:11397
+#: admin/js/conditions/index.js:11927
 msgid "Products subtotal"
 msgstr ""
 
-#: admin/js/conditions/index.js:11402
+#: admin/js/conditions/index.js:11932
 msgid "Recurring Discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:11405
+#: admin/js/conditions/index.js:11935
 msgid "Recurring price discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:11410
+#: admin/js/conditions/index.js:11940
 msgid "Recurring percentage discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:11417
+#: admin/js/conditions/index.js:11947
 #, js-format
 msgid "%1$sNote:%2$s The %1$sFixed price discount%2$s amount will apply to the whole cart in the backend even if you select specific items."
 msgstr ""
 
-#: admin/js/conditions/index.js:11424
+#: admin/js/conditions/index.js:11954
+#: admin/js/conditions/index.js:13352
+#: admin/js/conditions/index.js:13359
 msgid "Discount Amount"
 msgstr ""
 
-#: admin/js/conditions/index.js:11429
+#: admin/js/conditions/index.js:11959
+#: admin/js/conditions/index.js:13360
 #, js-format
 msgid "Discount amount can be greater or equal to %d."
 msgstr ""
 
-#: admin/js/conditions/index.js:11434
-#: admin/js/conditions/index.js:16368
+#: admin/js/conditions/index.js:11964
+#: admin/js/conditions/index.js:16956
 msgid "Please enter a valid value."
 msgstr ""
 
-#: admin/js/conditions/index.js:11437
-#: admin/js/conditions/index.js:16371
-#: admin/js/conditions/index.js:21240
+#: admin/js/conditions/index.js:11967
+#: admin/js/conditions/index.js:16959
+#: admin/js/conditions/index.js:21919
 msgid "Usage Limit"
 msgstr ""
 
-#: admin/js/conditions/index.js:11440
-#: admin/js/conditions/index.js:16374
-#: admin/js/conditions/index.js:21243
+#: admin/js/conditions/index.js:11970
+#: admin/js/conditions/index.js:16962
+#: admin/js/conditions/index.js:21922
 msgid "Leave blank for unlimited usage. To set a usage limit for individual users, please refer to the \"User usage limit\" condition in the conditions list."
 msgstr ""
 
-#: admin/js/conditions/index.js:11443
+#: admin/js/conditions/index.js:11973
 msgid "Url Coupon"
 msgstr ""
 
-#: admin/js/conditions/index.js:11443
+#: admin/js/conditions/index.js:11973
 msgid "Coupon URL"
 msgstr ""
 
-#: admin/js/conditions/index.js:11446
+#: admin/js/conditions/index.js:11976
 msgid "Visiting this link will automatically applies the coupon code to the cart."
 msgstr ""
 
-#: admin/js/conditions/index.js:11449
+#: admin/js/conditions/index.js:11979
 msgid "Code Override"
 msgstr ""
 
-#: admin/js/conditions/index.js:11452
+#: admin/js/conditions/index.js:11982
 msgid "Override the coupon code value in the coupon code URL."
 msgstr ""
 
-#: admin/js/conditions/index.js:11455
+#: admin/js/conditions/index.js:11985
 msgid "Leave blank to ignore it."
 msgstr ""
 
-#: admin/js/conditions/index.js:11458
+#: admin/js/conditions/index.js:11988
 msgid "Redirect to URL"
 msgstr ""
 
-#: admin/js/conditions/index.js:11461
+#: admin/js/conditions/index.js:11991
 msgid "URL coupon redirect URL."
 msgstr ""
 
-#: admin/js/conditions/index.js:11464
+#: admin/js/conditions/index.js:11994
 msgid "Custom Success Message"
 msgstr ""
 
-#: admin/js/conditions/index.js:11464
+#: admin/js/conditions/index.js:11994
 msgid "Message that will be displayed when coupon applied successfully."
 msgstr ""
 
-#: admin/js/conditions/index.js:11467
+#: admin/js/conditions/index.js:11997
 msgid "Leave it blank to use the default message."
 msgstr ""
 
-#: admin/js/conditions/index.js:11470
+#: admin/js/conditions/index.js:12000
 msgid "Items"
 msgstr ""
 
-#: admin/js/conditions/index.js:11470
+#: admin/js/conditions/index.js:12000
 msgid "Applies to all items."
 msgstr ""
 
-#: admin/js/conditions/index.js:11470
-#: admin/js/conditions/index.js:16409
+#: admin/js/conditions/index.js:12000
+#: admin/js/conditions/index.js:16997
 msgid "Excluded Products"
 msgstr ""
 
-#: admin/js/conditions/index.js:11470
-#: admin/js/conditions/index.js:16409
+#: admin/js/conditions/index.js:12000
+#: admin/js/conditions/index.js:16997
 msgid "Exclude products from this rule."
 msgstr ""
 
-#: admin/js/conditions/index.js:11473
+#: admin/js/conditions/index.js:12003
 msgid "Order Total Ranges"
 msgstr ""
 
-#: admin/js/conditions/index.js:11475
+#: admin/js/conditions/index.js:12005
 #, js-format
 msgid "Add discount based on order total ranges.%1$s Set total ranges and each range discount amount.%1$s Leave subtotal maximum empty to setting no limit for range."
 msgstr ""
 
-#: admin/js/conditions/index.js:11739
+#: admin/js/conditions/index.js:12269
 msgid "Subtotal minimum"
 msgstr ""
 
-#: admin/js/conditions/index.js:11739
+#: admin/js/conditions/index.js:12269
 msgid "Subtotal maximum"
 msgstr ""
 
-#: admin/js/conditions/index.js:11739
-#: admin/js/conditions/index.js:16388
-#: admin/js/conditions/index.js:16428
+#: admin/js/conditions/index.js:12269
+#: admin/js/conditions/index.js:16976
+#: admin/js/conditions/index.js:17016
 msgid "Discount type"
 msgstr ""
 
-#: admin/js/conditions/index.js:11739
-#: admin/js/conditions/index.js:11745
-#: admin/js/conditions/index.js:16428
-#: admin/js/conditions/index.js:16440
+#: admin/js/conditions/index.js:12269
+#: admin/js/conditions/index.js:12275
+#: admin/js/conditions/index.js:17016
+#: admin/js/conditions/index.js:17028
 msgid "Min"
 msgstr ""
 
-#: admin/js/conditions/index.js:11739
-#: admin/js/conditions/index.js:11745
+#: admin/js/conditions/index.js:12269
+#: admin/js/conditions/index.js:12275
 msgid "Max - No limit (Optional)"
 msgstr ""
 
-#: admin/js/conditions/index.js:12681
+#: admin/js/conditions/index.js:13191
 #, js-format
 msgid "Requires %1$s + %2$s."
 msgstr ""
 
-#: admin/js/conditions/index.js:12956
+#: admin/js/conditions/index.js:13497
 msgid "Fixed Category Price ($20)"
 msgstr ""
 
-#: admin/js/conditions/index.js:13073
-#: admin/js/conditions/index.js:13087
-#: admin/js/conditions/index.js:13251
-#: admin/js/conditions/index.js:13266
-#: admin/js/conditions/index.js:13437
-#: admin/js/conditions/index.js:13452
+#: admin/js/conditions/index.js:13614
+#: admin/js/conditions/index.js:13628
+#: admin/js/conditions/index.js:13792
+#: admin/js/conditions/index.js:13807
+#: admin/js/conditions/index.js:13978
+#: admin/js/conditions/index.js:13993
 msgid "wholesale"
 msgstr ""
 
-#: admin/js/conditions/index.js:13177
+#: admin/js/conditions/index.js:13718
 msgid "Coupon: Category Savings ($2 Off Items)"
 msgstr ""
 
-#: admin/js/conditions/index.js:13190
+#: admin/js/conditions/index.js:13731
 msgid "Coupon: Fixed Category Price ($20)"
 msgstr ""
 
-#: admin/js/conditions/index.js:13537
+#: admin/js/conditions/index.js:14078
 msgid "Minimum Spend: Spend $100 Get 10% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:13551
-#: admin/js/conditions/index.js:13583
-#: admin/js/conditions/index.js:13615
-#: admin/js/conditions/index.js:13650
+#: admin/js/conditions/index.js:14092
+#: admin/js/conditions/index.js:14124
+#: admin/js/conditions/index.js:14156
+#: admin/js/conditions/index.js:14191
 msgid "Minimum Spend"
 msgstr ""
 
-#: admin/js/conditions/index.js:13795
-#: admin/js/conditions/index.js:16120
+#: admin/js/conditions/index.js:14322
+#: admin/js/conditions/index.js:16711
 msgid "Pricing"
 msgstr ""
 
-#: admin/js/conditions/index.js:14542
+#: admin/js/conditions/index.js:15075
 msgid "Custom Pricing Campaign"
 msgstr ""
 
-#: admin/js/conditions/index.js:14544
+#: admin/js/conditions/index.js:15077
 msgid "Refers to a tailored pricing or promotional strategy designed specifically for your business or product offerings."
 msgstr ""
 
-#: admin/js/conditions/index.js:14552
-#: admin/js/conditions/index.js:18272
+#: admin/js/conditions/index.js:15085
+#: admin/js/conditions/index.js:18885
 msgid "Storewide 10% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:14554
+#: admin/js/conditions/index.js:15087
 msgid "Apply a 10% discount across your entire catalog. Essential for seasonal sales or site-wide clearances."
 msgstr ""
 
-#: admin/js/conditions/index.js:14573
-#: admin/js/conditions/index.js:18284
+#: admin/js/conditions/index.js:15106
+#: admin/js/conditions/index.js:18897
 msgid "Storewide $10 Flat Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:14575
+#: admin/js/conditions/index.js:15108
 msgid "Give customers a clear $10 saving on every item. Simple, transparent, and highly effective for mid-range products."
 msgstr ""
 
-#: admin/js/conditions/index.js:14590
-#: admin/js/conditions/index.js:18297
+#: admin/js/conditions/index.js:15123
+#: admin/js/conditions/index.js:18910
 msgid "Targeted Sale: 20% Off Select Items"
 msgstr ""
 
-#: admin/js/conditions/index.js:14592
+#: admin/js/conditions/index.js:15125
 msgid "Feature specific products with a 20% discount. Perfect for highlighting new arrivals or clearing out specific inventory."
 msgstr ""
 
-#: admin/js/conditions/index.js:14607
-#: admin/js/conditions/index.js:18307
+#: admin/js/conditions/index.js:15140
+#: admin/js/conditions/index.js:18920
 msgid "Targeted Sale: $20 Off Select Items"
 msgstr ""
 
-#: admin/js/conditions/index.js:14609
+#: admin/js/conditions/index.js:15142
 msgid "Offer a direct $20 cash discount on specific high-value products to drive immediate sales."
 msgstr ""
 
-#: admin/js/conditions/index.js:14624
-#: admin/js/conditions/index.js:18318
+#: admin/js/conditions/index.js:15157
+#: admin/js/conditions/index.js:18931
 msgid "Targeted Sale: 20% Off Select Variations"
 msgstr ""
 
-#: admin/js/conditions/index.js:14626
+#: admin/js/conditions/index.js:15159
 msgid "Feature specific product variations with a 20% discount. Perfect for highlighting specific sizes, colors, or styles."
 msgstr ""
 
-#: admin/js/conditions/index.js:14641
-#: admin/js/conditions/index.js:18329
+#: admin/js/conditions/index.js:15174
+#: admin/js/conditions/index.js:18942
 msgid "Targeted Sale: $20 Off Select Variations"
 msgstr ""
 
-#: admin/js/conditions/index.js:14643
+#: admin/js/conditions/index.js:15176
 msgid "Offer a direct $20 cash discount on specific high-value variations to drive immediate sales."
 msgstr ""
 
-#: admin/js/conditions/index.js:14658
-#: admin/js/conditions/index.js:18341
+#: admin/js/conditions/index.js:15191
+#: admin/js/conditions/index.js:18954
 msgid "Category Discovery: 10% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:14660
+#: admin/js/conditions/index.js:15193
 msgid "Encourage category exploration by offering 10% off entire collections or departments."
 msgstr ""
 
-#: admin/js/conditions/index.js:14675
-#: admin/js/conditions/index.js:18352
+#: admin/js/conditions/index.js:15208
+#: admin/js/conditions/index.js:18965
 msgid "Category Deal: $10 Flat Discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:14677
+#: admin/js/conditions/index.js:15210
 msgid "Boost category performance with a fixed $10 saving on all qualifying items."
 msgstr ""
 
-#: admin/js/conditions/index.js:14688
-#: admin/js/conditions/index.js:18364
+#: admin/js/conditions/index.js:15221
+#: admin/js/conditions/index.js:18977
 msgid "Attribute Discovery: 10% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:14690
+#: admin/js/conditions/index.js:15223
 msgid "Encourage exploration by offering 10% off products with specific attributes (e.g. Color: Blue)."
 msgstr ""
 
-#: admin/js/conditions/index.js:14705
-#: admin/js/conditions/index.js:18375
+#: admin/js/conditions/index.js:15238
+#: admin/js/conditions/index.js:18988
 msgid "Attribute Deal: $10 Flat Discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:14707
+#: admin/js/conditions/index.js:15240
 msgid "Boost performance of specific product attributes with a fixed $10 saving on all qualifying items."
 msgstr ""
 
-#: admin/js/conditions/index.js:14720
-#: admin/js/conditions/index.js:18387
+#: admin/js/conditions/index.js:15253
+#: admin/js/conditions/index.js:19000
 msgid "Black Friday Event: 50% Off Everything"
 msgstr ""
 
-#: admin/js/conditions/index.js:14722
+#: admin/js/conditions/index.js:15255
 msgid "Host a massive 50% sitewide sale. The headline offer for Black Friday, Cyber Monday, or seasonal clearances."
 msgstr ""
 
-#: admin/js/conditions/index.js:14741
-#: admin/js/conditions/index.js:18400
+#: admin/js/conditions/index.js:15274
+#: admin/js/conditions/index.js:19013
 msgid "Black Friday: 50% Off Top Products"
 msgstr ""
 
-#: admin/js/conditions/index.js:14743
+#: admin/js/conditions/index.js:15276
 msgid "Drive traffic to flagship items with an aggressive 50% discount during major sales events."
 msgstr ""
 
-#: admin/js/conditions/index.js:14758
-#: admin/js/conditions/index.js:18412
+#: admin/js/conditions/index.js:15291
+#: admin/js/conditions/index.js:19025
 msgid "Black Friday: 50% Off Key Collections"
 msgstr ""
 
-#: admin/js/conditions/index.js:14760
+#: admin/js/conditions/index.js:15293
 msgid "Cut category prices in half to maximize volume and average order value during peak shopping hours."
 msgstr ""
 
-#: admin/js/conditions/index.js:14777
-#: admin/js/conditions/index.js:18425
+#: admin/js/conditions/index.js:15310
+#: admin/js/conditions/index.js:19038
 msgid "Bulk Savings: Buy More, Save %"
 msgstr ""
 
-#: admin/js/conditions/index.js:14779
+#: admin/js/conditions/index.js:15312
 msgid "Encourage customers to buy more units of a product by offering increasing percentage discounts. For example: \"Buy 5 items, get 10% off; Buy 10 items, get 20% off\". This applies the discount to all matching items."
 msgstr ""
 
-#: admin/js/conditions/index.js:14801
-#: admin/js/conditions/index.js:18454
+#: admin/js/conditions/index.js:15334
+#: admin/js/conditions/index.js:19067
 msgid "Fixed Bulk Discount: Save $ by Quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:14803
+#: admin/js/conditions/index.js:15336
 msgid "Offer a clear dollar-off discount when customers buy in bulk. This is often more effective than percentages for high-priced items because customers can see exactly how much cash they save."
 msgstr ""
 
-#: admin/js/conditions/index.js:14825
-#: admin/js/conditions/index.js:18482
+#: admin/js/conditions/index.js:15358
+#: admin/js/conditions/index.js:19095
 msgid "Variation Bulk Savings: Buy More, Save %"
 msgstr ""
 
-#: admin/js/conditions/index.js:14827
+#: admin/js/conditions/index.js:15360
 msgid "Encourage customers to buy more units of a specific variation by offering increasing percentage discounts. For example: \"Buy 5 Red T-Shirts, get 10% off\"."
 msgstr ""
 
-#: admin/js/conditions/index.js:14849
-#: admin/js/conditions/index.js:18512
+#: admin/js/conditions/index.js:15382
+#: admin/js/conditions/index.js:19125
 msgid "Variation Bulk Discount: Save $ by Quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:14851
+#: admin/js/conditions/index.js:15384
 msgid "Offer a clear dollar-off discount when customers buy variations in bulk. This is often more effective than percentages for high-priced items."
 msgstr ""
 
-#: admin/js/conditions/index.js:14873
-#: admin/js/conditions/index.js:18542
+#: admin/js/conditions/index.js:15406
+#: admin/js/conditions/index.js:19155
 msgid "Category Mix & Match: Buy More, Save %"
 msgstr ""
 
-#: admin/js/conditions/index.js:14875
+#: admin/js/conditions/index.js:15408
 msgid "Run a category-wide promotion where customers can mix and match different products from the same category to unlock a bulk percentage discount. Perfect for clothing or accessories."
 msgstr ""
 
-#: admin/js/conditions/index.js:14897
-#: admin/js/conditions/index.js:18572
+#: admin/js/conditions/index.js:15430
+#: admin/js/conditions/index.js:19185
 msgid "Category Mix & Match: Save $ on Volume"
 msgstr ""
 
-#: admin/js/conditions/index.js:14899
+#: admin/js/conditions/index.js:15432
 msgid "Give customers a fixed dollar discount when they buy multiple items from specific categories. It encourages shoppers to explore more of your collection to reach the discount threshold."
 msgstr ""
 
-#: admin/js/conditions/index.js:14921
-#: admin/js/conditions/index.js:18602
+#: admin/js/conditions/index.js:15454
+#: admin/js/conditions/index.js:19215
 msgid "Attribute Mix & Match: Buy More, Save %"
 msgstr ""
 
-#: admin/js/conditions/index.js:14923
+#: admin/js/conditions/index.js:15456
 msgid "Run a attribute-wide promotion where customers can mix and match different products with the same attribute to unlock a bulk percentage discount. Perfect for colors or sizes."
 msgstr ""
 
-#: admin/js/conditions/index.js:14945
-#: admin/js/conditions/index.js:18632
+#: admin/js/conditions/index.js:15478
+#: admin/js/conditions/index.js:19245
 msgid "Attribute Mix & Match: Save $ on Volume"
 msgstr ""
 
-#: admin/js/conditions/index.js:14947
+#: admin/js/conditions/index.js:15480
 msgid "Give customers a fixed dollar discount when they buy multiple items with specific attributes. It encourages shoppers to explore more of your collection."
 msgstr ""
 
-#: admin/js/conditions/index.js:14969
-#: admin/js/conditions/index.js:18662
+#: admin/js/conditions/index.js:15502
+#: admin/js/conditions/index.js:19275
 msgid "Volume Kick: 30% Off Starting from 3rd Item"
 msgstr ""
 
-#: admin/js/conditions/index.js:14971
+#: admin/js/conditions/index.js:15504
 msgid "Apply a heavy 30% discount to all matching items in the cart once the quantity reaches 3 or more. This is a strong incentive for shoppers to \"stock up\" on their favorite products."
 msgstr ""
 
-#: admin/js/conditions/index.js:14985
-#: admin/js/conditions/index.js:18682
+#: admin/js/conditions/index.js:15518
+#: admin/js/conditions/index.js:19295
 msgid "Volume Kick: $5 Off Starting from 3rd Item"
 msgstr ""
 
-#: admin/js/conditions/index.js:14987
+#: admin/js/conditions/index.js:15520
 msgid "Give a fixed $5 discount on every matching item once the customer adds 3 or more units to their cart. Simple, effective, and easy for customers to understand."
 msgstr ""
 
-#: admin/js/conditions/index.js:15003
-#: admin/js/conditions/index.js:18702
+#: admin/js/conditions/index.js:15536
+#: admin/js/conditions/index.js:19315
 msgid "Tiered Savings: Buy More, Save %"
 msgstr ""
 
-#: admin/js/conditions/index.js:15005
+#: admin/js/conditions/index.js:15538
 msgid "Encourage customers to buy more units by offering tiered percentage discounts. Each tier or range has its own discount percentage. For example: \"2nd to 5th item get 10% off; 6th to 10th get 20% off\"."
 msgstr ""
 
-#: admin/js/conditions/index.js:15027
-#: admin/js/conditions/index.js:18731
+#: admin/js/conditions/index.js:15560
+#: admin/js/conditions/index.js:19344
 msgid "Fixed Tiered Discount: Save $ by Quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:15029
+#: admin/js/conditions/index.js:15562
 msgid "Offer clear dollar-off discounts based on quantity tiers. Each tier or range has its own fixed discount value in price. For example: \"Save $5 on 2nd to 5th item; Save $10 on 6th to 10th item\"."
 msgstr ""
 
-#: admin/js/conditions/index.js:15051
-#: admin/js/conditions/index.js:18760
+#: admin/js/conditions/index.js:15584
+#: admin/js/conditions/index.js:19373
 msgid "Variation Tiered Savings: Buy More, Save %"
 msgstr ""
 
-#: admin/js/conditions/index.js:15053
+#: admin/js/conditions/index.js:15586
 msgid "Encourage customers to buy more units of a specific variation by offering tiered percentage discounts. Each tier or range has its own discount percentage. For example: \"Buy 2 to 5 Red T-Shirts, get 10% off; 6 to 10 get 20% off\"."
 msgstr ""
 
-#: admin/js/conditions/index.js:15075
-#: admin/js/conditions/index.js:18790
+#: admin/js/conditions/index.js:15608
+#: admin/js/conditions/index.js:19403
 msgid "Variation Tiered Discount: Save $ by Quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:15077
+#: admin/js/conditions/index.js:15610
 msgid "Offer clear dollar-off discounts based on variation quantity tiers. Each tier or range has its own fixed discount value in price. For example: \"Save $5 on 2nd to 5th Red T-Shirt; Save $10 on 6th to 10th\"."
 msgstr ""
 
-#: admin/js/conditions/index.js:15099
-#: admin/js/conditions/index.js:18820
+#: admin/js/conditions/index.js:15632
+#: admin/js/conditions/index.js:19433
 msgid "Category Mix & Match Tiered Savings: Buy More, Save %"
 msgstr ""
 
-#: admin/js/conditions/index.js:15101
+#: admin/js/conditions/index.js:15634
 msgid "Run a category-wide promotion where customers can mix and match different products from the same category with tiered percentage discounts. Each tier or range has its own discount percentage."
 msgstr ""
 
-#: admin/js/conditions/index.js:15123
-#: admin/js/conditions/index.js:18851
+#: admin/js/conditions/index.js:15656
+#: admin/js/conditions/index.js:19464
 msgid "Category Mix & Match Tiered Discount: Save $ on Volume"
 msgstr ""
 
-#: admin/js/conditions/index.js:15125
+#: admin/js/conditions/index.js:15658
 msgid "Give customers fixed dollar discounts across specific categories based on quantity tiers. Each tier or range gets its own fixed cash savings. For example: \"Save $5 on 2nd to 5th item in Shoes; Save $10 on 6th to 10th\"."
 msgstr ""
 
-#: admin/js/conditions/index.js:15147
-#: admin/js/conditions/index.js:18882
+#: admin/js/conditions/index.js:15680
+#: admin/js/conditions/index.js:19495
 msgid "Sale % on third quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:15149
+#: admin/js/conditions/index.js:15682
 msgid "A unique progressive discount where the regular price applies to the first two items, but the 3rd item gets 10% off. It’s a subtle way to nudge customers into adding \"just one more\" to their cart."
 msgstr ""
 
-#: admin/js/conditions/index.js:15163
-#: admin/js/conditions/index.js:18901
+#: admin/js/conditions/index.js:15696
+#: admin/js/conditions/index.js:19514
 msgid "Sale $ on third quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:15165
+#: admin/js/conditions/index.js:15698
 msgid "Offer a $5 discount exclusively on the 3rd item in the cart. This creates a \"tiered\" pricing feel where the more they add, the cheaper that specific extra item becomes."
 msgstr ""
 
-#: admin/js/conditions/index.js:15182
-#: admin/js/conditions/index.js:18920
+#: admin/js/conditions/index.js:15715
+#: admin/js/conditions/index.js:19533
 msgid "BOGO: Buy 1 Get 1 Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15185
+#: admin/js/conditions/index.js:15718
 msgid "The most popular deal in retail. When a customer buys one item, they get a second unit of the same product absolutely free. Perfect for moving inventory quickly."
 msgstr ""
 
-#: admin/js/conditions/index.js:15199
-#: admin/js/conditions/index.js:18937
+#: admin/js/conditions/index.js:15732
+#: admin/js/conditions/index.js:19550
 msgid "BOGO: Buy 1 Get 1 50% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:15202
+#: admin/js/conditions/index.js:15735
 msgid "A \"Buy One, Get One Half Price\" deal. It doubles your sales volume while maintaining a higher profit margin than a \"Buy 1 Get 1 Free\" offer."
 msgstr ""
 
-#: admin/js/conditions/index.js:15216
-#: admin/js/conditions/index.js:18954
+#: admin/js/conditions/index.js:15749
+#: admin/js/conditions/index.js:19567
 msgid "Free Gift: Buy X, Get Y for Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15219
+#: admin/js/conditions/index.js:15752
 msgid "Promote a specific product (Y) by giving it away for free when a customer buys a different product (X). Great for introducing new products or rewarding high-value purchases."
 msgstr ""
 
-#: admin/js/conditions/index.js:15233
-#: admin/js/conditions/index.js:18975
+#: admin/js/conditions/index.js:15766
+#: admin/js/conditions/index.js:19588
 msgid "Pairing Deal: Buy X, Get 50% Off Y"
 msgstr ""
 
-#: admin/js/conditions/index.js:15236
+#: admin/js/conditions/index.js:15769
 msgid "Encourage customers to pair related items together. For example, \"Buy a Camera, get 50% off a Tripod\". This helps increase your average order value (AOV) by cross-selling."
 msgstr ""
 
-#: admin/js/conditions/index.js:15250
-#: admin/js/conditions/index.js:18996
+#: admin/js/conditions/index.js:15783
+#: admin/js/conditions/index.js:19609
 msgid "Buy 2 Get 1 Free (Same Item)"
 msgstr ""
 
-#: admin/js/conditions/index.js:15252
+#: admin/js/conditions/index.js:15785
 msgid "Encourage customers to buy more units of the same product by offering a third one for free. This is a classic \"Buy 2 Get 1\" promotion that effectively increases your sales volume."
 msgstr ""
 
-#: admin/js/conditions/index.js:15266
-#: admin/js/conditions/index.js:19013
+#: admin/js/conditions/index.js:15799
+#: admin/js/conditions/index.js:19626
 msgid "Combo Pack: Buy 2 of X, Get 1 Y Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15269
+#: admin/js/conditions/index.js:15802
 msgid "A specific cross-sell offer: buy exactly two units of Product X to receive one unit of Product Y for free. Great for consumable items or parts that go together."
 msgstr ""
 
-#: admin/js/conditions/index.js:15283
-#: admin/js/conditions/index.js:19035
+#: admin/js/conditions/index.js:15816
+#: admin/js/conditions/index.js:19648
 msgid "B2G1: Buy 3, Cheapest Item is Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15285
+#: admin/js/conditions/index.js:15818
 msgid "The classic \"Buy Two, Get One Free\" across your whole store or selection. The system automatically finds the lowest-priced item among the three and makes it free."
 msgstr ""
 
-#: admin/js/conditions/index.js:15302
-#: admin/js/conditions/index.js:19058
+#: admin/js/conditions/index.js:15835
+#: admin/js/conditions/index.js:19671
 msgid "Category B2G1: Buy 3, Cheapest is Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15304
+#: admin/js/conditions/index.js:15837
 msgid "Apply the \"Buy 2, Get 1 Free\" rule to specific categories. Customers can mix items within that category, and the system discards the price of the cheapest one."
 msgstr ""
 
-#: admin/js/conditions/index.js:15321
-#: admin/js/conditions/index.js:19080
+#: admin/js/conditions/index.js:15854
+#: admin/js/conditions/index.js:19693
 msgid "B3G1: Buy 4, Cheapest Item is Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15323
+#: admin/js/conditions/index.js:15856
 msgid "A higher volume offer: the customer buys 4 items, and the cheapest one is totally free. Modern and highly effective for fashion and gift shops."
 msgstr ""
 
-#: admin/js/conditions/index.js:15337
-#: admin/js/conditions/index.js:19102
+#: admin/js/conditions/index.js:15870
+#: admin/js/conditions/index.js:19715
 msgid "Category B3G1: Buy 4, Cheapest is Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15339
+#: admin/js/conditions/index.js:15872
 msgid "Run a \"Buy 4, Get the 4th (cheapest) Free\" promotion specifically within your chosen categories. Perfect for boosting sales in secondary categories."
 msgstr ""
 
-#: admin/js/conditions/index.js:15353
-#: admin/js/conditions/index.js:19124
+#: admin/js/conditions/index.js:15886
+#: admin/js/conditions/index.js:19737
 msgid "Variation BOGO: Buy 1 Get 1 Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15356
+#: admin/js/conditions/index.js:15889
 msgid "Buy one variation, get another of the same variation for free. Great for clearing out specific variation stock."
 msgstr ""
 
-#: admin/js/conditions/index.js:15370
-#: admin/js/conditions/index.js:19142
+#: admin/js/conditions/index.js:15903
+#: admin/js/conditions/index.js:19755
 msgid "Attribute BOGO: Buy 1 Get 1 Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15373
+#: admin/js/conditions/index.js:15906
 msgid "Buy one item with a specific attribute, get another with the same attribute for free."
 msgstr ""
 
-#: admin/js/conditions/index.js:15387
-#: admin/js/conditions/index.js:19160
+#: admin/js/conditions/index.js:15920
+#: admin/js/conditions/index.js:19773
 msgid "Variation Buy 2 Get 1 Free (Same Item)"
 msgstr ""
 
-#: admin/js/conditions/index.js:15389
+#: admin/js/conditions/index.js:15922
 msgid "Encourage customers to buy more units of the same produc variation by offering a third one for free. This is a classic \"Buy 2 Get 1\" promotion that effectively increases your sales volume."
 msgstr ""
 
-#: admin/js/conditions/index.js:15403
-#: admin/js/conditions/index.js:19177
+#: admin/js/conditions/index.js:15936
+#: admin/js/conditions/index.js:19790
 msgid "Attribute Buy 2 Get 1 Free (Same Item)"
 msgstr ""
 
-#: admin/js/conditions/index.js:15405
+#: admin/js/conditions/index.js:15938
 msgid "Encourage customers to buy more units of the same product attribute by offering a third one for free. This is a classic \"Buy 2 Get 1\" promotion that effectively increases your sales volume."
 msgstr ""
 
-#: admin/js/conditions/index.js:15419
-#: admin/js/conditions/index.js:19194
+#: admin/js/conditions/index.js:15952
+#: admin/js/conditions/index.js:19807
 msgid "Attribute B2G1: Buy 3, Cheapest is Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15421
+#: admin/js/conditions/index.js:15954
 msgid "Buy 3 items with specific attributes, and the cheapest one is free."
 msgstr ""
 
-#: admin/js/conditions/index.js:15438
-#: admin/js/conditions/index.js:19216
+#: admin/js/conditions/index.js:15971
+#: admin/js/conditions/index.js:19829
 msgid "Attribute B3G1: Buy 4, Cheapest is Free"
 msgstr ""
 
-#: admin/js/conditions/index.js:15440
+#: admin/js/conditions/index.js:15973
 msgid "Buy 4 items with specific attributes, get the 4th (cheapest) free."
 msgstr ""
 
-#: admin/js/conditions/index.js:15456
-#: admin/js/conditions/index.js:19238
+#: admin/js/conditions/index.js:15989
+#: admin/js/conditions/index.js:19851
 msgid "Curated Kit: Save % on the Full Group"
 msgstr ""
 
-#: admin/js/conditions/index.js:15459
+#: admin/js/conditions/index.js:15992
 msgid "Bundle specific products (A, B, and C) together and offer a percentage discount if the customer buys the entire set. Excellent for selling complete outfits or accessory kits."
 msgstr ""
 
-#: admin/js/conditions/index.js:15470
-#: admin/js/conditions/index.js:19365
+#: admin/js/conditions/index.js:16003
+#: admin/js/conditions/index.js:19978
 msgid "Value Set: All 4 for a Fixed Price"
 msgstr ""
 
-#: admin/js/conditions/index.js:15473
+#: admin/js/conditions/index.js:16006
 msgid "Group four specific products together for one attractive flat price. For example, \"Get the Pro Camera Kit (4 parts) for just $500\". Simplifies the decision for the customer."
 msgstr ""
 
-#: admin/js/conditions/index.js:15484
-#: admin/js/conditions/index.js:19396
+#: admin/js/conditions/index.js:16017
+#: admin/js/conditions/index.js:20009
 msgid "Mix & Match Volume: Any 4 for $400"
 msgstr ""
 
-#: admin/js/conditions/index.js:15487
+#: admin/js/conditions/index.js:16020
 msgid "Offer a \"Pick Any 4\" deal for a fixed price. For example, \"Pick any 4 T-shirts for $100\". It gives customers the freedom to choose while guaranteeing you a high-volume sale."
 msgstr ""
 
-#: admin/js/conditions/index.js:15500
-#: admin/js/conditions/index.js:19266
+#: admin/js/conditions/index.js:16033
+#: admin/js/conditions/index.js:19879
 msgid "Happy Hour: Flash sale 20% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:15502
+#: admin/js/conditions/index.js:16035
 msgid "Create urgency with a time-limited 20% discount. Ideal for driving traffic during off-peak hours."
 msgstr ""
 
-#: admin/js/conditions/index.js:15509
-#: admin/js/conditions/index.js:19284
+#: admin/js/conditions/index.js:16042
+#: admin/js/conditions/index.js:19897
 msgid "Role based Pricing: 30% Off for Wholesalers"
 msgstr ""
 
-#: admin/js/conditions/index.js:15511
+#: admin/js/conditions/index.js:16044
 msgid "Reward your best customers or partners with exclusive, role based pricing across selected products."
 msgstr ""
 
-#: admin/js/conditions/index.js:15518
-#: admin/js/conditions/index.js:19301
+#: admin/js/conditions/index.js:16051
+#: admin/js/conditions/index.js:19914
 msgid "Members Only Secret Deal"
 msgstr ""
 
-#: admin/js/conditions/index.js:15520
+#: admin/js/conditions/index.js:16053
 msgid "Incentivize registrations by offering special fixed prices exclusive to logged-in users."
 msgstr ""
 
-#: admin/js/conditions/index.js:15527
-#: admin/js/conditions/index.js:19319
+#: admin/js/conditions/index.js:16060
+#: admin/js/conditions/index.js:19932
 msgid "First Order Bonus: 10% Off"
 msgstr ""
 
-#: admin/js/conditions/index.js:15529
+#: admin/js/conditions/index.js:16062
 msgid "Convert new visitors into customers with a special welcome pricing on their first purchase."
 msgstr ""
 
-#: admin/js/conditions/index.js:15536
-#: admin/js/conditions/index.js:19342
+#: admin/js/conditions/index.js:16069
+#: admin/js/conditions/index.js:19955
 msgid "Loyalty Perk: 15% Off for Return Buyers"
 msgstr ""
 
-#: admin/js/conditions/index.js:15538
+#: admin/js/conditions/index.js:16071
 msgid "Automate rewards for repeat business. Offer a 15% discount to customers with 3 or more previous orders."
 msgstr ""
 
-#: admin/js/conditions/index.js:15547
-#: admin/js/conditions/index.js:19415
+#: admin/js/conditions/index.js:16080
+#: admin/js/conditions/index.js:20028
 msgid "Premium Handling: 5% Surcharge"
 msgstr ""
 
-#: admin/js/conditions/index.js:15549
+#: admin/js/conditions/index.js:16082
 msgid "Apply a 5% handling fee to selected premium products or categories. Ideal for items requiring specialized care."
 msgstr ""
 
-#: admin/js/conditions/index.js:15554
+#: admin/js/conditions/index.js:16087
 msgid "Fragile Vase"
 msgstr ""
 
-#: admin/js/conditions/index.js:15560
-#: admin/js/conditions/index.js:19427
+#: admin/js/conditions/index.js:16093
+#: admin/js/conditions/index.js:20040
 msgid "Fixed Service Fee: $10 Surcharge"
 msgstr ""
 
-#: admin/js/conditions/index.js:15562
+#: admin/js/conditions/index.js:16095
 msgid "Add a flat $10 service fee across specific categories or individual products."
 msgstr ""
 
-#: admin/js/conditions/index.js:15567
+#: admin/js/conditions/index.js:16100
 msgid "Bulk Furniture"
 msgstr ""
 
-#: admin/js/conditions/index.js:15573
-#: admin/js/conditions/index.js:19439
+#: admin/js/conditions/index.js:16106
+#: admin/js/conditions/index.js:20052
 msgid "Eco-Tax: $2 Flat Fee"
 msgstr ""
 
-#: admin/js/conditions/index.js:15575
+#: admin/js/conditions/index.js:16108
 msgid "Apply a small fixed fee for environmental disposal or regulatory compliance on specific categories."
 msgstr ""
 
-#: admin/js/conditions/index.js:15580
+#: admin/js/conditions/index.js:16113
 msgid "Battery Pack"
 msgstr ""
 
-#: admin/js/conditions/index.js:15600
+#: admin/js/conditions/index.js:16133
 msgid "Simple Adjustment"
 msgstr ""
 
-#: admin/js/conditions/index.js:15602
+#: admin/js/conditions/index.js:16135
 msgid "Bulk Pricing (Quantity discount)"
 msgstr ""
 
-#: admin/js/conditions/index.js:15603
+#: admin/js/conditions/index.js:16136
 msgid "Tiered Pricing (Quantity discount)"
 msgstr ""
 
-#: admin/js/conditions/index.js:15604
+#: admin/js/conditions/index.js:16137
 msgid "BOGO"
 msgstr ""
 
-#: admin/js/conditions/index.js:15606
+#: admin/js/conditions/index.js:16139
 msgid "Surcharges & Fees"
 msgstr ""
 
-#: admin/js/conditions/index.js:16128
+#: admin/js/conditions/index.js:16716
 msgid "Mode"
 msgstr ""
 
-#: admin/js/conditions/index.js:16128
+#: admin/js/conditions/index.js:16716
 msgid "Simple"
 msgstr ""
 
-#: admin/js/conditions/index.js:16128
+#: admin/js/conditions/index.js:16716
 msgid "Bulk"
 msgstr ""
 
-#: admin/js/conditions/index.js:16128
+#: admin/js/conditions/index.js:16716
 msgid "Tiered"
 msgstr ""
 
-#: admin/js/conditions/index.js:16130
-#: admin/js/conditions/index.js:19494
+#: admin/js/conditions/index.js:16718
+#: admin/js/conditions/index.js:20110
 msgid "Products group"
 msgstr ""
 
-#: admin/js/conditions/index.js:16132
+#: admin/js/conditions/index.js:16720
 msgid "Buy x Get x - same product"
 msgstr ""
 
-#: admin/js/conditions/index.js:16135
+#: admin/js/conditions/index.js:16723
 msgid "Buy x Get y - different product"
 msgstr ""
 
-#: admin/js/conditions/index.js:16138
+#: admin/js/conditions/index.js:16726
 msgid "Exclude products from all rules"
 msgstr ""
 
-#: admin/js/conditions/index.js:16145
+#: admin/js/conditions/index.js:16733
 #, js-format
 msgid "%sSimple:%s Just a simple discount that will apply to listed discounted products."
 msgstr ""
 
-#: admin/js/conditions/index.js:16154
+#: admin/js/conditions/index.js:16742
 #, js-format
 msgid "%sBulk:%s Adjusts discounted products price based on quantities added to the cart - All units get the highest discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:16163
+#: admin/js/conditions/index.js:16751
 #, js-format
 msgid "%sTiered:%s Adjusts discounted products price based on quantities added to the cart - Subsequent units get increasing discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:16172
+#: admin/js/conditions/index.js:16760
 #, js-format
 msgid "%sProducts group:%s Adjusts specified products group price."
 msgstr ""
 
-#: admin/js/conditions/index.js:16181
+#: admin/js/conditions/index.js:16769
 #, js-format
 msgid "%sPurchase X Receive Y:%s Apply discount to specified number of discounted items when customer adds specified number of listed purchased items to the cart."
 msgstr ""
 
-#: admin/js/conditions/index.js:16190
+#: admin/js/conditions/index.js:16778
 #, js-format
 msgid "%sPurchase X Receive Y - same products:%s Same as Purchase X Receive Y but purchased and discounted products are same. Use this mode when purchase and receive products are same."
 msgstr ""
 
-#: admin/js/conditions/index.js:16199
+#: admin/js/conditions/index.js:16787
 #, js-format
 msgid "%sExample 1 for Purchase X Receive Y:%s purchase two number of the product to get one free."
 msgstr ""
 
-#: admin/js/conditions/index.js:16208
+#: admin/js/conditions/index.js:16796
 #, js-format
 msgid "%sExample 2 for Purchase X Receive Y:%s purchase product X to get %2$s discount on product Y."
 msgstr ""
 
-#: admin/js/conditions/index.js:16217
+#: admin/js/conditions/index.js:16805
 #, js-format
 msgid "%sExclude products from all rules:%s excludes selected products from all of pricing rules."
 msgstr ""
 
-#: admin/js/conditions/index.js:16233
+#: admin/js/conditions/index.js:16821
 msgid "Quantity Based On"
 msgstr ""
 
-#: admin/js/conditions/index.js:16233
+#: admin/js/conditions/index.js:16821
 msgid "Single product"
 msgstr ""
 
-#: admin/js/conditions/index.js:16233
+#: admin/js/conditions/index.js:16821
 msgid "Single product variation"
 msgstr ""
 
-#: admin/js/conditions/index.js:16238
+#: admin/js/conditions/index.js:16826
 msgid "Cart line item"
 msgstr ""
 
-#: admin/js/conditions/index.js:16243
+#: admin/js/conditions/index.js:16831
 msgid "Sum of categories quantities"
 msgstr ""
 
-#: admin/js/conditions/index.js:16248
+#: admin/js/conditions/index.js:16836
 msgid "Sum of all products quantities"
 msgstr ""
 
-#: admin/js/conditions/index.js:16255
+#: admin/js/conditions/index.js:16843
 #, js-format
 msgid "%sSingle product:%s Quantity is calculated separately for each product."
 msgstr ""
 
-#: admin/js/conditions/index.js:16264
+#: admin/js/conditions/index.js:16852
 #, js-format
 msgid "%sSingle product variation:%s Quantity is calculated separately for each product variation, for simple products quantity will calculated based on product."
 msgstr ""
 
-#: admin/js/conditions/index.js:16273
+#: admin/js/conditions/index.js:16861
 #, js-format
 msgid "%sCart line item:%s Quantity is calculated separately for each product line in the cart."
 msgstr ""
 
-#: admin/js/conditions/index.js:16282
+#: admin/js/conditions/index.js:16870
 #, js-format
 msgid "%sSum of categories quantities:%s Quantity is calculated separately for each category in the cart."
 msgstr ""
 
-#: admin/js/conditions/index.js:16291
+#: admin/js/conditions/index.js:16879
 #, js-format
 msgid "%sSum of all products quantities:%s Quantity is calculated based on sum of all quantities in the cart."
 msgstr ""
 
-#: admin/js/conditions/index.js:16298
+#: admin/js/conditions/index.js:16886
 msgid "Display Quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:16298
+#: admin/js/conditions/index.js:16886
 msgid "Display quantity column in the quantity table."
 msgstr ""
 
-#: admin/js/conditions/index.js:16301
+#: admin/js/conditions/index.js:16889
 msgid "Display Price"
 msgstr ""
 
-#: admin/js/conditions/index.js:16301
+#: admin/js/conditions/index.js:16889
 msgid "Display price column in the quantity table."
 msgstr ""
 
-#: admin/js/conditions/index.js:16304
+#: admin/js/conditions/index.js:16892
 msgid "Display Discount"
 msgstr ""
 
-#: admin/js/conditions/index.js:16304
+#: admin/js/conditions/index.js:16892
 msgid "Display discount column in the quantity table."
 msgstr ""
 
-#: admin/js/conditions/index.js:16307
+#: admin/js/conditions/index.js:16895
 msgid "First Discounted Products"
 msgstr ""
 
-#: admin/js/conditions/index.js:16310
+#: admin/js/conditions/index.js:16898
 msgid "Expensive Products"
 msgstr ""
 
-#: admin/js/conditions/index.js:16310
+#: admin/js/conditions/index.js:16898
 msgid "Chepeast Products"
 msgstr ""
 
-#: admin/js/conditions/index.js:16310
+#: admin/js/conditions/index.js:16898
 msgid "If discounts are increasing then using \"Expensive Products\" can help to apply lower discounts on expensive products."
 msgstr ""
 
-#: admin/js/conditions/index.js:16313
+#: admin/js/conditions/index.js:16901
 msgid "Message Type"
 msgstr ""
 
-#: admin/js/conditions/index.js:16313
+#: admin/js/conditions/index.js:16901
 msgid "Text Message"
 msgstr ""
 
-#: admin/js/conditions/index.js:16316
+#: admin/js/conditions/index.js:16904
 msgid "Background color of the message box, leave it empty to use default background color."
 msgstr ""
 
-#: admin/js/conditions/index.js:16319
+#: admin/js/conditions/index.js:16907
 msgid "Color of the message in the message box, leave it empty to use default color."
 msgstr ""
 
-#: admin/js/conditions/index.js:16322
+#: admin/js/conditions/index.js:16910
 msgid "Buy Message"
 msgstr ""
 
-#: admin/js/conditions/index.js:16322
+#: admin/js/conditions/index.js:16910
 msgid "Displayed on the Buy Products page to promote the BOGO deal."
 msgstr ""
 
-#: admin/js/conditions/index.js:16325
+#: admin/js/conditions/index.js:16913
 msgid "Message"
 msgstr ""
 
-#: admin/js/conditions/index.js:16325
+#: admin/js/conditions/index.js:16913
 msgid "Displayed on the discounted products page."
 msgstr ""
 
-#: admin/js/conditions/index.js:16328
+#: admin/js/conditions/index.js:16916
 msgid "Repeat"
 msgstr ""
 
-#: admin/js/conditions/index.js:16328
+#: admin/js/conditions/index.js:16916
 msgid "Adjustment Type"
 msgstr ""
 
-#: admin/js/conditions/index.js:16328
+#: admin/js/conditions/index.js:16916
 msgid "Fixed discount per item"
 msgstr ""
 
-#: admin/js/conditions/index.js:16331
+#: admin/js/conditions/index.js:16919
 msgid "Fixed discount per group"
 msgstr ""
 
-#: admin/js/conditions/index.js:16337
-#: admin/js/conditions/index.js:16437
-#: admin/js/conditions/index.js:16449
-#: admin/js/conditions/index.js:21224
+#: admin/js/conditions/index.js:16925
+#: admin/js/conditions/index.js:17025
+#: admin/js/conditions/index.js:17037
+#: admin/js/conditions/index.js:21903
 msgid "Fee"
 msgstr ""
 
-#: admin/js/conditions/index.js:16337
-#: admin/js/conditions/index.js:16437
-#: admin/js/conditions/index.js:16449
+#: admin/js/conditions/index.js:16925
+#: admin/js/conditions/index.js:17025
+#: admin/js/conditions/index.js:17037
 msgid "Percentage fee"
 msgstr ""
 
-#: admin/js/conditions/index.js:16342
-#: admin/js/conditions/index.js:16440
-#: admin/js/conditions/index.js:16452
+#: admin/js/conditions/index.js:16930
+#: admin/js/conditions/index.js:17028
+#: admin/js/conditions/index.js:17040
 msgid "Price fee"
 msgstr ""
 
-#: admin/js/conditions/index.js:16344
+#: admin/js/conditions/index.js:16932
 msgid "Fixed price per item"
 msgstr ""
 
-#: admin/js/conditions/index.js:16347
+#: admin/js/conditions/index.js:16935
 msgid "Fixed price per group"
 msgstr ""
 
-#: admin/js/conditions/index.js:16350
-#: admin/js/conditions/index.js:16394
-#: admin/js/conditions/index.js:16434
-#: admin/js/conditions/index.js:16446
+#: admin/js/conditions/index.js:16938
+#: admin/js/conditions/index.js:16982
+#: admin/js/conditions/index.js:17022
+#: admin/js/conditions/index.js:17034
 msgid "Fixed price"
 msgstr ""
 
-#: admin/js/conditions/index.js:16358
+#: admin/js/conditions/index.js:16946
+#: admin/js/conditions/index.js:18747
+#: admin/js/conditions/index.js:18754
 msgid "Adjustment"
 msgstr ""
 
-#: admin/js/conditions/index.js:16363
+#: admin/js/conditions/index.js:16951
+#: admin/js/conditions/index.js:18755
 #, js-format
 msgid "Discount amount should be greater than %d."
 msgstr ""
 
-#: admin/js/conditions/index.js:16377
+#: admin/js/conditions/index.js:16965
+#: admin/js/conditions/index.js:18764
 msgid "Quantities"
 msgstr ""
 
-#: admin/js/conditions/index.js:16379
+#: admin/js/conditions/index.js:16967
 #, js-format
 msgid "Adjusts discounted products price based on quantities added to the cart.%1$s Set quantities ranges and each range discount amount.%1$s Leave Quantity maximum empty to setting no limit for range."
 msgstr ""
 
-#: admin/js/conditions/index.js:16385
+#: admin/js/conditions/index.js:16973
 msgid "Purchase Rule"
 msgstr ""
 
-#: admin/js/conditions/index.js:16385
+#: admin/js/conditions/index.js:16973
 msgid "Set purchase and receive quantity and discount amount."
 msgstr ""
 
-#: admin/js/conditions/index.js:16388
+#: admin/js/conditions/index.js:16976
 msgid "Purchase"
 msgstr ""
 
-#: admin/js/conditions/index.js:16388
+#: admin/js/conditions/index.js:16976
 msgid "Receive"
 msgstr ""
 
-#: admin/js/conditions/index.js:16402
+#: admin/js/conditions/index.js:16990
+#: admin/js/conditions/index.js:18774
 msgid "Purchased Items"
 msgstr ""
 
-#: admin/js/conditions/index.js:16402
+#: admin/js/conditions/index.js:16990
 msgid "Buy products list."
 msgstr ""
 
-#: admin/js/conditions/index.js:16406
+#: admin/js/conditions/index.js:16994
 msgid "There is not any purchased item."
 msgstr ""
 
-#: admin/js/conditions/index.js:16428
+#: admin/js/conditions/index.js:17016
 msgid "Quantity minimum"
 msgstr ""
 
-#: admin/js/conditions/index.js:16428
+#: admin/js/conditions/index.js:17016
 msgid "Quantity maximum"
 msgstr ""
 
-#: admin/js/conditions/index.js:16428
-#: admin/js/conditions/index.js:16440
+#: admin/js/conditions/index.js:17016
+#: admin/js/conditions/index.js:17028
 msgid "Max - No limit"
 msgstr ""
 
-#: admin/js/conditions/index.js:19492
+#: admin/js/conditions/index.js:18765
+msgid "Please add at least one quantity range."
+msgstr ""
+
+#: admin/js/conditions/index.js:18775
+msgid "Please add at least one purchased item."
+msgstr ""
+
+#: admin/js/conditions/index.js:18784
+msgid "Please add at least one item."
+msgstr ""
+
+#: admin/js/conditions/index.js:20108
 msgid "Discounted products"
 msgstr ""
 
-#: admin/js/conditions/index.js:19503
+#: admin/js/conditions/index.js:20119
 msgid "List of products that will receive this discount."
 msgstr ""
 
-#: admin/js/conditions/index.js:19507
+#: admin/js/conditions/index.js:20123
 msgid "Apply this rule again if more than one matching group added to the cart."
 msgstr ""
 
-#: admin/js/conditions/index.js:19509
+#: admin/js/conditions/index.js:20125
 msgid "Repeat means that this discount will be applied more than once when possible."
 msgstr ""
 
-#: admin/js/conditions/index.js:19566
+#: admin/js/conditions/index.js:20172
 msgid "Checkout Fees"
 msgstr ""
 
-#: admin/js/conditions/index.js:19595
+#: admin/js/conditions/index.js:20201
 #, js-format
 msgid "This feature is available only in the pro version, %1$s or %2$s."
 msgstr ""
 
-#: admin/js/conditions/index.js:19595
+#: admin/js/conditions/index.js:20201
 msgid "Try It Now"
 msgstr ""
 
-#: admin/js/conditions/index.js:19622
+#: admin/js/conditions/index.js:20228
 msgid "Shipping Methods"
 msgstr ""
 
-#: admin/js/conditions/index.js:19685
+#: admin/js/conditions/index.js:20297
 msgid "Choose your desired shipping method"
 msgstr ""
 
-#: admin/js/conditions/index.js:19806
+#: admin/js/conditions/index.js:20418
 msgid "Add Method"
 msgstr ""
 
-#: admin/js/conditions/index.js:20375
+#: admin/js/conditions/index.js:20987
 msgid "Custom Shipping Method"
 msgstr ""
 
-#: admin/js/conditions/index.js:20377
+#: admin/js/conditions/index.js:20989
 msgid "Start from scratch and build your own unique shipping logic with custom rules and conditions."
 msgstr ""
 
-#: admin/js/conditions/index.js:20384
-#: admin/js/conditions/index.js:21720
+#: admin/js/conditions/index.js:20996
+#: admin/js/conditions/index.js:22401
 msgid "Flat Rate Shipping Fee"
 msgstr ""
 
-#: admin/js/conditions/index.js:20386
+#: admin/js/conditions/index.js:20998
 msgid "Charge a fixed amount for shipping (e.g., $10) regardless of the products or total order value."
 msgstr ""
 
-#: admin/js/conditions/index.js:20396
-#: admin/js/conditions/index.js:21726
+#: admin/js/conditions/index.js:21008
+#: admin/js/conditions/index.js:22407
 msgid "Shipping Fee for Small Orders"
 msgstr ""
 
-#: admin/js/conditions/index.js:20398
+#: admin/js/conditions/index.js:21010
 msgid "Charge a shipping fee only when the order total is below a specific amount (e.g., free shipping above $100)."
 msgstr ""
 
-#: admin/js/conditions/index.js:20411
-#: admin/js/conditions/index.js:21738
+#: admin/js/conditions/index.js:21023
+#: admin/js/conditions/index.js:22419
 msgid "International Shipping Rates"
 msgstr ""
 
-#: admin/js/conditions/index.js:20413
+#: admin/js/conditions/index.js:21025
 msgid "Set up specific shipping methods and costs for different countries across the globe."
 msgstr ""
 
-#: admin/js/conditions/index.js:20426
-#: admin/js/conditions/index.js:21750
+#: admin/js/conditions/index.js:21038
+#: admin/js/conditions/index.js:22431
 msgid "State Specific Shipping Rates"
 msgstr ""
 
-#: admin/js/conditions/index.js:20428
+#: admin/js/conditions/index.js:21040
 msgid "Define shipping costs for customers in specific states, provinces, or regional areas."
 msgstr ""
 
-#: admin/js/conditions/index.js:20438
-#: admin/js/conditions/index.js:21762
+#: admin/js/conditions/index.js:21050
+#: admin/js/conditions/index.js:22443
 msgid "City Specific Shipping Rates"
 msgstr ""
 
-#: admin/js/conditions/index.js:20440
+#: admin/js/conditions/index.js:21052
 msgid "Define shipping costs for customers in specific cities or urban areas."
 msgstr ""
 
-#: admin/js/conditions/index.js:20450
-#: admin/js/conditions/index.js:21773
+#: admin/js/conditions/index.js:21062
+#: admin/js/conditions/index.js:22454
 msgid "Local Delivery via Zip Codes"
 msgstr ""
 
-#: admin/js/conditions/index.js:20452
+#: admin/js/conditions/index.js:21064
 msgid "Create shipping rules for specific neighborhoods or local areas based on postal code lists."
 msgstr ""
 
-#: admin/js/conditions/index.js:20462
-#: admin/js/conditions/index.js:21785
+#: admin/js/conditions/index.js:21074
+#: admin/js/conditions/index.js:22466
 msgid "Shipping Zone Specific Rates"
 msgstr ""
 
-#: admin/js/conditions/index.js:20464
+#: admin/js/conditions/index.js:21076
 msgid "Apply shipping methods to your existing WooCommerce shipping zones for better organization."
 msgstr ""
 
-#: admin/js/conditions/index.js:20476
-#: admin/js/conditions/index.js:21797
+#: admin/js/conditions/index.js:21088
+#: admin/js/conditions/index.js:22478
 msgid "Free Shipping Threshold"
 msgstr ""
 
-#: admin/js/conditions/index.js:20478
+#: admin/js/conditions/index.js:21090
 msgid "Offer free shipping automatically once a customer spends more than a certain amount (e.g., $200)."
 msgstr ""
 
-#: admin/js/conditions/index.js:20491
-#: admin/js/conditions/index.js:21809
+#: admin/js/conditions/index.js:21103
+#: admin/js/conditions/index.js:22490
 msgid "Welcome Reward: First Order Free Shipping"
 msgstr ""
 
-#: admin/js/conditions/index.js:20493
+#: admin/js/conditions/index.js:21105
 msgid "Encourage new shoppers to complete their purchase by offering free shipping on their very first order."
 msgstr ""
 
-#: admin/js/conditions/index.js:20506
-#: admin/js/conditions/index.js:21825
+#: admin/js/conditions/index.js:21118
+#: admin/js/conditions/index.js:22506
 msgid "Loyalty Gift: Second Order Free Shipping"
 msgstr ""
 
-#: admin/js/conditions/index.js:20508
+#: admin/js/conditions/index.js:21120
 msgid "Reward customers who return for a second purchase with a one-time free shipping benefit."
 msgstr ""
 
-#: admin/js/conditions/index.js:20521
-#: admin/js/conditions/index.js:21841
+#: admin/js/conditions/index.js:21133
+#: admin/js/conditions/index.js:22522
 msgid "Free Shipping for Specific Roles"
 msgstr ""
 
-#: admin/js/conditions/index.js:20523
+#: admin/js/conditions/index.js:21135
 msgid "Give free shipping as a perk to specific groups, such as Wholesale customers, VIPs, or Members."
 msgstr ""
 
-#: admin/js/conditions/index.js:20536
-#: admin/js/conditions/index.js:21853
+#: admin/js/conditions/index.js:21148
+#: admin/js/conditions/index.js:22534
 msgid "Personalized Free Shipping"
 msgstr ""
 
-#: admin/js/conditions/index.js:20538
+#: admin/js/conditions/index.js:21150
 msgid "Select individual customers by name or email and grant them the privilege of free shipping."
 msgstr ""
 
-#: admin/js/conditions/index.js:20548
-#: admin/js/conditions/index.js:21865
+#: admin/js/conditions/index.js:21160
+#: admin/js/conditions/index.js:22546
 msgid "Free Shipping to Selected Countries"
 msgstr ""
 
-#: admin/js/conditions/index.js:20550
+#: admin/js/conditions/index.js:21162
 msgid "Narrow down free shipping offers to customers in specific geographical regions or countries."
 msgstr ""
 
-#: admin/js/conditions/index.js:20560
-#: admin/js/conditions/index.js:21877
+#: admin/js/conditions/index.js:21172
+#: admin/js/conditions/index.js:22558
 msgid "Free Shipping to Selected States"
 msgstr ""
 
-#: admin/js/conditions/index.js:20562
+#: admin/js/conditions/index.js:21174
 msgid "Limit your free shipping promotions to customers in specific states or regional locations."
 msgstr ""
 
-#: admin/js/conditions/index.js:20572
-#: admin/js/conditions/index.js:21889
+#: admin/js/conditions/index.js:21184
+#: admin/js/conditions/index.js:22570
 msgid "Free Shipping to Selected Cities"
 msgstr ""
 
-#: admin/js/conditions/index.js:20574
+#: admin/js/conditions/index.js:21186
 msgid "Limit your free shipping promotions to customers in specific cities or urban locations."
 msgstr ""
 
-#: admin/js/conditions/index.js:20584
-#: admin/js/conditions/index.js:21900
+#: admin/js/conditions/index.js:21196
+#: admin/js/conditions/index.js:22581
 msgid "Free Shipping for Local Zip Codes"
 msgstr ""
 
-#: admin/js/conditions/index.js:20586
+#: admin/js/conditions/index.js:21198
 msgid "Provide free delivery for local customers based on their exact zip/postal code list."
 msgstr ""
 
-#: admin/js/conditions/index.js:20596
-#: admin/js/conditions/index.js:21912
+#: admin/js/conditions/index.js:21208
+#: admin/js/conditions/index.js:22593
 msgid "Free Shipping for Shipping Zones"
 msgstr ""
 
-#: admin/js/conditions/index.js:20598
+#: admin/js/conditions/index.js:21210
 msgid "Offer free shipping to any customer whose location falls within your predefined shipping zones."
 msgstr ""
 
-#: admin/js/conditions/index.js:20608
-#: admin/js/conditions/index.js:21924
+#: admin/js/conditions/index.js:21220
+#: admin/js/conditions/index.js:22605
 msgid "Black Friday Free Shipping"
 msgstr ""
 
-#: admin/js/conditions/index.js:20610
+#: admin/js/conditions/index.js:21222
 msgid "Schedule a free shipping event for Black Friday or any other special holiday promotional period."
 msgstr ""
 
-#: admin/js/conditions/index.js:20620
-#: admin/js/conditions/index.js:21931
+#: admin/js/conditions/index.js:21232
+#: admin/js/conditions/index.js:22612
 msgid "Reward High-Spending Customers"
 msgstr ""
 
-#: admin/js/conditions/index.js:20622
+#: admin/js/conditions/index.js:21234
 msgid "Automatically provide free shipping to customers who have spent over a certain amount in your store historically."
 msgstr ""
 
-#: admin/js/conditions/index.js:20632
-#: admin/js/conditions/index.js:21948
+#: admin/js/conditions/index.js:21244
+#: admin/js/conditions/index.js:22629
 msgid "Reward Frequent Shoppers"
 msgstr ""
 
-#: admin/js/conditions/index.js:20634
+#: admin/js/conditions/index.js:21246
 msgid "Grant free shipping to loyal customers who have placed a specific number of orders in the past."
 msgstr ""
 
-#: admin/js/conditions/index.js:20658
+#: admin/js/conditions/index.js:21270
 msgid "Standard Shipping"
 msgstr ""
 
-#: admin/js/conditions/index.js:20659
+#: admin/js/conditions/index.js:21271
 msgid "Free Shipping Campaigns"
 msgstr ""
 
-#: admin/js/conditions/index.js:21181
+#: admin/js/conditions/index.js:21851
 msgid "Shipping Method"
 msgstr ""
 
-#: admin/js/conditions/index.js:21200
+#: admin/js/conditions/index.js:21867
 msgid "Tax Status"
 msgstr ""
 
-#: admin/js/conditions/index.js:21200
+#: admin/js/conditions/index.js:21867
 msgid "Taxable"
 msgstr ""
 
-#: admin/js/conditions/index.js:21200
+#: admin/js/conditions/index.js:21867
+#: admin/js/conditions/index.js:22750
+#: admin/js/conditions/index.js:22757
 msgid "Cost"
 msgstr ""
 
-#: admin/js/conditions/index.js:21204
+#: admin/js/conditions/index.js:21875
 msgid "A base shipping cost."
 msgstr ""
 
-#: admin/js/conditions/index.js:21204
+#: admin/js/conditions/index.js:21880
+#: admin/js/conditions/index.js:22758
+msgid "Cost must be 0 or greater."
+msgstr ""
+
+#: admin/js/conditions/index.js:21883
 msgid "Cost Per Quantity"
 msgstr ""
 
-#: admin/js/conditions/index.js:21206
+#: admin/js/conditions/index.js:21885
 #, js-format
 msgid "Cost for each item quantity in the cart.%1$s Use %2$s a for percentage base amount. e.g: %3$s"
 msgstr ""
 
-#: admin/js/conditions/index.js:21214
+#: admin/js/conditions/index.js:21893
 msgid "Cost Per Weight"
 msgstr ""
 
-#: admin/js/conditions/index.js:21216
+#: admin/js/conditions/index.js:21895
 #, js-format
 msgid "Cost for each item weight in the cart.%1$s Use %2$s for a percentage base amount. e.g: %3$s"
 msgstr ""
 
-#: admin/js/conditions/index.js:21226
+#: admin/js/conditions/index.js:21905
 #, js-format
 msgid "An additional fee.%1$s Use %2$s for a percentage base amount. e.g: %3$s"
 msgstr ""
 
-#: admin/js/conditions/index.js:21234
+#: admin/js/conditions/index.js:21913
 msgid "Minimum Fee"
 msgstr ""
 
-#: admin/js/conditions/index.js:21234
+#: admin/js/conditions/index.js:21913
 msgid "A minimum fee amount. Useful when using percentage fee."
 msgstr ""
 
-#: admin/js/conditions/index.js:21237
+#: admin/js/conditions/index.js:21916
 msgid "Maximum Fee"
 msgstr ""
 
-#: admin/js/conditions/index.js:21237
+#: admin/js/conditions/index.js:21916
 msgid "A maximum fee amount. Useful when using percentage fee."
 msgstr ""
 
-#: admin/js/conditions/index.js:22157
+#: admin/js/conditions/index.js:22858
 msgid "Buy Now"
 msgstr ""
 
-#: admin/js/conditions/index.js:22309
+#: admin/js/conditions/index.js:23010
 msgid "Analytics Dashboard"
 msgstr ""
 
-#: admin/js/conditions/index.js:22312
+#: admin/js/conditions/index.js:23013
 msgid "Comprehensive overview of the rules performance"
 msgstr ""
 
-#: admin/js/conditions/index.js:22317
+#: admin/js/conditions/index.js:23018
 msgid "Enable"
 msgstr ""
 
-#: admin/js/conditions/index.js:22319
+#: admin/js/conditions/index.js:23020
 msgid "Disable"
 msgstr ""
 
-#: admin/js/conditions/index.js:22319
+#: admin/js/conditions/index.js:23020
 msgid "Updating..."
 msgstr ""
 
-#: admin/js/conditions/index.js:22319
+#: admin/js/conditions/index.js:23020
 msgid "Analytics is currently disabled"
 msgstr ""
 
-#: admin/js/conditions/index.js:22322
+#: admin/js/conditions/index.js:23023
 msgid "Analytics tracking is disabled by default to optimize website performance and memory efficiency. Enable it using the options above or the button below to start tracking impressions, orders, discounts, and rule performance."
 msgstr ""
 
-#: admin/js/conditions/index.js:22325
+#: admin/js/conditions/index.js:23026
 msgid "Enabling..."
 msgstr ""
 
-#: admin/js/conditions/index.js:22338
+#: admin/js/conditions/index.js:23039
 msgid "Start Date"
 msgstr ""
 
-#: admin/js/conditions/index.js:22344
+#: admin/js/conditions/index.js:23045
 msgid "End Date"
 msgstr ""
 
-#: admin/js/conditions/index.js:22349
+#: admin/js/conditions/index.js:23050
 msgid "Filter by Rule"
 msgstr ""
 
-#: admin/js/conditions/index.js:22349
+#: admin/js/conditions/index.js:23050
 msgid "Search..."
 msgstr ""
 
-#: admin/js/conditions/index.js:22378
-#: admin/js/conditions/index.js:22430
-#: admin/js/conditions/index.js:22482
+#: admin/js/conditions/index.js:23079
+#: admin/js/conditions/index.js:23131
+#: admin/js/conditions/index.js:23183
 msgid "Start or end dates are required."
 msgstr ""
 
-#: admin/js/conditions/index.js:22405
+#: admin/js/conditions/index.js:23106
 msgid "There was an error on getting analytics totals."
 msgstr ""
 
-#: admin/js/conditions/index.js:22457
+#: admin/js/conditions/index.js:23158
 msgid "There was an error on getting analytics chart data."
 msgstr ""
 
-#: admin/js/conditions/index.js:22512
+#: admin/js/conditions/index.js:23213
 msgid "There was an error on getting best performing rules."
 msgstr ""
 
-#: admin/js/conditions/index.js:22555
+#: admin/js/conditions/index.js:23256
 msgid "There was an error on getting rules."
 msgstr ""
 
-#: admin/js/conditions/index.js:22592
+#: admin/js/conditions/index.js:23293
 msgid "There was an error updating analytics status."
 msgstr ""
 
-#: admin/js/conditions/index.js:22795
+#: admin/js/conditions/index.js:23496
 msgid "Analytics Trend"
 msgstr ""
 
-#: admin/js/conditions/index.js:22795
+#: admin/js/conditions/index.js:23496
 msgid "Select metric to visualize"
 msgstr ""
 
-#: admin/js/conditions/index.js:22798
-#: admin/js/conditions/index.js:36293
+#: admin/js/conditions/index.js:23499
+#: admin/js/conditions/index.js:36994
 msgid "Revenue"
 msgstr ""
 
-#: admin/js/conditions/index.js:22798
-#: admin/js/conditions/index.js:36298
-#: admin/js/conditions/index.js:37473
+#: admin/js/conditions/index.js:23499
+#: admin/js/conditions/index.js:36999
+#: admin/js/conditions/index.js:38174
 msgid "Orders"
 msgstr ""
 
-#: admin/js/conditions/index.js:22798
-#: admin/js/conditions/index.js:36303
-#: admin/js/conditions/index.js:36413
-#: admin/js/conditions/index.js:37518
+#: admin/js/conditions/index.js:23499
+#: admin/js/conditions/index.js:37004
+#: admin/js/conditions/index.js:37114
+#: admin/js/conditions/index.js:38219
 msgid "Impressions"
 msgstr ""
 
-#: admin/js/conditions/index.js:22798
-#: admin/js/conditions/index.js:37485
+#: admin/js/conditions/index.js:23499
+#: admin/js/conditions/index.js:38186
 msgid "Conversion Rate"
 msgstr ""
 
-#: admin/js/conditions/index.js:22798
-#: admin/js/conditions/index.js:36308
-#: admin/js/conditions/index.js:37535
+#: admin/js/conditions/index.js:23499
+#: admin/js/conditions/index.js:37009
+#: admin/js/conditions/index.js:38236
 msgid "Rejections"
 msgstr ""
 
-#: admin/js/conditions/index.js:22798
+#: admin/js/conditions/index.js:23499
 msgid "All Metrics"
 msgstr ""
 
-#: admin/js/conditions/index.js:36313
+#: admin/js/conditions/index.js:37014
 msgid "Conversion Rate (%)"
 msgstr ""
 
-#: admin/js/conditions/index.js:36404
+#: admin/js/conditions/index.js:37105
 msgid "Best Performing Campaigns"
 msgstr ""
 
-#: admin/js/conditions/index.js:36407
+#: admin/js/conditions/index.js:37108
 msgid "Performance metrics for marketing campaigns"
 msgstr ""
 
-#: admin/js/conditions/index.js:36410
+#: admin/js/conditions/index.js:37111
 msgid "Campaign"
 msgstr ""
 
-#: admin/js/conditions/index.js:36416
+#: admin/js/conditions/index.js:37117
 msgid "Conversions"
 msgstr ""
 
-#: admin/js/conditions/index.js:36419
+#: admin/js/conditions/index.js:37120
 msgid "Conv. Rate"
 msgstr ""
 
-#: admin/js/conditions/index.js:36425
-#: admin/js/conditions/index.js:37512
+#: admin/js/conditions/index.js:37126
+#: admin/js/conditions/index.js:38213
 msgid "Fees"
 msgstr ""
 
-#: admin/js/conditions/index.js:36425
-#: admin/js/conditions/index.js:37501
+#: admin/js/conditions/index.js:37126
+#: admin/js/conditions/index.js:38202
 msgid "Shipping Discounts"
 msgstr ""
 
-#: admin/js/conditions/index.js:36428
-#: admin/js/conditions/index.js:37506
+#: admin/js/conditions/index.js:37129
+#: admin/js/conditions/index.js:38207
 msgid "Free Shippings"
 msgstr ""
 
-#: admin/js/conditions/index.js:36440
-#: admin/js/conditions/index.js:38016
-#: admin/js/conditions/index.js:38064
+#: admin/js/conditions/index.js:37141
+#: admin/js/conditions/index.js:38734
+#: admin/js/conditions/index.js:38782
 msgid "Next"
 msgstr ""
 
-#: admin/js/conditions/index.js:36440
-#: admin/js/conditions/index.js:38055
+#: admin/js/conditions/index.js:37141
+#: admin/js/conditions/index.js:38773
 msgid "Prev"
 msgstr ""
 
-#: admin/js/conditions/index.js:36440
+#: admin/js/conditions/index.js:37141
 msgid "There is no data available."
 msgstr ""
 
-#: admin/js/conditions/index.js:36450
+#: admin/js/conditions/index.js:37151
 msgid "Page"
 msgstr ""
 
-#: admin/js/conditions/index.js:36450
+#: admin/js/conditions/index.js:37151
 msgid "of"
 msgstr ""
 
-#: admin/js/conditions/index.js:37419
+#: admin/js/conditions/index.js:38120
 msgid "Today"
 msgstr ""
 
-#: admin/js/conditions/index.js:37422
+#: admin/js/conditions/index.js:38123
 msgid "Last 7 Days"
 msgstr ""
 
-#: admin/js/conditions/index.js:37425
+#: admin/js/conditions/index.js:38126
 msgid "This Month"
 msgstr ""
 
-#: admin/js/conditions/index.js:37428
+#: admin/js/conditions/index.js:38129
 msgid "Last Month"
 msgstr ""
 
-#: admin/js/conditions/index.js:37431
+#: admin/js/conditions/index.js:38132
 msgid "This Year"
 msgstr ""
 
-#: admin/js/conditions/index.js:37434
+#: admin/js/conditions/index.js:38135
 msgid "Last Year"
 msgstr ""
 
-#: admin/js/conditions/index.js:37437
+#: admin/js/conditions/index.js:38138
 msgid "Custom"
 msgstr ""
 
-#: admin/js/conditions/index.js:37461
+#: admin/js/conditions/index.js:38162
 msgid "Total Sales"
 msgstr ""
 
-#: admin/js/conditions/index.js:37462
+#: admin/js/conditions/index.js:38163
 msgid "Total sales made by rules/rule"
 msgstr ""
 
-#: admin/js/conditions/index.js:37467
+#: admin/js/conditions/index.js:38168
 msgid "Net Sales"
 msgstr ""
 
-#: admin/js/conditions/index.js:37468
+#: admin/js/conditions/index.js:38169
 msgid "Net sales made by rules/rule"
 msgstr ""
 
-#: admin/js/conditions/index.js:37474
+#: admin/js/conditions/index.js:38175
 msgid "Orders placed with rules/rule"
 msgstr ""
 
-#: admin/js/conditions/index.js:37479
+#: admin/js/conditions/index.js:38180
 msgid "Average Order Value"
 msgstr ""
 
-#: admin/js/conditions/index.js:37480
+#: admin/js/conditions/index.js:38181
 msgid "Average order value made by rules/rule"
 msgstr ""
 
-#: admin/js/conditions/index.js:37496
+#: admin/js/conditions/index.js:38197
 msgid "Items Discounted"
 msgstr ""
 
-#: admin/js/conditions/index.js:37523
+#: admin/js/conditions/index.js:38224
 msgid "Add to Cart"
 msgstr ""
 
-#: admin/js/conditions/index.js:37524
+#: admin/js/conditions/index.js:38225
 msgid "Rules/Rule applied to the cart count"
 msgstr ""
 
-#: admin/js/conditions/index.js:37529
+#: admin/js/conditions/index.js:38230
 msgid "Checkouts"
 msgstr ""
 
-#: admin/js/conditions/index.js:37530
+#: admin/js/conditions/index.js:38231
 msgid "Rules/Rule applied to the checkout count"
 msgstr ""
 
-#: admin/js/conditions/index.js:37594
+#: admin/js/conditions/index.js:38295
 msgid "Failed to update analytics status."
 msgstr ""
 
-#: admin/js/conditions/index.js:37719
+#: admin/js/conditions/index.js:38420
 msgid "Please set a start and end date."
 msgstr ""
 
-#: admin/js/conditions/index.js:37858
+#: admin/js/conditions/index.js:38559
 msgid "Documentation"
 msgstr ""
 
-#: admin/js/conditions/index.js:37858
+#: admin/js/conditions/index.js:38559
 msgid "Video Tutorials"
 msgstr ""
 
-#: admin/js/conditions/index.js:37861
+#: admin/js/conditions/index.js:38562
 msgid "Need Help?"
 msgstr ""
 
-#: admin/js/conditions/index.js:37861
+#: admin/js/conditions/index.js:38562
 msgid "5-Star Review"
 msgstr ""
 
-#: admin/js/conditions/index.js:37861
+#: admin/js/conditions/index.js:38562
 msgid "Test all PRO features in a live interactive demo"
 msgstr ""
 
-#: admin/js/conditions/index.js:37864
+#: admin/js/conditions/index.js:38565
 msgid "Try PRO"
 msgstr ""
 
-#: admin/js/conditions/index.js:37864
+#: admin/js/conditions/index.js:38565
 msgid "Get Dynamic Pricing & Discounts PRO — Up to 75% OFF"
 msgstr ""
 
-#: admin/js/conditions/index.js:37867
+#: admin/js/conditions/index.js:38568
 msgid "Buy PRO"
 msgstr ""
 
-#: admin/js/conditions/index.js:37867
+#: admin/js/conditions/index.js:38568
 msgid "Up to 75% OFF"
 msgstr ""
 
-#: admin/js/conditions/index.js:38003
+#: admin/js/conditions/index.js:38721
 msgid "Apps you might like"
 msgstr ""
 
-#: admin/js/conditions/index.js:38006
+#: admin/js/conditions/index.js:38724
 msgid "Store Growth Tools"
 msgstr ""
 
-#: admin/js/conditions/index.js:38009
+#: admin/js/conditions/index.js:38727
 msgid "Complete WooCommerce sales funnel tools from Asana Plugins to increase conversions & order value"
 msgstr ""
 
-#: admin/js/conditions/index.js:38016
+#: admin/js/conditions/index.js:38734
 msgid "Previous"
 msgstr ""
 
-#: admin/js/conditions/index.js:38016
+#: admin/js/conditions/index.js:38734
 msgid "Previous apps"
 msgstr ""
 
-#: admin/js/conditions/index.js:38016
+#: admin/js/conditions/index.js:38734
 msgid "Next apps"
 msgstr ""
 
-#: admin/js/conditions/index.js:38023
+#: admin/js/conditions/index.js:38741
 msgid "PRO Addon"
 msgstr ""
 
-#: admin/js/conditions/index.js:38026
+#: admin/js/conditions/index.js:38744
 msgid "New"
 msgstr ""
 
-#: admin/js/conditions/index.js:38029
+#: admin/js/conditions/index.js:38747
 msgid "Popular"
 msgstr ""
 
-#: admin/js/conditions/index.js:38032
+#: admin/js/conditions/index.js:38750
 msgid "Pro Upgrade"
 msgstr ""
 
-#: admin/js/conditions/index.js:38036
-#: admin/js/conditions/index.js:38043
+#: admin/js/conditions/index.js:38754
+#: admin/js/conditions/index.js:38761
 msgid "Requires Discount Rules PRO"
 msgstr ""
 
-#: admin/js/conditions/index.js:38039
+#: admin/js/conditions/index.js:38757
 msgid "Free Version"
 msgstr ""
 
-#: admin/js/conditions/index.js:38048
-#: admin/js/conditions/index.js:39694
+#: admin/js/conditions/index.js:38766
+#: admin/js/conditions/index.js:40540
 msgid "Buy Pro"
 msgstr ""
 
-#: admin/js/conditions/index.js:38052
+#: admin/js/conditions/index.js:38770
 msgid "Get Addon"
 msgstr ""
 
-#: admin/js/conditions/index.js:38059
+#: admin/js/conditions/index.js:38777
 msgid "Go to slide"
 msgstr ""
 
-#: admin/js/conditions/index.js:38064
+#: admin/js/conditions/index.js:38782
 msgid "Why Store Owners Use These Plugins Together"
 msgstr ""
 
-#: admin/js/conditions/index.js:38067
+#: admin/js/conditions/index.js:38785
 msgid "Complete Sales Funnel"
 msgstr ""
 
-#: admin/js/conditions/index.js:38070
+#: admin/js/conditions/index.js:38788
 msgid "Instead of relying on just a single discount, combining these tools turns your WooCommerce store into an automated sales machine that converts visitors and increases average order value (AOV):"
 msgstr ""
 
-#: admin/js/conditions/index.js:38073
+#: admin/js/conditions/index.js:38791
 msgid "Sale Booster"
 msgstr ""
 
-#: admin/js/conditions/index.js:38076
+#: admin/js/conditions/index.js:38794
 msgid "Sale badges & countdown timers create urgency and grab immediate customer attention."
 msgstr ""
 
-#: admin/js/conditions/index.js:38079
+#: admin/js/conditions/index.js:38797
 msgid "Dynamic Discounts"
 msgstr ""
 
-#: admin/js/conditions/index.js:38082
+#: admin/js/conditions/index.js:38800
 msgid "Tiered discounts & BOGO deals reward customers for adding more items to the cart."
 msgstr ""
 
-#: admin/js/conditions/index.js:38085
+#: admin/js/conditions/index.js:38803
 msgid "Product Bundles"
 msgstr ""
 
-#: admin/js/conditions/index.js:38088
+#: admin/js/conditions/index.js:38806
 msgid "Mix-and-match packages and Frequently Bought Together bundles multiply units per sale."
 msgstr ""
 
-#: admin/js/conditions/index.js:38091
+#: admin/js/conditions/index.js:38809
 msgid "Side Cart & Upsell"
 msgstr ""
 
-#: admin/js/conditions/index.js:38094
+#: admin/js/conditions/index.js:38812
 msgid "Interactive side-drawer recommends complementary items right before checkout."
 msgstr ""
 
-#: admin/js/conditions/index.js:38097
+#: admin/js/conditions/index.js:38815
 msgid "Free Gift & Shipping"
 msgstr ""
 
-#: admin/js/conditions/index.js:38100
+#: admin/js/conditions/index.js:38818
 msgid "Auto-add gifts & conditional free shipping seal the deal with zero checkout hesitation."
 msgstr ""
 
-#: admin/js/conditions/index.js:38876
+#: admin/js/conditions/index.js:39594
 msgid "All Tools"
 msgstr ""
 
-#: admin/js/conditions/index.js:38879
+#: admin/js/conditions/index.js:39597
 msgid "Official Addons"
 msgstr ""
 
-#: admin/js/conditions/index.js:38882
+#: admin/js/conditions/index.js:39600
 msgid "Growth Plugins"
 msgstr ""
 
-#: admin/js/conditions/index.js:38911
+#: admin/js/conditions/index.js:39629
 msgid "Dynamic Pricing & Discounts PRO Upgrade"
 msgstr ""
 
-#: admin/js/conditions/index.js:38912
+#: admin/js/conditions/index.js:39630
 msgid "Unlock live discounted prices on product pages, role-based pricing, advanced conditional shipping, scheduled promotions, and automatic BOGO rules."
 msgstr ""
 
-#: admin/js/conditions/index.js:38920
+#: admin/js/conditions/index.js:39638
 msgid "Auto Add Products to Cart for WooCommerce"
 msgstr ""
 
-#: admin/js/conditions/index.js:38921
+#: admin/js/conditions/index.js:39639
 msgid "Automatically add free gifts or promotional products to the cart based on order rules (e.g. Spend $100 → Get Free Gift). Increase customer excitement and motivation."
 msgstr ""
 
-#: admin/js/conditions/index.js:38929
+#: admin/js/conditions/index.js:39647
 msgid "Shipping Discount for WooCommerce"
 msgstr ""
 
-#: admin/js/conditions/index.js:38930
+#: admin/js/conditions/index.js:39648
 msgid "Create coupon rules that apply percentage or fixed discounts directly to shipping methods based on conditions like cart total, user roles (e.g. wholesale), or products."
 msgstr ""
 
-#: admin/js/conditions/index.js:38938
+#: admin/js/conditions/index.js:39656
 msgid "URL Coupons for WooCommerce"
 msgstr ""
 
-#: admin/js/conditions/index.js:38939
+#: admin/js/conditions/index.js:39657
 msgid "Apply discounts and coupons automatically via unique clickable links. Customers simply click a link in email, influencer, or social media campaigns."
 msgstr ""
 
-#: admin/js/conditions/index.js:38947
+#: admin/js/conditions/index.js:39665
 msgid "WooCommerce Sale Badges & Sale Booster"
 msgstr ""
 
-#: admin/js/conditions/index.js:38948
+#: admin/js/conditions/index.js:39666
 msgid "Make your discounts impossible to miss! Features custom sale badges, countdown timers, stock counters, order notifications, free shipping bars, and sales popups."
 msgstr ""
 
-#: admin/js/conditions/index.js:38956
+#: admin/js/conditions/index.js:39674
 msgid "WooCommerce Product Bundles"
 msgstr ""
 
-#: admin/js/conditions/index.js:38957
+#: admin/js/conditions/index.js:39675
 msgid "Turn individual items into high-value bundles, mix & match packages, gift sets, BOGO, and Frequently Bought Together deals with dynamic bundle pricing."
 msgstr ""
 
-#: admin/js/conditions/index.js:38965
+#: admin/js/conditions/index.js:39683
 msgid "Side Cart & Upsell for WooCommerce"
 msgstr ""
 
-#: admin/js/conditions/index.js:38966
+#: admin/js/conditions/index.js:39684
 msgid "Transform standard cart into an interactive AJAX drawer with product recommendations, upsells, cross-sells, countdown timers, and checkout upsells to boost AOV."
 msgstr ""
 
-#: admin/js/conditions/index.js:38969
+#: admin/js/conditions/index.js:39687
 msgid "ONLY €19.99 FOR THE FIRST 100 BUYERS"
 msgstr ""
 
-#: admin/js/conditions/index.js:38975
+#: admin/js/conditions/index.js:39693
 msgid "ChatGPT AI Writing & WhatsApp Chat for WordPress"
 msgstr ""
 
-#: admin/js/conditions/index.js:38976
+#: admin/js/conditions/index.js:39694
 msgid "Engage store visitors and provide instant customer support with AI Bot assistance and WhatsApp live chat button to boost customer trust and sales."
 msgstr ""
 
-#: admin/js/conditions/index.js:39319
+#: admin/js/conditions/index.js:40037
+#: admin/js/conditions/index.js:41004
 msgid "Close"
 msgstr ""
 
-#: admin/js/conditions/index.js:39480
+#: admin/js/conditions/index.js:40145
+msgid "Bulk actions"
+msgstr ""
+
+#: admin/js/conditions/index.js:40145
+msgid "Apply"
+msgstr ""
+
+#: admin/js/conditions/index.js:40146
+#, js-format
+msgid "%d selected"
+msgstr ""
+
+#: admin/js/conditions/index.js:40229
+msgid "Activate"
+msgstr ""
+
+#: admin/js/conditions/index.js:40232
+msgid "Deactivate"
+msgstr ""
+
+#: admin/js/conditions/index.js:40326
 msgid "Are you sure to delete?"
 msgstr ""
 
-#: admin/js/conditions/index.js:39694
+#: admin/js/conditions/index.js:40540
 msgid "Download Free"
+msgstr ""
+
+#: admin/js/conditions/index.js:40858
+msgid "Unsaved changes"
+msgstr ""
+
+#: admin/js/conditions/index.js:40861
+msgid "You have unsaved changes. Save your changes before leaving this page."
+msgstr ""
+
+#: admin/js/conditions/index.js:40864
+msgid "Save Changes"
+msgstr ""
+
+#: admin/js/conditions/index.js:40867
+#: admin/js/conditions/index.js:40977
+msgid "Saving..."
+msgstr ""
+
+#: admin/js/conditions/index.js:40873
+msgid "Unsaved Changes"
+msgstr ""
+
+#: admin/js/conditions/index.js:40876
+msgid "You have unsaved changes. Are you sure you want to leave without saving?"
+msgstr ""
+
+#: admin/js/conditions/index.js:40879
+msgid "Leave"
+msgstr ""
+
+#: admin/js/conditions/index.js:40882
+msgid "Stay"
+msgstr ""
+
+#: admin/js/conditions/index.js:40974
+msgid "Save"
+msgstr ""
+
+#: admin/js/conditions/index.js:41138
+msgid "Please fix the following error before saving:"
+msgstr ""
+
+#: admin/js/conditions/index.js:41140
+#, js-format
+msgid "Please fix the following %d errors before saving:"
 msgstr ""
 
 #: admin/js/review/index.js:207

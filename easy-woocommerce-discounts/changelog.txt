@@ -1,5 +1,12 @@
 == Changelog ==
 
+= 9.6.0 =
+* New: Added bulk actions (Activate, Deactivate, Delete) across Discounts, Pricing, Shipping Methods, and Products List admin tables.
+* New: Added a sticky unsaved-changes Save Bar and route/unload leave-confirmation prompt across rule edit pages.
+* New: Added an actionable form Error Summary banner with jump-to-field focus, inline validation highlights, and live error clearing on save errors.
+* Improvement: Replaced the top save success alert with Snackbar toast notifications and added a disabled/spinner "Saving..." state to Save buttons.
+* Update: Verified compatibility with WordPress 7.2 and WooCommerce 11.3.2.
+
 = 9.5.1 =
 * Performance: Added archive variation pruning optimization to Advanced price change mode to accelerate shop and archive page rendering for products with large variation counts.
 * Fix: Resolved an issue where saving or updating pricing rules did not immediately take effect on sites using external object caching (Redis / Memcached) without manually flushing the cache.

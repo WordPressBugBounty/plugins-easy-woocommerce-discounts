@@ -3,9 +3,9 @@ Contributors: asanaplugins
 Donate link: https://www.asanaplugins.com/
 Tags: woocommerce, discounts, dynamic pricing, bulk discount, bogo
 Requires at least: 4.4.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6.0
-Stable tag: 9.5.1
+Stable tag: 9.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -370,6 +370,13 @@ Yes. Pricing rules and cart discount rules apply automatically when customers me
 ---
 
 == Changelog ==
+
+= 9.6.0 =
+* New: Added bulk actions (Activate, Deactivate, Delete) across Discounts, Pricing, Shipping Methods, and Products List admin tables.
+* New: Added a sticky unsaved-changes Save Bar and route/unload leave-confirmation prompt across rule edit pages.
+* New: Added an actionable form Error Summary banner with jump-to-field focus, inline validation highlights, and live error clearing on save errors.
+* Improvement: Replaced the top save success alert with Snackbar toast notifications and added a disabled/spinner "Saving..." state to Save buttons.
+* Update: Verified compatibility with WordPress 7.2 and WooCommerce 11.3.2.
 
 = 9.5.1 =
 * Performance: Added archive variation pruning optimization to Advanced price change mode to accelerate shop and archive page rendering for products with large variation counts.

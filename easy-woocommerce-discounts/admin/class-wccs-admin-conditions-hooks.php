@@ -15,7 +15,9 @@ class WCCS_Admin_Conditions_Hooks {
     public function enable_hooks() {
         $this->loader->add_action( 'wccs_condition_added', $this, 'condition_added' );
         $this->loader->add_action( 'wccs_condition_deleted', $this, 'condition_deleted' );
+        $this->loader->add_action( 'wccs_conditions_deleted', $this, 'conditions_deleted', 10, 2 );
         $this->loader->add_action( 'wccs_condition_updated', $this, 'condition_updated' );
+        $this->loader->add_action( 'wccs_conditions_status_updated', $this, 'conditions_status_updated', 10, 3 );
         $this->loader->add_action( 'wccs_conditions_ordering_updated', $this, 'conditions_ordering_updated' );
         $this->loader->add_action( 'wccs_condition_duplicated', $this, 'condition_duplicated' );
     }
@@ -48,6 +50,14 @@ class WCCS_Admin_Conditions_Hooks {
         $this->clear_rules_cache_by_type( $type );
     }
 
+    public function conditions_deleted( $ids, $types = array() ) {
+        if ( empty( $ids ) ) {
+            return;
+        }
+
+        $this->clear_rules_cache_for_types( $types );
+    }
+
     public function condition_updated( $condition ) {
         if ( ! $condition || ( ! isset( $condition->id ) && ! isset( $condition['id'] ) ) ) {
             return;
@@ -55,6 +65,35 @@ class WCCS_Admin_Conditions_Hooks {
 
         $type = $this->get_condition_type( $condition );
         $this->clear_rules_cache_by_type( $type );
+    }
+
+    public function conditions_status_updated( $ids, $status = 0, $types = array() ) {
+        if ( empty( $ids ) ) {
+            return;
+        }
+
+        $this->clear_rules_cache_for_types( $types );
+    }
+
+    /**
+     * Clear cached rules for all distinct condition types in a batch,
+     * falling back to clearing all rule caches when no types are supplied.
+     *
+     * @param array|string $types Distinct condition type slug(s).
+     * @return void
+     */
+    protected function clear_rules_cache_for_types( $types = array() ) {
+        $types = is_array( $types ) ? $types : array( $types );
+        $types = array_values( array_unique( array_filter( array_map( 'sanitize_key', $types ) ) ) );
+
+        if ( empty( $types ) ) {
+            $this->clear_rules_cache_by_type( null );
+            return;
+        }
+
+        foreach ( $types as $type ) {
+            $this->clear_rules_cache_by_type( $type );
+        }
     }
 
     public function condition_duplicated( $condition_id ) {

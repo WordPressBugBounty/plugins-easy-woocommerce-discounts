@@ -178,6 +178,123 @@ class WCCS_DB_Conditions extends WCCS_DB {
 	}
 
 	/**
+	 * Fetch lightweight condition records (id, name, type) for a list of IDs.
+	 *
+	 * @param  array $ids Sanitized condition IDs.
+	 *
+	 * @return array
+	 */
+	protected function get_conditions_summary_by_ids( array $ids ) {
+		if ( empty( $ids ) ) {
+			return array();
+		}
+
+		global $wpdb;
+
+		$conditions = array();
+
+		foreach ( array_chunk( $ids, 500 ) as $chunk ) {
+			$placeholders = implode( ', ', array_fill( 0, count( $chunk ), '%d' ) );
+			$rows         = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT `id`, `name`, `type` FROM `{$this->table_name}` WHERE `id` IN ( {$placeholders} )",
+					$chunk
+				)
+			);
+
+			if ( ! empty( $rows ) ) {
+				foreach ( $rows as $row ) {
+					$conditions[] = $row;
+				}
+			}
+		}
+
+		return $conditions;
+	}
+
+	/**
+	 * Deleting multiple conditions by their IDs in batch.
+	 *
+	 * @param  array $ids List of condition IDs.
+	 *
+	 * @return array|false Array of deleted condition objects on success, or false on DB error.
+	 */
+	public function delete_conditions( array $ids ) {
+		$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+		if ( empty( $ids ) ) {
+			return array();
+		}
+
+		$deleted_conditions = $this->get_conditions_summary_by_ids( $ids );
+		if ( empty( $deleted_conditions ) ) {
+			return array();
+		}
+
+		global $wpdb;
+
+		$deleted_ids = array_map( 'absint', wp_list_pluck( $deleted_conditions, 'id' ) );
+
+		foreach ( array_chunk( $deleted_ids, 500 ) as $chunk ) {
+			$placeholders = implode( ', ', array_fill( 0, count( $chunk ), '%d' ) );
+			$result       = $wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM `{$this->table_name}` WHERE `id` IN ( {$placeholders} )",
+					$chunk
+				)
+			);
+
+			if ( false === $result ) {
+				return false;
+			}
+		}
+
+		WCCS()->condition_meta->delete_all_meta_by_ids( $deleted_ids );
+
+		return $deleted_conditions;
+	}
+
+	/**
+	 * Updating status for multiple conditions by their IDs in batch.
+	 *
+	 * @param  array $ids    List of condition IDs.
+	 * @param  int   $status Target status (1 or 0).
+	 *
+	 * @return array|false Array of updated condition objects on success, or false on DB error.
+	 */
+	public function update_conditions_status( array $ids, $status ) {
+		$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+		if ( empty( $ids ) ) {
+			return array();
+		}
+
+		$status             = (int) $status ? 1 : 0;
+		$updated_conditions = $this->get_conditions_summary_by_ids( $ids );
+		if ( empty( $updated_conditions ) ) {
+			return array();
+		}
+
+		global $wpdb;
+
+		$updated_ids = array_map( 'absint', wp_list_pluck( $updated_conditions, 'id' ) );
+
+		foreach ( array_chunk( $updated_ids, 500 ) as $chunk ) {
+			$placeholders = implode( ', ', array_fill( 0, count( $chunk ), '%d' ) );
+			$result       = $wpdb->query(
+				$wpdb->prepare(
+					"UPDATE `{$this->table_name}` SET `status` = %d WHERE `id` IN ( {$placeholders} )",
+					array_merge( array( $status ), $chunk )
+				)
+			);
+
+			if ( false === $result ) {
+				return false;
+			}
+		}
+
+		return $updated_conditions;
+	}
+
+	/**
 	 * Get the rules cache service instance.
 	 *
 	 * @return WCCS_Rules_Cache

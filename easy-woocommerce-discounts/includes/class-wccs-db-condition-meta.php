@@ -155,6 +155,39 @@ class WCCS_DB_Condition_Meta extends WCCS_DB {
 	}
 
 	/**
+	 * Deleting all meta data for multiple conditions in batch.
+	 *
+	 * @param  array $condition_ids List of condition IDs.
+	 *
+	 * @return bool
+	 */
+	public function delete_all_meta_by_ids( array $condition_ids ) {
+		$condition_ids = array_values( array_unique( array_filter( array_map( 'absint', $condition_ids ) ) ) );
+
+		if ( empty( $condition_ids ) ) {
+			return false;
+		}
+
+		global $wpdb;
+
+		foreach ( array_chunk( $condition_ids, 500 ) as $chunk ) {
+			$placeholders = implode( ', ', array_fill( 0, count( $chunk ), '%d' ) );
+			$deleted      = $wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM `{$this->table_name}` WHERE `wccs_condition_id` IN ( {$placeholders} )",
+					$chunk
+				)
+			);
+
+			if ( false === $deleted ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Create the table
 	 *
 	 * @since 1.0.0
