@@ -10,9 +10,14 @@ class WCCS_Pubilc_Analytics_Hooks {
 
 	protected $cart_updated = false;
 
-	public function __construct( $analytics = null ) {
-		$this->analytics = null !== $analytics ? $analytics : WCCS()->container()->get( WCCS_DB_Analytics::class);
-		$this->background_analytics = new WCCS_Background_Analytics( $this->analytics );
+	public function __construct( $analytics = null, $background_analytics = null ) {
+		$this->analytics = null !== $analytics ? $analytics : WCCS()->container()->get( WCCS_DB_Analytics::class );
+		if ( null !== $background_analytics ) {
+			$this->background_analytics = $background_analytics;
+		} else {
+			$service = WCCS()->container()->get( WCCS_Background_Analytics::class );
+			$this->background_analytics = $service instanceof WCCS_Background_Analytics ? $service : new WCCS_Background_Analytics( $this->analytics );
+		}
 	}
 
 	public function init() {
@@ -126,6 +131,10 @@ class WCCS_Pubilc_Analytics_Hooks {
 
 		$this->analytics->log_events( 'rejection', $rule_usage );
 
+		if ( ! WC()->session ) {
+			return;
+		}
+
 		$cart_rules = WC()->session->get( 'wccs_analytics_add_to_cart_pricing_rules', [] );
 		$checkout_rules = WC()->session->get( 'wccs_analytics_checkout_pricing_rules', [] );
 
@@ -206,10 +215,11 @@ class WCCS_Pubilc_Analytics_Hooks {
 					}
 
 					if ( isset( $rule['fee_amount'] ) ) {
-						if ( 0 < (float) $rule['fee_amount'] ) {
-							$rule_args[ (int) $rule['id'] ]['discounts'] = wc_format_decimal( $rule['fee_amount'], wc_get_price_decimals() );
-						} else {
-							$rule_args[ (int) $rule['id'] ]['fees'] = wc_format_decimal( $rule['fee_amount'], wc_get_price_decimals() );
+						$fee_amount = (float) $rule['fee_amount'];
+						if ( 0 < $fee_amount ) {
+							$rule_args[ (int) $rule['id'] ]['fees'] = wc_format_decimal( $fee_amount, wc_get_price_decimals() );
+						} elseif ( 0 > $fee_amount ) {
+							$rule_args[ (int) $rule['id'] ]['discounts'] = wc_format_decimal( abs( $fee_amount ), wc_get_price_decimals() );
 						}
 					}
 				}
@@ -447,6 +457,10 @@ class WCCS_Pubilc_Analytics_Hooks {
 	}
 
 	public function on_removed_coupon( $coupon_code ) {
+		if ( ! WC()->session ) {
+			return;
+		}
+
 		$applied_coupons = WC()->session->get( 'wccs_applied_coupons', [] );
 		if ( empty( $applied_coupons ) || ! isset( $applied_coupons[ $coupon_code ] ) ) {
 			return;

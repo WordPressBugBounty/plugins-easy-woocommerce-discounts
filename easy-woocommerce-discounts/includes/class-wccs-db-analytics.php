@@ -28,17 +28,19 @@ class WCCS_DB_Analytics extends WCCS_DB {
 	 */
 	public function get_columns() {
 		return [
-			'rule_id'          => '%d',
-			'date'             => '%s',
-			'impressions'      => '%d',
-			'add_to_cart'      => '%d',
-			'checkouts'        => '%d',
-			'orders'           => '%d',
-			'rejections'       => '%d',
-			'free_shippings'   => '%d',
-			'items_discounted' => '%d',
-			'revenue'          => '%f',
-			'discounts'        => '%f',
+			'rule_id'            => '%d',
+			'date'               => '%s',
+			'impressions'        => '%d',
+			'add_to_cart'        => '%d',
+			'checkouts'          => '%d',
+			'orders'             => '%d',
+			'rejections'         => '%d',
+			'free_shippings'     => '%d',
+			'items_discounted'   => '%d',
+			'revenue'            => '%f',
+			'discounts'          => '%f',
+			'shipping_discounts' => '%f',
+			'fees'               => '%f',
 		];
 	}
 

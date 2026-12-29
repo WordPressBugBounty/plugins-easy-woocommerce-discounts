@@ -1,5 +1,12 @@
 == Changelog ==
 
+= 9.6.1 =
+* Fix: Fixed an `invalid_schedule` cron error for `asnp_wccs_analytics_cron` and ensured the scheduled task is automatically removed when analytics is disabled or the plugin is deactivated.
+* Fix: Fixed checkout fee and fee-discount amounts being swapped in analytics reports.
+* Fix: Fixed analytics report pagination counts for checkout fee rules.
+* Fix: Added safety checks to prevent errors during analytics tracking when a WooCommerce session is unavailable.
+Note: We kindly request your support in spreading the word by leaving a 5-star review. ❤️😍 Feel free to include your ideas in the review, as we always value and consider your feedback. 🌹
+
 = 9.6.0 =
 * New: Added bulk actions (Activate, Deactivate, Delete) across Discounts, Pricing, Shipping Methods, and Products List admin tables.
 * New: Added a sticky unsaved-changes Save Bar and route/unload leave-confirmation prompt across rule edit pages.
@@ -40,7 +47,6 @@
 * New: Added direct links to Documentation and Video Tutorials.
 * Update: Tested and verified compatibility with WordPress 7.1.
 * Update: Tested and verified compatibility with WooCommerce 11.1.0
-Note: We kindly request your support in spreading the word by leaving a 5-star review. ❤️😍 Feel free to include your ideas in the review, as we always value and consider your feedback. 🌹
 
 = 9.3.1 =
 * Improvement: Added version parameters to plugin stylesheets to force cache refresh and ensure the latest styles are always loaded.

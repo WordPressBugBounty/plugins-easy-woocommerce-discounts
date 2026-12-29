@@ -321,12 +321,12 @@ class WCCS_Reports {
 			];
 		}
 
-		$total = $wpdb->get_var( $wpdb->prepare( "
+		$total = $wpdb->get_var( "
             SELECT COUNT(DISTINCT a.rule_id)
             FROM `{$wpdb->prefix}" . static::TABLE_NAME . "` AS a
-            INNER JOIN `{$wpdb->prefix}" . static::RULE_TABLE_NAME . "` AS r ON a.rule_id = r.id AND r.`type` IN ( 'pricing', 'cart-discount', 'auto-add-products', 'shipping', 'shipping-discount' )
+            INNER JOIN `{$wpdb->prefix}" . static::RULE_TABLE_NAME . "` AS r ON a.rule_id = r.id AND r.`type` IN ( 'pricing', 'cart-discount', 'checkout-fee', 'auto-add-products', 'shipping', 'shipping-discount' )
             WHERE {$where}"
-		) );
+		);
 
 		if ( 0 >= $total ) {
 			return [

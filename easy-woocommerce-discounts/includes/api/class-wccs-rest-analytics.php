@@ -251,6 +251,15 @@ class WCCS_Rest_Analytics extends WCCS_Rest_Base_Controller {
 			$settings->enable_analytics = $enable;
 			$settings->update();
 
+			if ( 0 === $enable ) {
+				$background_analytics = WCCS()->container()->get( WCCS_Background_Analytics::class );
+				if ( $background_analytics instanceof WCCS_Background_Analytics ) {
+					$background_analytics->unschedule_event();
+				} else {
+					wp_clear_scheduled_hook( 'wp_' . get_current_blog_id() . '_asnp_wccs_analytics_cron' );
+				}
+			}
+
 			return rest_ensure_response( array(
 				'success' => true,
 				'enabled' => $enable,

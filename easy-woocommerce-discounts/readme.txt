@@ -5,7 +5,7 @@ Tags: woocommerce, discounts, dynamic pricing, bulk discount, bogo
 Requires at least: 4.4.2
 Tested up to: 7.2
 Requires PHP: 5.6.0
-Stable tag: 9.6.0
+Stable tag: 9.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -371,6 +371,13 @@ Yes. Pricing rules and cart discount rules apply automatically when customers me
 
 == Changelog ==
 
+= 9.6.1 =
+* Fix: Fixed an `invalid_schedule` cron error for `asnp_wccs_analytics_cron` and ensured the scheduled task is automatically removed when analytics is disabled or the plugin is deactivated.
+* Fix: Fixed checkout fee and fee-discount amounts being swapped in analytics reports.
+* Fix: Fixed analytics report pagination counts for checkout fee rules.
+* Fix: Added safety checks to prevent errors during analytics tracking when a WooCommerce session is unavailable.
+Note: We kindly request your support in spreading the word by leaving a 5-star review. ❤️😍 Feel free to include your ideas in the review, as we always value and consider your feedback. 🌹
+
 = 9.6.0 =
 * New: Added bulk actions (Activate, Deactivate, Delete) across Discounts, Pricing, Shipping Methods, and Products List admin tables.
 * New: Added a sticky unsaved-changes Save Bar and route/unload leave-confirmation prompt across rule edit pages.
@@ -411,7 +418,6 @@ Yes. Pricing rules and cart discount rules apply automatically when customers me
 * New: Added direct links to Documentation and Video Tutorials.
 * Update: Tested and verified compatibility with WordPress 7.1.
 * Update: Tested and verified compatibility with WooCommerce 11.1.0
-Note: We kindly request your support in spreading the word by leaving a 5-star review. ❤️😍 Feel free to include your ideas in the review, as we always value and consider your feedback. 🌹
 
 = 9.3.1 =
 * Improvement: Added version parameters to plugin stylesheets to force cache refresh and ensure the latest styles are always loaded.
@@ -434,20 +440,5 @@ Note: We kindly request your support in spreading the word by leaving a 5-star r
 = 9.1.1 =
 * Fix: When a product updates, the background price updater now updates only that product.
 * Update: Verified compatibility with WooCommerce 10.8.1
-
-= 9.1.0 =
-* New: Added order total coupon rules.
-* New: Added products subtotal coupon rules.
-* New: Added minimum spend templates.
-* New: Added cart total coupons templates.
-* New: Added generate coupon code button to generate coupon codes easily.
-* New: Added user role based coupon code templates to create coupons fast & easy.
-* Fix: Fixed quantity based on field in bulk pricing for variations templates.
-* Update: Verified compatibility with WooCommerce 10.8.1
-* Update: Verified compatibility with WordPress 7.0
-
-= 9.0.1 =
-* Fix: Fixed checkout integration js file doesn't load issue.
-* Update: Verified compatibility with WooCommerce 10.7.0
 
 [See changelog for all versions](https://plugins.svn.wordpress.org/easy-woocommerce-discounts/trunk/changelog.txt).

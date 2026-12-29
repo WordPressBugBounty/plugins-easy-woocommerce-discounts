@@ -134,7 +134,7 @@ class WCCS_Public {
 
 			if ( (int) WCCS()->settings->get_setting( 'enable_analytics', 0 ) ) {
 				$analytics = new WCCS_Pubilc_Analytics_Hooks();
-				$this->services->set( 'WCCS_Pubilc_Analytics_Hooks', $analytics );
+				$this->services->set( WCCS_Pubilc_Analytics_Hooks::class, $analytics );
 				$analytics->init();
 			}
 

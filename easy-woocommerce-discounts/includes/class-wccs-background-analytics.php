@@ -51,13 +51,22 @@ class WCCS_Background_Analytics extends WC_Background_Process {
 			return;
 		}
 
-		if ( $this->is_queue_empty() ) {
-			// No data to process.
-			$this->clear_scheduled_event();
+		if ( ! (int) WCCS()->settings->get_setting( 'enable_analytics', 0 ) || $this->is_queue_empty() ) {
+			// Analytics disabled or no data to process.
+			$this->unschedule_event();
 			return;
 		}
 
 		$this->handle();
+	}
+
+	/**
+	 * Clear all scheduled cron healthcheck events for this process.
+	 *
+	 * @return void
+	 */
+	public function unschedule_event() {
+		wp_clear_scheduled_hook( $this->cron_hook_identifier );
 	}
 
 	/**

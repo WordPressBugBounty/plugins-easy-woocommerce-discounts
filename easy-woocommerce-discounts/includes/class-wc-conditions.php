@@ -696,7 +696,9 @@ final class WC_Conditions {
 		$this->services->set( 'WCCS_Rest_Api', new WCCS_Rest_Api() );
 		$this->services->set( WCCS_DB_User_Usage_Logs::class, new WCCS_DB_User_Usage_Logs() );
 		$this->services->set( WCCS_DB_Rule_Usage_Logs::class, new WCCS_DB_Rule_Usage_Logs() );
-		$this->services->set( WCCS_DB_Analytics::class, new WCCS_DB_Analytics() );
+		$analytics_db = new WCCS_DB_Analytics();
+		$this->services->set( WCCS_DB_Analytics::class, $analytics_db );
+		$this->services->set( WCCS_Background_Analytics::class, new WCCS_Background_Analytics( $analytics_db ) );
 	}
 
 	/**

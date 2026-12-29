@@ -34,7 +34,7 @@ class WCCS_Deactivator {
 	 * @since    1.0.0
 	 */
 	public static function deactivate() {
-
+		wp_clear_scheduled_hook( 'wp_' . get_current_blog_id() . '_asnp_wccs_analytics_cron' );
 	}
 
 }
